@@ -1,0 +1,1333 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrh F Spolu</title><link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="969 domovů pro seniory v ČR. Roztřiďte domovy v okolí na Ano, Možná a Ne, zapište si dojmy a pošlete výběr sourozencům.">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('pruvodce-f-rezim')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F2FB; --surface:#FFFFFF; --surface-2:#E9E5F8; --ink:#1B1836; --ink-2:#4B4769; --line:#D3CCEC;
+  --iris:#4636C9; --iris-ink:#FFFFFF; --iris-soft:#E2DDFB; --table:#4636C9; --table-ink:#FFFFFF; --table-2:#5B4CDB;
+  --ano:#0A7558; --ano-soft:#D3F0E5; --ano-fill:#0B7A5C;
+  --mozna:var(--ink); --mozna-soft:#FBE9BD; --mozna-fill:#F2B233;
+  --ne:#555A70; --ne-soft:#E3E4EC; --ne-fill:#6B7089;
+  --prem-bg:#17143A; --prem-ink:#F1EFFC; --prem-2:#C9C2F2; --prem-card:#231F52; --prem-line:#3A357A;
+  --shadow:0 1px 2px rgba(27,24,54,.06),0 12px 32px -12px rgba(27,24,54,.22);
+  --shadow-card:0 2px 4px rgba(15,10,60,.12),0 24px 48px -16px rgba(15,10,60,.45);
+  --r-s:10px; --r-m:16px; --r-l:26px;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+  --display:'Gabarito','Onest',system-ui,sans-serif; --body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#110F26; --surface:#1B1838; --surface-2:#231F47; --ink:#EFEDFB; --ink-2:#B9B4DA; --line:#39346A;
+  --iris:#AEA2FF; --iris-ink:#15122E; --iris-soft:#2C2760; --table:#2B2569; --table-ink:#F3F1FF; --table-2:#3A3384;
+  --ano:#5AD6AF; --ano-soft:#143D34; --ano-fill:#2FB58D;
+  --mozna:#F5C664; --mozna-soft:var(--surface); --mozna-fill:#F2B233;
+  --ne:#A9ADC4; --ne-soft:#2B2D44; --ne-fill:#7E839D;
+  --prem-bg:#E9E5F8; --prem-ink:#1B1836; --prem-2:#4B4769; --prem-card:#FFFFFF; --prem-line:#CFC8EC;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -12px rgba(0,0,0,.6);
+  --shadow-card:0 2px 4px rgba(0,0,0,.3),0 24px 48px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--display);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.05}
+h3{font-weight:700;font-size:1.3rem;line-height:1.15}
+p{margin:0}
+a{color:var(--iris);text-underline-offset:.18em}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--iris);outline-offset:3px;border-radius:6px}
+.table :focus-visible,.prem :focus-visible{outline-color:currentColor}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+@media(min-width:900px){.wrap{width:min(1240px,100% - 80px)}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--iris);color:var(--iris-ink);padding:10px 16px;border-radius:10px;z-index:100}
+.skip:focus{top:10px}
+.sec{padding-block:clamp(56px,8vw,112px)}
+.lead{font-size:clamp(1.1rem,1.5vw,1.3rem);color:var(--ink-2);max-width:38em}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px);max-width:46em}
+.small{font-size:.94rem;color:var(--ink-2)}
+h2 .w{display:inline-block}
+.js h2.rv .w{opacity:0;transform:translateY(.5em)}
+.js h2.rv.in .w{opacity:1;transform:none;transition:opacity .5s var(--ease-out),transform .6s var(--ease-out);transition-delay:calc(var(--i)*38ms)}
+
+.place,.prio,.panel,.form,.note,.box,.it,.guide-copy,.row-body,.d-body,.pc-body,.map-side,.map-pick,.sec-head,.step,.d-side{grid-template-columns:minmax(0,1fr)}
+/* tlačítka */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:1.5px solid transparent;background:var(--iris);color:var(--iris-ink);font-weight:600;cursor:pointer;text-decoration:none;transition:transform .16s var(--ease-out),background-color .16s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.quiet{background:var(--surface-2);color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:.95rem;border-radius:12px}
+@media(hover:hover) and (pointer:fine){.btn.ghost:hover{border-color:var(--iris)}.btn.quiet:hover{background:var(--iris-soft)}}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500;transition:transform .16s var(--ease-out),background-color .16s,border-color .16s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip .tick{width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:11px;line-height:1}
+.chip[aria-pressed="true"] .tick{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.chip[aria-pressed="true"] .tick::after{content:"✓";font-weight:700}
+
+/* hlavička */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.stuck{border-color:var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;height:64px}
+@media(max-width:420px){.brand{font-size:1.05rem}.pill{padding:0 10px}}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.18rem/1 var(--display);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark{display:grid;gap:3px;width:22px}
+.mark i{height:5px;border-radius:3px;display:block}
+.mark i:nth-child(1){background:var(--ano-fill);width:100%}.mark i:nth-child(2){background:var(--mozna-fill);width:72%}.mark i:nth-child(3){background:var(--ne-fill);width:44%}
+.nav{display:none;gap:4px}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:.98rem}
+@media(hover:hover){.nav a:hover{background:var(--surface-2)}}
+@media(min-width:1000px){.nav{display:flex}}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+.pill b{background:var(--ano-fill);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+.theme{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;transition:transform .16s var(--ease-out)}
+.theme:active{transform:scale(.94)}
+.theme svg{width:20px;height:20px}
+:root[data-theme="dark"] .theme .sun{display:none}:root[data-theme="light"] .theme .moon{display:none}
+
+/* úvod */
+.hero{padding-block:clamp(20px,4vw,56px) clamp(40px,6vw,88px)}
+.hero-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.hero-more{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+.d-only{display:none}
+@media(min-width:1000px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(440px,500px);grid-template-rows:auto 1fr;column-gap:clamp(40px,5vw,80px);row-gap:22px;align-items:start}
+  .hero-copy{grid-column:1;grid-row:1}.hero-more{grid-column:1;grid-row:2}.table{grid-column:2;grid-row:1/3}.d-only{display:inline}}
+h1{font-weight:800;font-size:clamp(2.45rem,5.6vw,4.9rem);line-height:.98;letter-spacing:-.028em}
+h1 .ln{display:block}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px);align-content:start}
+@media(min-width:1000px){.hero-copy{padding-top:clamp(8px,2vw,28px)}}
+.place{display:grid;gap:8px;position:relative;max-width:560px}
+.place label{font-weight:600}
+.place-row{display:flex;gap:8px}
+.place input{flex:1;min-width:0;min-height:56px;padding:0 18px;border-radius:16px;border:2px solid var(--ink);background:var(--surface);font-size:1.1rem}
+.place input::placeholder{color:var(--ink-2);opacity:.9}
+.place .btn{min-height:56px;border-radius:16px;padding:0 22px;white-space:nowrap}
+.sug{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);z-index:30;max-height:320px;overflow:auto}
+.sug[hidden]{display:none}
+.sug li{padding:11px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.sug li span{color:var(--ink-2);font-size:.92rem}
+.sug li[aria-selected="true"]{background:var(--iris-soft)}
+.quick{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.quick button{background:none;border:0;padding:6px 0;color:var(--iris);text-decoration:underline;text-underline-offset:.18em;cursor:pointer;font-weight:500}
+.prio{display:grid;gap:10px;margin-top:6px}
+.prio h2{font:600 1.05rem/1.3 var(--body);letter-spacing:0}
+.prio-chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* stůl s balíčkem */
+.table{background:var(--table);color:var(--table-ink);border-radius:var(--r-l);padding:18px 16px 20px;position:relative;margin-inline:-6px}
+@media(min-width:600px){.table{padding:26px 28px 28px;margin-inline:0;border-radius:34px}}
+@media(min-width:1000px){.table{--bleed:calc((100vw - min(1240px,100vw - 80px))/2);margin-right:calc(-1*var(--bleed));padding-right:var(--bleed);padding-left:36px;border-radius:40px 0 0 40px}}
+.deck-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:14px}
+.deck-head p{font-size:.98rem}
+.deck-head .cnt{font:700 1rem var(--display);white-space:nowrap;opacity:.9}
+.deck{position:relative;height:min(480px,118vw);outline-offset:6px;touch-action:pan-y}
+@media(min-width:600px){.deck{height:clamp(400px,calc(100svh - 400px),540px)}}
+.card{position:absolute;inset:0;background:var(--surface);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-card);display:grid;grid-template-rows:minmax(0,1fr) auto;transform-origin:50% 120%;will-change:transform;user-select:none;-webkit-user-select:none}
+.card.top{cursor:grab;touch-action:pan-y}
+.card.top.drag{cursor:grabbing;transition:none}
+.card.settle{transition:transform .32s var(--ease-out)}
+.card.fly{transition:transform .26s cubic-bezier(.4,0,.8,.6),opacity .26s}
+.card.c2{transform:translateY(10px) rotate(-2.4deg) scale(.985)}
+.card.c3{transform:translateY(18px) rotate(2deg) scale(.97)}
+.card.c2,.card.c3{transition:transform .3s var(--ease-out)}
+@media(max-width:599px){.card.c2{transform:translateY(8px) rotate(-1.2deg) scale(.985)}.card.c3{transform:translateY(15px) rotate(1deg) scale(.97)}}
+.card-photo{position:relative;background:var(--surface-2);min-height:0}
+.card-photo img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.nofoto{height:100%;display:grid;place-content:center;gap:6px;text-align:center;padding:20px;background:repeating-linear-gradient(135deg,var(--surface-2) 0 14px,var(--iris-soft) 14px 28px);color:var(--ink)}
+.nofoto b{font:800 2rem/1 var(--display)}
+.nofoto span{font-size:.92rem;background:var(--surface);padding:4px 10px;border-radius:999px;justify-self:center}
+.card-body{padding:14px 18px 16px;display:grid;gap:5px}
+.card-type{font-size:.9rem;color:var(--ink-2);font-weight:500}
+.card h3{font-size:1.32rem}
+.card-where{font-weight:500}
+.fit{font-size:.96rem;line-height:1.45;margin-top:4px;display:grid;gap:1px}
+.fit b{font-weight:600}
+.stamp{position:absolute;top:18px;padding:6px 16px;border-radius:12px;font:800 1.6rem/1.1 var(--display);color:#fff;opacity:0;pointer-events:none;z-index:2}
+.stamp.a{left:16px;background:var(--ano-fill);transform:rotate(-8deg)}
+.stamp.n{right:16px;background:var(--ne-fill);transform:rotate(8deg)}
+.deck-empty{position:absolute;inset:0;border:2px dashed color-mix(in srgb,var(--table-ink) 45%,transparent);border-radius:22px;display:grid;place-content:center;gap:14px;text-align:center;padding:24px}
+.deck-empty h3{font-size:1.6rem}
+.deck-empty .btn{background:var(--table-ink);color:var(--table)}
+.deck-empty .btn.alt{background:transparent;border-color:color-mix(in srgb,var(--table-ink) 50%,transparent);color:var(--table-ink)}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:32px}
+.act{min-height:60px;border-radius:16px;border:0;cursor:pointer;font:700 1.12rem var(--display);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s var(--ease-out)}
+.act:active{transform:scale(.96)}
+.act small{font:600 .85rem var(--body);background:rgba(0,0,0,.14);border-radius:999px;padding:1px 8px;min-width:24px}
+.act.ne{background:var(--ne-soft);color:var(--ink)}
+.act.mozna{background:var(--mozna-fill);color:var(--ink)}
+.act.ano{background:var(--ano-fill);color:#fff}
+:root[data-theme="light"] .act.ne{background:#fff}
+:root[data-theme="dark"] .act.ano,:root[data-theme="dark"] .seg button[aria-pressed="true"][data-v="ano"],:root[data-theme="dark"] .pill b{color:#04241B}
+:root[data-theme="dark"] .seg button[aria-pressed="true"][data-v="ne"]{color:#10111C}
+.act kbd,.sub-acts kbd{display:none}
+@media(hover:hover) and (pointer:fine){.act kbd,.sub-acts kbd{display:inline-block;font:600 .78rem var(--body);border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.7}}
+.act[disabled],.link-btn[disabled]{opacity:.45;cursor:not-allowed}
+.sub-acts{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.link-btn{background:none;border:0;color:inherit;padding:10px 6px;min-height:44px;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.deck-hint{font-size:.9rem;opacity:.85;margin-top:6px}
+
+/* nástěnka */
+.board-sec{background:var(--surface-2)}
+.cols{display:grid;gap:16px}
+@media(min-width:900px){.cols{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.col{background:var(--surface);border-radius:var(--r-l);padding:14px}
+.col.ano{--c:var(--ano-fill);--cs:var(--ano-soft);--ct:#fff}.col.mozna{--c:var(--mozna-fill);--cs:var(--mozna-soft);--ct:var(--ink)}.col.ne{--c:var(--ne-fill);--cs:var(--ne-soft);--ct:#fff}
+.col-h{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
+.col-h h3{font-size:1.7rem}
+.col-h span{font:700 1.05rem var(--display);background:var(--c);color:var(--ct);min-width:34px;height:34px;border-radius:999px;display:grid;place-items:center;padding:0 10px}
+.col-empty{color:var(--ink);padding:6px 4px 10px;font-size:.98rem}
+.it.slim .it-top{grid-template-columns:minmax(0,1fr)}
+.items{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.it{border:0;border-radius:var(--r-m);padding:12px;display:grid;gap:10px;background:var(--surface)}
+.it-top{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--surface-2)}
+.thumb.none{display:grid;place-items:center;font:800 1.3rem var(--display);color:var(--ink-2)}
+.it h4{font-size:1.08rem;line-height:1.2}
+.it h4 button{background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}
+.it .where{font-size:.94rem;color:var(--ink-2)}
+.it .fit{font-size:.92rem;margin:0}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.seg button{min-height:42px;padding:0 12px;border:0;background:transparent;cursor:pointer;font-weight:600;font-size:.94rem;border-left:1.5px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"][data-v="ano"]{background:var(--ano-fill);color:#fff}
+.seg button[aria-pressed="true"][data-v="mozna"]{background:var(--mozna-fill);color:var(--ink)}
+.seg button[aria-pressed="true"][data-v="ne"]{background:var(--ne-fill);color:#fff}
+.it-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.note{display:grid;gap:4px}
+.note label{font-size:.9rem;font-weight:600;color:var(--ink-2)}
+textarea{width:100%;min-height:76px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);resize:vertical;line-height:1.45}
+.panels{display:grid;gap:16px;margin-top:16px}
+@media(min-width:900px){.panels{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.panel{background:var(--surface);border-radius:var(--r-l);padding:clamp(18px,2.4vw,28px);display:grid;gap:14px}
+.panel h3{font-size:1.5rem}
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.qs h4{font:600 .92rem var(--body);color:var(--ink-2);letter-spacing:0;margin:12px 0 2px}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:8px 4px;cursor:pointer;border-radius:8px}
+.ck input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--iris)}
+.addq{display:flex;gap:8px}
+.field{min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);width:100%;min-width:0}
+.sum{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.95rem;line-height:1.5;max-height:340px;overflow:auto}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.store{display:flex;gap:10px;align-items:flex-start;font-size:.94rem;color:var(--ink-2)}
+.store i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ano-fill);margin-top:.45em}
+.store.bad i{background:var(--mozna-fill)}
+.banner{background:var(--iris-soft);border-radius:var(--r-m);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+
+/* týden */
+.week{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:w;max-width:880px}
+.step{counter-increment:w;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-m);padding:16px 16px 16px 60px;position:relative;display:grid;gap:8px}
+.step::before{content:counter(w);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 1rem var(--display)}
+.step.done{border-color:var(--ano-fill)}
+.step.done::before{content:"✓";background:var(--ano-fill);color:#fff}
+.step h3{font-size:1.2rem}
+.step ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.step li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg);border-radius:10px}
+.done-ck{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;min-height:44px}
+.done-ck input{width:22px;height:22px;accent-color:var(--ano-fill)}
+.week-bar{display:flex;align-items:center;gap:14px;margin-bottom:18px;max-width:880px}
+.bar{flex:1;height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ano-fill);border-radius:999px;transform-origin:left;transition:transform .4s var(--ease-out)}
+
+@media(min-width:1000px){.week-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,72px);align-items:start}.week-grid .sec-head{position:sticky;top:96px;margin:0}}
+/* seznam */
+.rows{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.row{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-l);overflow:hidden;display:grid}
+@media(min-width:760px){.row{grid-template-columns:240px minmax(0,1fr)}}
+.row-photo{aspect-ratio:16/10;background:var(--surface-2)}
+@media(min-width:760px){.row-photo{aspect-ratio:auto;min-height:100%}}
+.row-photo img{width:100%;height:100%;object-fit:cover}
+.row-body{padding:16px 18px;display:grid;gap:8px}
+.row-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.98rem}
+.facts span b{font-weight:600}
+.facts .price{color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.96rem}
+.links a{padding:6px 0;display:inline-block}
+.cmp{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:500}
+.cmp input{width:22px;height:22px;accent-color:var(--iris)}
+.cmpbar{visibility:hidden;position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 10px 10px 18px;display:flex;gap:14px;align-items:center;z-index:60;box-shadow:var(--shadow);transition:transform .3s var(--ease-out);width:max-content;max-width:calc(100% - 32px)}
+.cmpbar.on{transform:translate(-50%,0);visibility:visible}
+.cmpbar .btn{background:var(--bg);color:var(--ink)}
+
+/* mapa */
+.map-grid{display:grid;gap:20px}
+@media(min-width:1000px){.map-grid{grid-template-columns:minmax(0,1fr) 300px;align-items:start}}
+.mapbox{background:var(--surface);border-radius:var(--r-l);padding:clamp(8px,2vw,24px);position:relative}
+.mapbox svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
+.kraj{fill:var(--surface-2);stroke:var(--surface);stroke-width:1.4}
+.reka{fill:none;stroke:var(--line);stroke-width:1}
+.pin{fill:var(--ink);opacity:.78}
+.pin.z{fill:var(--iris);opacity:.95}
+.pin.p{fill:var(--mozna-fill);stroke:var(--ink);stroke-width:1;opacity:1}
+.v-ano{fill:var(--ano-fill);stroke:var(--surface);stroke-width:1.5}.v-mozna{fill:var(--mozna-fill);stroke:var(--surface);stroke-width:1.5}.v-ne{fill:var(--ne-fill);stroke:var(--surface);stroke-width:1.5}
+.here{fill:color-mix(in srgb,var(--iris) 16%,transparent);stroke:var(--iris);stroke-width:2}
+.hover-ring{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:10px;font-size:.92rem;transform:translate(-50%,-130%);white-space:nowrap;z-index:5}
+.tip[hidden]{display:none}
+.legend{display:grid;gap:10px;font-size:.98rem}
+.legend div{display:flex;align-items:center;gap:10px}
+.legend svg{flex:none}
+.map-side{display:grid;gap:18px}
+.map-pick{background:var(--surface);border-radius:var(--r-m);padding:16px;display:grid;gap:10px}
+
+/* prémiové */
+.prem{background:var(--prem-bg);color:var(--prem-ink)}
+.prem .lead{color:var(--prem-2)}
+.prem a{color:inherit}
+.prem-list{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,380px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 20px;margin-inline:-16px;scrollbar-color:var(--prem-line) transparent}
+@media(min-width:900px){.prem-list{padding-inline:40px;margin-inline:-40px;scroll-padding-inline:40px}}
+.pc{scroll-snap-align:start;background:var(--prem-card);border:1px solid var(--prem-line);border-radius:var(--r-l);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.pc-photo{aspect-ratio:4/3;background:var(--prem-line)}
+.pc-photo img{width:100%;height:100%;object-fit:cover}
+.pc-body{padding:16px 18px 18px;display:grid;gap:8px;grid-template-rows:auto auto auto 1fr}
+.pc-body .btn-row{align-self:end}
+.tag{justify-self:start;display:inline-block;font-size:.86rem;font-weight:600;padding:3px 10px;border-radius:999px;border:1.5px solid currentColor}
+.pc p{font-size:.98rem;color:var(--prem-2)}
+.pc .btn-row{margin-top:6px}
+.prem .btn.ghost{color:var(--prem-ink);border-color:var(--prem-line)}
+.prem .btn{background:var(--prem-ink);color:var(--prem-bg)}
+.prem .btn.ghost{background:transparent}
+
+/* Gabriella */
+.guide{display:grid;gap:28px}
+@media(min-width:900px){.guide{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:start}}
+.guide-photo{border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/5;max-width:440px;position:relative}
+.guide-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.guide-copy{display:grid;gap:18px}
+.guide ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.form{display:grid;gap:12px;background:var(--surface);border-radius:var(--r-l);padding:clamp(18px,2.4vw,28px)}
+.form label{display:grid;gap:5px;font-weight:600}
+.form label span{font-weight:400;color:var(--ink-2);font-size:.92rem}
+.form .ck{font-weight:500}
+.err{color:var(--mozna);font-weight:600}
+
+/* detail */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(980px,100%);max-width:100%;max-height:100dvh;height:100dvh;margin:0 auto;box-shadow:var(--shadow)}
+@media(min-width:760px){dialog{height:fit-content;max-height:calc(100dvh - 48px);margin:24px auto;border-radius:var(--r-l)}}
+dialog::backdrop{background:rgba(17,15,38,.6)}
+dialog[open]{animation:dlg .3s var(--ease-out)}
+@keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.d-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.d-photo{aspect-ratio:16/9;max-height:420px;width:100%;background:var(--surface-2)}
+.d-photo img{width:100%;height:100%;object-fit:cover}
+.d-body{padding:clamp(16px,3vw,32px);display:grid;gap:22px}
+.d-body h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.d-grid{display:grid;gap:22px}
+@media(min-width:760px){.d-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+dl{margin:0;display:grid;gap:0}
+dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--ink-2);font-size:.95rem}
+dd{margin:0;overflow-wrap:anywhere}
+.d-side{display:grid;gap:14px;align-content:start}
+.box{background:var(--surface);border-radius:var(--r-m);padding:16px;display:grid;gap:10px}
+.box h3{font-size:1.1rem}
+.navs{display:grid;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--display);font-size:1.05rem}
+tbody th{color:var(--ink-2);font-weight:500;white-space:nowrap}
+.tw{overflow-x:auto}
+
+/* patička */
+footer{background:var(--surface-2);padding-block:48px 96px;font-size:.96rem}
+.foot{display:grid;gap:28px}
+@media(min-width:900px){.foot{grid-template-columns:1.2fr 1fr 1fr}}
+footer h3{font-size:1.05rem;margin-bottom:8px}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+footer p+p{margin-top:8px}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:80;transition:transform .4s ease;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+#print{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js h2.rv .w{opacity:1;transform:none}
+}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block;color:#000;background:#fff;font:11pt/1.45 Georgia,serif;padding:0}
+  #print h1{font:700 20pt/1.2 sans-serif;letter-spacing:0;margin:0 0 4pt}
+  #print h2{font:700 14pt/1.2 sans-serif;margin:16pt 0 4pt}
+  #print h3{font:700 11pt/1.2 sans-serif;margin:10pt 0 2pt}
+  #print .ph{break-inside:avoid;border-top:1pt solid #000;padding-top:6pt;margin-top:12pt}
+  #print .ln{border-bottom:.5pt solid #777;height:18pt;display:block}
+  #print ul{margin:4pt 0;padding-left:14pt}
+  #print p{margin:2pt 0}
+}
+
+/* ===== kolo 2 ===== */
+:root{
+  --bg:#F6F5F9; --surface:#FFFFFF; --surface-2:#ECEBF2; --ink:#1B1836; --ink-2:#4A4860; --line:#DAD8E4; --field:#807D9C;
+  --iris-soft:#E6E2FA; --on-ano:#FFFFFF; --on-mozna:#1B1836; --on-ne:#FFFFFF;
+  --ne-btn:color-mix(in srgb,#fff 88%,var(--table)); --ne-btn-ink:#1B1836; --ne-btn-line:transparent;
+}
+:root[data-theme="dark"]{
+  --bg:#121120; --surface:#1C1B2E; --surface-2:#252438; --ink:#EFEEF6; --ink-2:#B8B5CC; --line:#3A3852; --field:#807DA6;
+  --iris-soft:#2C2760; --on-ano:#04241B; --on-mozna:#1B1836; --on-ne:#10111C;
+  --ne-btn:#D9D6EE; --ne-btn-ink:#1B1836; --ne-btn-line:transparent;
+  --prem-bg:#1E1A48; --prem-ink:#F1EFFC; --prem-2:#C9C2F2; --prem-card:#28235C; --prem-line:#4A4496;
+}
+html,body{overflow-x:clip}
+.hero{overflow-x:clip}
+.table :focus-visible{outline-color:var(--table-ink)}
+.table .card :focus-visible{outline-color:var(--iris)}
+.prem :focus-visible{outline-color:var(--prem-ink)}
+#deck:focus-visible{border-radius:28px;outline-offset:6px}
+h2[tabindex="-1"]:focus{outline:none}
+
+/* hlavička a spodní lišta */
+.theme{flex:none}
+.nav{margin-right:6px}
+@media(max-width:999px){.top .pill{display:none}body{padding-bottom:72px}.cmpbar,.toast{bottom:84px}}
+@media(max-width:420px){.brand{font-size:1.05rem}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{min-height:60px;display:grid;place-content:center;justify-items:center;gap:2px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.875rem;position:relative}
+.tabs a i{display:block;width:22px;height:4px;border-radius:2px;background:var(--line)}
+.tabs a.cur i{background:var(--iris)}
+.tabs b{position:absolute;top:6px;right:calc(50% - 34px);background:var(--ano-fill);color:var(--on-ano);border-radius:999px;min-width:20px;height:20px;font-size:.78rem;display:grid;place-items:center;padding:0 5px}
+.tabs b[hidden]{display:none}
+@media(min-width:1000px){.tabs{display:none}}
+.pill b{color:var(--on-ano)}
+
+/* úvod */
+@media(max-width:999px){.table{margin-inline:0}}
+.acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.act{gap:6px;padding:0 6px;white-space:nowrap}
+.place input{border-color:var(--ink)}
+.place input::placeholder,.field::placeholder,textarea::placeholder{color:var(--ink-2);opacity:1}
+.quick button{min-height:44px;padding:0 4px}
+.sug li{min-height:44px;align-items:center}
+.sug li span{white-space:nowrap}
+.field,textarea{border-color:var(--field)}
+
+/* karta: fakta nad fotkou, žádné naklápění */
+.card{transform-origin:50% 50%;grid-template-rows:auto minmax(0,1fr)}
+.card.c2{transform:translateY(9px) scale(.975)}
+.card.c3{transform:translateY(18px) scale(.95)}
+@media(max-width:599px){.card.c2{transform:translateY(8px) scale(.975)}.card.c3{transform:translateY(16px) scale(.95)}}
+.card.fly{transition:transform .2s var(--ease-out),opacity .2s var(--ease-out)}
+.card-photo{height:clamp(130px,19vh,190px);min-height:0}
+.card-photo.small{padding:12px;display:grid;place-items:center}
+.card-photo.small img{width:auto;height:100%;max-width:100%;object-fit:contain;border-radius:12px}
+.nofoto{height:auto;min-height:84px;padding:14px 18px;display:grid;place-content:center start;justify-items:start;text-align:left;gap:2px;background:var(--surface-2);color:var(--ink)}
+.nofoto b{font:700 1.5rem/1.1 var(--display)}
+.nofoto span{background:none;padding:0;font-size:.92rem;color:var(--ink-2);justify-self:start}
+.row-photo .nofoto{height:100%;place-content:center}
+.card-body{padding:14px 18px 16px;gap:6px;align-content:start;overflow:hidden}
+.card h3{font-size:1.28rem}
+.card-type{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:6px 0 2px}
+.cf div{display:block;padding:0;border:0}
+.cf dt{font-size:.84rem;color:var(--ink-2)}
+.cf dd{font-weight:500;line-height:1.3;font-size:1rem}
+.fit{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.it .fit,.row .fit,.d-body .fit{border:0;padding:0}
+.fit b{color:var(--ink)!important}
+.fit span::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em;background:var(--ne-fill)}
+.fit .ok::before{background:var(--ano-fill)}
+.fit .na::before{background:transparent;box-shadow:inset 0 0 0 2px var(--mozna-fill)}
+.fit .plain::before{display:none}
+.stamp{display:none}
+.tag{border-width:1.5px;white-space:nowrap}
+.tag.prem-tag{border-color:var(--mozna-fill);box-shadow:inset 0 2px 0 var(--mozna-fill)}
+
+/* tlačítka na stole */
+.act{min-height:60px}
+.act small{background:rgba(0,0,0,.14);color:inherit}
+.act.ano{background:var(--ano-fill);color:var(--on-ano)}
+.act.mozna{background:var(--mozna-fill);color:var(--on-mozna)}
+.act.ne,:root[data-theme="light"] .act.ne{background:var(--ne-btn);color:var(--ne-btn-ink);box-shadow:inset 0 0 0 2px var(--ne-btn-line)}
+.act.hot{outline:3px solid var(--table-ink);outline-offset:3px}
+.act[disabled],.act.ne[disabled]{opacity:1;background:color-mix(in srgb,var(--table-ink) 14%,transparent);color:color-mix(in srgb,var(--table-ink) 62%,transparent);box-shadow:none}
+.link-btn[disabled]{opacity:1;color:color-mix(in srgb,var(--table-ink) 62%,transparent);text-decoration:none}
+@media(hover:hover) and (pointer:fine){.act kbd,.sub-acts kbd{opacity:1}}
+.deck-empty .btn{min-height:48px}
+.sample-note{font-size:.92rem;background:color-mix(in srgb,var(--table-ink) 14%,transparent);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+
+/* nástěnka */
+.col{background:var(--surface);box-shadow:inset 0 5px 0 var(--c);padding:18px 14px 14px}
+.col.ano{--ct:var(--on-ano)}.col.mozna{--ct:var(--on-mozna)}.col.ne{--ct:var(--on-ne)}
+.it{background:var(--bg)}
+.it-top{grid-template-columns:minmax(0,1fr)}
+.it-top.ph{grid-template-columns:64px minmax(0,1fr)}
+.it h4 button{min-height:44px;display:inline-flex;align-items:center}
+.seg button{min-height:44px;padding:0 14px}
+.seg button[aria-pressed="true"][data-v="ano"]{background:var(--ano-fill);color:var(--on-ano)}
+.seg button[aria-pressed="true"][data-v="mozna"]{background:var(--mozna-fill);color:var(--on-mozna)}
+.seg button[aria-pressed="true"][data-v="ne"]{background:var(--ne-fill);color:var(--on-ne)}
+.seg{border-color:var(--field)}.seg button{border-left-color:var(--field)}
+.piles{display:grid;gap:12px}
+@media(min-width:760px){.piles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pile{background:var(--surface);border-radius:var(--r-m);padding:18px 16px 16px;box-shadow:inset 0 5px 0 var(--c)}
+.pile h3{font-size:1.3rem;margin-bottom:4px}
+.pile.ano{--c:var(--ano-fill)}.pile.mozna{--c:var(--mozna-fill)}.pile.ne{--c:var(--ne-fill)}
+.more-ne{margin-top:10px}
+.more-ne summary,.fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.fold>summary{font:700 1.5rem var(--display);list-style:none;justify-content:space-between;gap:12px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font:500 1.6rem var(--body);line-height:1}
+.fold[open]>summary::after{content:"–"}
+.err{color:var(--ink);font-weight:600}
+.err:not(:empty){border-left:4px solid var(--mozna-fill);padding-left:10px}
+.btn.sm{min-height:44px}
+.share-more{display:grid;gap:10px}
+.share-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--iris)}
+.banner{display:grid;gap:12px}
+.banner ul{margin:6px 0 0;padding-left:1.2em}
+
+/* kroky jako rozbalovací seznam */
+.week{gap:8px}
+.step{padding:0;display:block}
+.step::before{display:none}
+.step>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;min-height:56px}
+.step>summary::-webkit-details-marker{display:none}
+.step>summary .n{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 1rem var(--display)}
+.step.done>summary .n{background:var(--ano-fill);color:var(--on-ano)}
+.step>summary h3{font-size:1.12rem}
+.step>summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--ink-2)}
+.step[open]>summary::after{content:"–"}
+.step-body{padding:0 16px 16px 60px;display:grid;gap:8px}
+@media(max-width:599px){.step-body{padding-left:16px}}
+.step li a,.links a,dd a{min-height:44px;display:inline-flex;align-items:center}
+.links{gap:0 18px}
+.done-ck{min-height:44px}
+
+/* seznam */
+@media(max-width:759px){.row-photo{aspect-ratio:16/8}.row-photo:has(.nofoto){aspect-ratio:auto}}
+.cmp{min-height:44px}
+.tw-hint{display:none}
+@media(max-width:759px){.tw-hint{display:block}}
+
+/* mapa */
+.mapbox svg{cursor:pointer}
+.mapbox.zoom .pin{r:1.1px}.mapbox.zoom .pin.p{r:2.2px;stroke-width:.5}
+.mapbox.zoom .kraj{stroke-width:.5}.mapbox.zoom .reka{stroke-width:.4}
+.mapbox.zoom .v-ano,.mapbox.zoom .v-mozna,.mapbox.zoom .v-ne{r:2.6px;stroke-width:.6}
+.mapbox.zoom .here,.mapbox.zoom .hover-ring{stroke-width:.7}
+.city{font:600 11px var(--body);fill:var(--ink-2);paint-order:stroke;stroke:var(--surface-2);stroke-width:3px;pointer-events:none}
+.mapbox.zoom .city{font-size:4.5px;stroke-width:1.2px}
+.map-tools{position:absolute;right:14px;top:14px}
+.map-homes{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.map-homes button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;min-height:44px;cursor:pointer;color:inherit}
+.map-homes button b{display:block;text-decoration:underline;text-decoration-color:var(--field);text-underline-offset:.2em}
+.map-homes span{font-size:.92rem;color:var(--ink-2)}
+
+/* prémiové */
+.prem{border-top:3px solid var(--mozna-fill)}
+.prem-list{scroll-padding-inline:16px}
+.prem .tag{border-color:var(--mozna-fill);box-shadow:inset 0 2px 0 var(--mozna-fill)}
+.form label em{font-style:normal;color:var(--ink-2);font-weight:400}
+
+.brand{min-height:44px}
+#qs label{min-height:44px;align-items:center}
+.field,.it textarea,input[type=text],input[type=email],input[type=search]{min-height:48px}
+/* kratší mobil */
+[hidden]{display:none!important}
+@media(max-width:759px){
+ .it .fit{display:none}
+ .it textarea{min-height:52px;height:auto;field-sizing:content;max-height:160px}
+ .act kbd{display:none!important}
+ .act{font-size:1.02rem;gap:5px}
+ .sum{max-height:190px}
+ .guide-photo{aspect-ratio:5/4;max-width:none}
+ .guide-photo img{object-position:50% 12%}
+}
+@media(max-width:359px){.act small{display:none}}
+
+/* ===== kolo 3 ===== */
+/* fotky: vždy uvnitř rámečku */
+.card-photo{position:relative;overflow:hidden;background:var(--surface-2)}
+.card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;max-width:none}
+.card-photo.small{padding:0;display:block}
+.card-photo.small::before{content:"";position:absolute;inset:-24px;background:var(--ph) center/cover;filter:blur(18px) saturate(.8);opacity:.55}
+.card-photo.small img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
+.d-photo{position:relative;overflow:hidden}
+.d-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d-photo.small{aspect-ratio:auto;height:240px}
+.d-photo.small::before{content:"";position:absolute;inset:-24px;background:var(--ph) center/cover;filter:blur(18px) saturate(.8);opacity:.55}
+.d-photo.small img{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
+/* karta: na počítači fotka vyplní zbytek, balíček je vidět posunem */
+.card.c2{transform:translate(9px,10px) scale(.975);filter:brightness(.96)}
+.card.c3{transform:translate(18px,20px) scale(.95);filter:brightness(.92)}
+@media(max-width:599px){.card.c2{transform:translate(5px,8px) scale(.975)}.card.c3{transform:translate(10px,16px) scale(.95)}}
+@media(min-width:1000px){
+ .card{grid-template-rows:minmax(0,1fr) auto}
+ .card-photo{height:auto;min-height:170px}
+ .card:has(.nofoto){grid-template-rows:auto minmax(0,1fr)}
+ .card .nofoto{min-height:128px}
+ .deck{margin-right:20px}
+}
+.cf .cf-price dd{color:var(--ink-2);font-weight:400}
+/* po roztřídění řada tlačítek mizí, stůl má vlastní výzvy */
+.table:has(.deck-empty) .acts{display:none}
+:root .acts .act[disabled],:root[data-theme] .acts .act[disabled]{opacity:1;background:color-mix(in srgb,var(--table-ink) 14%,transparent);color:color-mix(in srgb,var(--table-ink) 62%,transparent);box-shadow:none}
+.act.mozna small{background:rgba(255,255,255,.5)}
+/* úvod: CSS animace od prvního vykreslení */
+@media(prefers-reduced-motion:no-preference){
+ h1 .ln{animation:ln .6s cubic-bezier(.2,.8,.2,1) both}
+ h1 .ln:nth-child(2){animation-delay:.08s}
+ .deck.deal .card{animation:deal .5s cubic-bezier(.2,.8,.2,1) both}
+ .deck.deal .card.c2{animation-delay:.07s}.deck.deal .card.c3{animation-delay:.14s}
+}
+@keyframes ln{from{opacity:0;transform:translateY(40%)}}
+@keyframes deal{from{opacity:0;translate:0 36px}}
+/* spodní lišta nesmí zakrýt fokus */
+@media(max-width:999px){html{scroll-padding-bottom:84px}html:has(.cmpbar.on.vis){scroll-padding-bottom:160px}}
+html{scroll-padding-top:84px}
+/* lišta porovnání jen u seznamu */
+.cmpbar.on:not(.vis){transform:translate(-50%,160%);visibility:hidden}
+@media(max-width:999px){.cmpbar{padding:6px 6px 6px 14px;gap:10px}}
+/* porovnání na mobilu pod sebou */
+@media(max-width:599px){
+ .tw-hint{display:none!important}
+ #cmpDlg table,#cmpDlg tbody,#cmpDlg tr,#cmpDlg td,#cmpDlg th{display:block;width:auto;min-width:0}
+ #cmpDlg thead{display:none}
+ #cmpDlg tbody tr{padding:10px 0;border-bottom:1.5px solid var(--line)}
+ #cmpDlg tbody th{font:700 1rem var(--display);padding:0 0 4px;border:0;background:none;position:static}
+ #cmpDlg td{padding:4px 0;border:0}
+ #cmpDlg td::before{content:attr(data-h);display:block;font-size:.84rem;color:var(--ink-2)}
+}
+/* mobil: pole a tlačítko pod sebou, seznam s miniaturou */
+@media(max-width:480px){.place-row{flex-wrap:wrap}.place input,.place .btn{flex:1 1 100%}}
+@media(max-width:759px){
+ .row{grid-template-columns:94px minmax(0,1fr)}
+ .row-photo{display:block;aspect-ratio:1;min-height:0;width:64px;height:64px;align-self:start;margin:16px 0 0 16px;border-radius:12px;overflow:hidden}
+ .row-body{padding-left:0}
+ .row:has(.nofoto){grid-template-columns:minmax(0,1fr)}.row:has(.nofoto) .row-photo{display:none}.row:has(.nofoto) .row-body{padding-left:18px}
+}
+.chip .tick{border-radius:4px}
+.step-body a.sumlink{display:inline-flex;min-height:44px;align-items:center}
+.pick-dot{fill:var(--iris);stroke:var(--surface);stroke-width:1.5}
+.pick-ring{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+/* ===== po hodnocení kola 3 ===== */
+/* balíček stohovaný mřížkou: karta roste podle obsahu, věta Sedí se nikdy neuřízne */
+.deck{display:grid;height:auto;min-height:min(480px,118vw)}
+@media(min-width:600px){.deck{height:auto;min-height:clamp(400px,calc(100svh - 400px),540px)}}
+.deck>.card,.deck>.deck-empty{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.card-body{overflow:visible}
+/* spodní karty vykukují jen dolní hranou, bez proužků cizích fotek */
+.deck>.card{transform-origin:50% 100%}
+.card.c2{transform:translateY(10px) scale(.965);filter:brightness(.96)}
+.card.c3{transform:translateY(20px) scale(.93);filter:brightness(.92)}
+@media(max-width:599px){.card.c2{transform:translateY(8px) scale(.965)}.card.c3{transform:translateY(16px) scale(.93)}}
+@media(min-width:1000px){.deck{margin-right:0}}
+/* tlačítka nad stínem karty */
+.acts{position:relative;z-index:4;margin-top:36px}
+/* karta bez fotky: stejná kompozice jako s fotkou */
+.card:has(.nofoto){grid-template-rows:minmax(96px,1fr) auto}
+@media(min-width:1000px){.card:has(.nofoto){grid-template-rows:minmax(0,1fr) auto}}
+.card .nofoto{height:100%;min-height:96px;align-content:end;padding:22px;background:color-mix(in srgb,var(--table) 7%,var(--surface-2))}
+.card .nofoto b{font-size:clamp(1.6rem,2.6vw,2.4rem)}
+/* krátká cena na mobilní kartě */
+.cf .ps{display:none}
+@media(max-width:599px){.card .cf .pl{display:none}.card .cf .ps{display:inline}}
+/* po roztřídění zmizí i stará nápověda */
+:root:has(#deck .deck-empty h3) #deckHint{display:none}
+/* mobilní seznam: tři odkazy v jedné řadě */
+@media(max-width:759px){
+ .row .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-right:16px}
+ .row .links a{justify-content:center;text-align:center;border:1.5px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.15;padding:4px 6px}
+ .row .links .lg{display:none}
+}
+.links .sh{display:none}
+@media(max-width:759px){.row .links .sh{display:inline}}
+/* mobilní porovnání: domovy očíslované, u údajů jen číslo */
+.cmp-legend{display:none}
+@media(max-width:599px){
+ .cmp-legend{display:grid;gap:6px;list-style:none;margin:0 0 10px;padding:0}
+ .cmp-legend li{display:flex;gap:10px;align-items:center;font-weight:600}
+ .cmp-n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--iris-soft);color:var(--ink);font:700 .9rem var(--display)}
+ #cmpDlg td{display:flex!important;gap:10px;align-items:baseline}
+ #cmpDlg td::before{content:attr(data-n);flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--iris-soft);color:var(--ink);font:700 .9rem var(--display)}
+}
+/* hláška nikdy nespolkne klepnutí a na mobilu je nahoře */
+.toast{pointer-events:none}
+@media(max-width:999px){.toast{bottom:auto;top:76px;transform:translate(-50%,-220%)}.toast.on{transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tridit">Přeskočit na třídění domovů</a>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Průvodce domovy</a>
+    <nav class="nav" aria-label="Hlavní">
+      <a href="#tridit">Třídit</a><a href="#mapa">Mapa</a><a href="#tyden">Kroky na tento týden</a><a href="#premiove">Prémiové rezidence</a><a href="#gabriella">S Gabriellou</a>
+    </nav>
+    <a class="pill" href="#nastenka">Nástěnka <b id="pillN" aria-hidden="true">0</b><span class="vh" id="pillT"></span></a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Přepnout světlý a tmavý režim">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="tridit" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="h1" aria-label="Domov pro rodiče vyberte spolu."><span class="ln" aria-hidden="true">Domov pro rodiče</span><span class="ln" aria-hidden="true">vyberte spolu.</span></h1>
+      <p class="lead hero-lead">Projděte domovy v okolí jeden po druhém, rozdělte je na Ano, Možná a Vyřadit a pošlete výběr sourozencům.<span class="d-only"> V přehledu je 955 domovů z registru MPSV a 14 soukromých rezidencí.</span></p>
+      <form class="place" id="placeForm" autocomplete="off" role="search">
+        <label for="placeIn">Kde má domov být?</label>
+        <div class="place-row">
+          <input id="placeIn" type="search" placeholder="Obec, třeba Mělník" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-describedby="placeMsg">
+          <button class="btn" type="submit">Ukázat domovy</button>
+        </div>
+        <ul class="sug" id="sug" role="listbox" aria-label="Nalezená místa" hidden data-lenis-prevent></ul>
+        <p class="small" id="placeMsg" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="table" id="stul">
+      <div class="deck-head"><p id="deckCtx">Ukázka na zkoušku</p><span class="cnt" id="deckCnt"></span></div>
+      <noscript><p>Třídění potřebuje zapnutý JavaScript. Bez něj si domovy najdete v registru poskytovatelů sociálních služeb MPSV.</p></noscript>
+      <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="balíček domovů" aria-label="Domovy k roztřídění" aria-describedby="deckKeys"></div>
+      <div class="acts">
+        <button class="act ne" type="button" data-vote="ne"><kbd aria-hidden="true">←</kbd>Vyřadit <small id="nNe" aria-hidden="true">0</small></button>
+        <button class="act mozna" type="button" data-vote="mozna"><kbd aria-hidden="true">↓</kbd>Možná <small id="nMozna" aria-hidden="true">0</small></button>
+        <button class="act ano" type="button" data-vote="ano">Ano <small id="nAno" aria-hidden="true">0</small><kbd aria-hidden="true">→</kbd></button>
+      </div>
+      <div class="sub-acts">
+        <button class="link-btn" type="button" id="undoBtn" disabled>Vrátit krok <kbd aria-hidden="true">Z</kbd></button>
+        <button class="link-btn" type="button" id="detailBtn">Detail domova</button>
+      </div>
+      <p class="deck-hint" id="deckHint"></p>
+      <p class="vh" id="deckKeys">Šipka vpravo Ano, šipka vlevo Vyřadit, šipka dolů Možná, klávesa Z o krok zpět, Enter detail.</p>
+      <p class="vh" aria-live="polite" id="live"></p>
+    </div>
+
+    <div class="hero-more">
+      <div class="quick" aria-label="Rychlá volba místa"><span class="small">Nebo rovnou:</span>
+        <button type="button" data-q="Brno">Brno</button><button type="button" data-q="Ostrava">Ostrava</button><button type="button" data-q="Plzeň">Plzeň</button><button type="button" data-q="Mělník">Mělník</button><button type="button" data-q="Praha 4">Praha 4</button>
+      </div>
+      <div class="prio" role="group" aria-labelledby="prioH">
+        <h2 id="prioH">Co je pro nás důležité <span class="small" style="font-weight:400">(nepovinné, jde kdykoli změnit)</span></h2>
+        <div class="prio-chips" id="prio"></div>
+        <p class="small" id="prioNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec board-sec" id="nastenka" aria-labelledby="hN">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="hN" tabindex="-1">Rodinná nástěnka</h2>
+      <p class="lead" id="boardLead"></p>
+    </div>
+    <div id="importBanner"></div>
+    <div id="boardEmpty" class="piles">
+      <div class="pile ano"><h3>Ano</h3><p>Domovy, kam chcete zavolat a zajet se podívat.</p></div>
+      <div class="pile mozna"><h3>Možná</h3><p>Domovy, o kterých si chcete nejdřív promluvit s rodinou.</p></div>
+      <div class="pile ne"><h3>Vyřazené</h3><p>Zůstanou sepsané, ať je nikdo nenavrhuje znovu.</p></div>
+    </div>
+    <div id="boardFull" hidden>
+      <div class="cols" id="cols"></div>
+      <div class="panels">
+        <details class="panel fold" id="qPanel">
+          <summary>Otázky na prohlídku</summary>
+          <p class="small">Nemusíte se ptát na všechno. Odškrtněte, co je pro vás důležité; vybrané otázky se vytisknou ke každému domovu z Ano s místem na odpověď.</p>
+          <div class="qs" id="qs"></div>
+          <form class="addq" id="addQ" style="align-items:end"><label class="note" style="flex:1"><span style="font-weight:600">Vlastní otázka</span><input class="field" id="newQ" maxlength="140"></label><button class="btn quiet" type="submit">Přidat</button></form>
+        </details>
+        <div class="panel" aria-labelledby="hS">
+          <h3 id="hS">Poslat sourozencům</h3>
+          <label class="note"><span style="font-weight:600">Vaše jméno (podepíše shrnutí a poznámky)</span><input class="field" id="meIn" maxlength="40" autocomplete="given-name"></label>
+          <div class="sum" id="sum" tabindex="0" role="region" aria-label="Náhled shrnutí" data-lenis-prevent></div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="shareBtn" hidden>Poslat shrnutí</button>
+            <a class="btn" id="mailBtn" href="#">Otevřít v e-mailu</a>
+          </div>
+          <p class="small" id="mailNote" role="status" hidden></p>
+          <details class="share-more" id="shareMore">
+            <summary>Další možnosti: kopírovat, odkaz, tisk</summary>
+            <div class="btn-row">
+              <button class="btn quiet" type="button" id="copyBtn">Zkopírovat text</button>
+              <button class="btn quiet" type="button" id="linkBtn">Zkopírovat odkaz s výběrem</button>
+              <button class="btn quiet" type="button" id="printBtn">Vytisknout nebo uložit PDF</button>
+            </div>
+          </details>
+          <p class="store" id="store"><i aria-hidden="true"></i><span></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="mapa" aria-labelledby="hM">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="hM">Všech 969 domovů na mapě</h2>
+      <p class="lead">Klepněte tam, kde rodič žije nebo kam za ním budete jezdit. Mapa se přiblíží a vypíše domovy v okolí.</p>
+    </div>
+    <div class="map-grid">
+      <div class="mapbox" id="mapbox">
+        <svg id="map" viewBox="0 0 1000 573" role="img" aria-label="Mapa České republiky s 969 domovy pro seniory jako body. Místo vyberete také polem Kde má domov být nahoře na stránce."></svg>
+        <div class="tip" id="tip" hidden></div>
+        <div class="map-tools"><button class="btn sm quiet" type="button" id="mapReset" hidden>Celá republika</button></div>
+      </div>
+      <div class="map-side">
+        <div class="map-pick" id="mapPick" aria-live="polite"><p>Klepněte do mapy, nebo napište obec do pole nahoře.</p></div>
+        <div class="legend" aria-label="Legenda">
+          <div><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="4.5" class="pin"/></svg>Domov pro seniory</div>
+          <div><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="4.5" class="pin z"/></svg>Domov se zvláštním režimem</div>
+          <div><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" class="pin p"/></svg>Prémiová rezidence (14)</div>
+          <div><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" class="v-ano"/></svg>Naše Ano</div>
+          <div><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" class="v-mozna"/></svg>Naše Možná</div>
+        </div>
+        <p class="small">Polohu domovů známe na úrovni obce, proto jsou body ve stejné obci rozestoupené kolem jejího středu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tyden" aria-labelledby="hT" style="padding-top:0">
+  <div class="wrap week-grid">
+    <div class="sec-head">
+      <h2 id="hT">Co udělat tento týden</h2>
+      <p class="lead">Sedm kroků od telefonátu po žádost. Vyplňují se podle domovů, které máte v Ano.</p>
+      <div class="week-bar" style="margin:8px 0 0"><strong id="weekTxt"></strong><div class="bar" aria-hidden="true"><i id="weekBar"></i></div></div>
+    </div>
+    <div>
+    <div class="week" id="week"></div>
+    <p class="small" style="margin-top:16px;max-width:880px">Obecný postup, ne právní rada. Podmínky se u domovů liší, ověřte je u sociální pracovnice domova a na Úřadu práce. Zdroje: <a href="https://mpsv.gov.cz/pro-klienty-/-pecujici-osoby" target="_blank" rel="noopener">MPSV, Pro klienty a pečující osoby</a>, <a href="https://mpsv.gov.cz/up-cz/prispevek-na-peci" target="_blank" rel="noopener">Úřad práce, Příspěvek na péči</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="seznam" aria-labelledby="hL" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="hL">Tytéž domovy jako seznam</h2>
+      <p class="lead" id="listLead"></p>
+    </div>
+    <ul class="rows" id="rows"></ul>
+    <div class="btn-row" style="margin-top:16px"><button class="btn ghost" type="button" id="moreRows">Ukázat další domovy</button></div>
+  </div>
+  <div class="cmpbar" id="cmpbar" role="region" aria-label="Porovnání"><span id="cmpTxt"></span><button class="btn sm" type="button" id="cmpOpen">Porovnat vedle sebe</button></div>
+</section>
+
+<section class="sec prem" id="premiove" aria-labelledby="hP">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="hP">Prémiové soukromé rezidence</h2>
+      <p class="lead">Čtrnáct soukromých rezidencí s vyšším standardem a plnou cenou. Vedeme je zvlášť: mezi běžné registrované domovy k třídění se nedostanou a na nástěnku je přidáte jen sami.</p>
+    </div>
+    <div class="prem-list" id="premList" tabindex="0" role="list" aria-label="Prémiové rezidence, posuňte do strany"></div>
+  </div>
+</section>
+
+<section class="sec" id="gabriella" aria-labelledby="hG">
+  <div class="wrap guide">
+    <div>
+      <div class="guide-photo"><img data-src="../guide.jpg" alt="Gabriella, průvodkyně služby Stěhování s citem" width="719" height="900"><noscript><img src="../guide.jpg" alt="Gabriella, průvodkyně služby Stěhování s citem" loading="lazy"></noscript></div>
+    </div>
+    <div class="guide-copy">
+      <h2 id="hG">Na prohlídky nemusíte sami. Gabriella pojede s vámi.</h2>
+      <p class="lead">Služba Stěhování s citem: Gabriella s vaší rodinou vybrané domovy objede a pomůže vám rozhodnout se. Od 7 900 Kč.</p>
+      <ul>
+        <li>Pošlete jí svou nástěnku, ať ví, mezi čím vybíráte.</li>
+        <li>Domluvíte se e-mailem, v klidu a písemně.</li>
+        <li>Rozhodnutí zůstává na vás a na rodiči.</li>
+      </ul>
+      <form class="form" id="reqForm" novalidate>
+        <h3>Nezávazná poptávka</h3>
+        <label>Jméno <em>(povinné)</em><input class="field" name="jmeno" required autocomplete="name" aria-describedby="reqErr"></label>
+        <label>E-mail, na který odpovíme <em>(povinné)</em><input class="field" name="email" type="email" required autocomplete="email" aria-describedby="reqErr"></label>
+        <label>Co potřebujete <span>stačí pár vět: kde rodič žije, jak moc to spěchá</span><textarea name="zprava" rows="3"></textarea></label>
+        <label class="ck"><input type="checkbox" name="vyber" checked><span id="reqSel" style="font-size:1rem;color:var(--ink)">Přiložit náš výběr z nástěnky</span></label>
+        <p class="err" id="reqErr" role="alert"></p>
+        <div class="btn-row"><button class="btn" type="submit">Připravit poptávku</button></div>
+        <p class="small" id="reqNote">Tlačítko otevře váš e-mail se zprávou připravenou pro petr@gratzer.cz. Odešlete ji sami, až budete chtít.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h3>Průvodce domovy</h3>
+      <p>Přehled 955 domovů zapsaných v registru poskytovatelů sociálních služeb MPSV a 14 prémiových soukromých rezidencí. Údaje se mění, před rozhodnutím je ověřte přímo v domově.</p>
+      <p>Poznámky, třídění a odškrtnuté kroky se ukládají jen v tomto prohlížeči. Nic se nikam neposílá, dokud to neuděláte sami e-mailem.</p>
+      <p><button class="link-btn" type="button" id="wipeBtn" style="padding-left:0;color:var(--iris)">Smazat vše uložené v tomto prohlížeči</button></p>
+    </div>
+    <div>
+      <h3>Zdroje dat</h3>
+      <ul>
+        <li>Kontakty, druh služby a kapacita: registr poskytovatelů sociálních služeb MPSV (stav k 25. 11. 2026).</li>
+        <li>Ceny a pokoje: ceníky na webech domovů, s datem zhlédnutí v detailu domova.</li>
+        <li>Hranice krajů a řeky: mapový podklad projektu (soubor mapa.json).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fotografie</h3>
+      <ul>
+        <li>Fotky domovů pocházejí z webů jednotlivých domovů a jsou tu jen pro test návrhu; zdroj je uveden v detailu každého domova.</li>
+        <li>Portrét Gabrielly: vlastní fotografie služby.</li>
+        <li>Žádná fotka z fotobanky, žádná kreslená ilustrace.</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabs" aria-label="Části stránky">
+  <a href="#tridit"><i aria-hidden="true"></i>Třídit</a>
+  <a href="#nastenka"><i aria-hidden="true"></i>Nástěnka<b id="tabN" hidden></b></a>
+  <a href="#mapa"><i aria-hidden="true"></i>Mapa</a>
+  <a href="#premiove"><i aria-hidden="true"></i>Prémiové</a>
+  <a href="#gabriella"><i aria-hidden="true"></i>Doprovod</a>
+</nav>
+
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+<dialog id="cmpDlg" aria-labelledby="cTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+(function(){
+'use strict';
+var root=document.documentElement;root.classList.add('js');
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var KEY='pruvodce-f-v2',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var NEAR=15,DECK_N=24,MAIL='petr@gratzer.cz';
+var PRIO=[['blizko','Blízko (do '+NEAR+' km)'],['jedno','Jednolůžkový pokoj'],['rezim','Zvláštní režim (demence)'],['maly','Menší domov (do 40 lůžek)'],['cena','Známá cena'],['foto','Fotka domova']];
+var QS=[['První dojem',['Jak to tu voní a jak je uklizeno?','Jak personál mluví s obyvateli, když si myslí, že se nikdo nedívá?','Co obyvatelé během dne dělají? Je vidět nějaký program?']],
+ ['Péče',['Kolik pečujících a sester je na směně ve dne a kolik v noci?','Co se stane, když se zdravotní stav zhorší? Může tu rodič zůstat?','Jak často sem dochází lékař?']],
+ ['Pokoj a den',['Kolik lůžek má pokoj a jde si přivézt vlastní nábytek?','Kdy se vstává a jí? Dá se to přizpůsobit zvyklostem?','Kdy můžeme chodit na návštěvy?']],
+ ['Smlouva a peníze',['Co všechno je v ceně a co se platí zvlášť?','Jak dlouho se čeká a podle čeho se určuje pořadí?','Jaká je výpovědní doba, kdyby se tu rodiči nelíbilo?']]];
+var VN={ano:'Ano',mozna:'Možná',ne:'Vyřadit'},CN={ano:'Ano',mozna:'Možná',ne:'Vyřazené'},SAID={ano:'Ano',mozna:'Možná',ne:'vyřazeno'};
+var S={place:null,prio:{},deck:[],votes:{},order:[],hist:[],notes:{},qoff:[2,5,7,11],qown:[],week:{},calls:{},me:'',cmp:[],sample:true};
+var DB=new Map(),W={},front=null,shown=matchMedia('(max-width:759px)').matches?4:6,storeOK=true,lenis=null,MAPA=null,BODY=null,CNT=null,fullP=null,mapP=null,kmCache=new Map(),openSteps={volat:1},pushed=false,T0=performance.now();
+
+/* ukládání */
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)if(k in S)S[k]=o[k]}}catch(e){storeOK=false}
+  try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){storeOK=false}}
+var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}renderStore()},150)}
+function renderStore(){var el=$('#store');el.classList.toggle('bad',!storeOK);$('span',el).textContent=storeOK?'Uloženo jen v tomto prohlížeči, na tomto zařízení. Sourozenci uvidí výběr, až jim ho pošlete.':'Tento prohlížeč ukládání nepovolil. Výběr zmizí po zavření stránky, proto si ho hned pošlete e-mailem nebo vytiskněte.'}
+
+/* čeština: nezlomitelné mezery */
+function nbT(t){for(var i=0;i<2;i++)t=t.replace(/(^|[\s(„])([ksvzouaiKSVZOUAI]) (?=\S)/g,'$1$2 ');return t.replace(/(\d) (?=\d{3}(\D|$))/g,'$1 ').replace(/(\d) (Kč|km|lůžek|domov)/g,'$1 $2')}
+function nb(el){if(!el)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA'||n.parentNode.id==='sum'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,l=[];while((n=w.nextNode()))l.push(n);
+  l.forEach(function(n){var t=nbT(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t})}
+function pl(n,a,b,c){return n+' '+(n===1?a:n>=2&&n<=4?b:c)}
+
+/* data */
+function add(list){list.forEach(function(d){DB.set(String(d.id),d)})}
+function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
+function loadFull(){return fullP||(fullP=getJSON('../domovy.json').then(function(l){add(l);return l}))}
+function loadMapa(){return mapP||(mapP=Promise.all([getJSON('../mapa.json'),getJSON('assets/body.json')]).then(function(a){MAPA=a[0];BODY=a[1];
+  if(!MAPA.mista.some(function(m){return m[0]==='Praha'}))MAPA.mista.push(['Praha','celé město',50.0755,14.4378]);
+  var has={};BODY.forEach(function(b){var k=b[0]+','+b[1];has[k]=(has[k]||0)+1});CNT=MAPA.mista.map(function(m){return m[0]==='Praha'?99:(has[m[2]+','+m[3]]||0)});return a}))}
+function hav(a,b,c,d){var R=6371,p=Math.PI/180,x=Math.sin((c-a)*p/2),y=Math.sin((d-b)*p/2),h=x*x+Math.cos(a*p)*Math.cos(c*p)*y*y;return 2*R*Math.asin(Math.sqrt(h))}
+function km(d){if(!S.place||d.lat==null)return null;var k=d.id;if(!kmCache.has(k))kmCache.set(k,hav(S.place.lat,S.place.lon,d.lat,d.lon));return kmCache.get(k)}
+function kmTxt(d){var k=km(d);if(k==null)return '';return k<1.5?'přímo v místě':'asi '+Math.round(k)+' km'}
+function nf(n){return Number(n).toLocaleString('cs-CZ').replace(/\s/g,' ')}
+function photo(d){return d.foto_f?'../'+d.foto_f:null}
+function goodPhoto(d){return !!d.foto_f&&(W[d.id]||0)>=700&&!/neověřen/.test(d.foto_popis||'')}
+function addr1(d){return String(d.adresa||'').split(';')[0].trim()}
+function street(d){return addr1(d).split(',')[0]}
+function isRezim(d){return /zvláštním režimem/i.test(d.typ)||d.demence===true}
+function isPrem(d){return d.tier==='premium'}
+function priceTxt(d){if(d.mesic&&!d.nedat){var a=d.mesic[0],b=d.mesic[1];return (a===b?nf(a):nf(a)+' až '+nf(b))+' Kč měsíčně'}if(d.mesic||d.cenik_stav==='částky')return 'podle ceníku domova';return 'domov ji neuvádí'}
+function roomTxt(d){return d.jedno===true?'v ceníku je':d.jedno===false?'v ceníku není':'neuvedeno'}
+function tels(t){return String(t||'').split(/[;,]/).map(function(x){x=x.trim();return x?'<a href="tel:'+esc(x.replace(/[^\d+]/g,''))+'">'+esc(x)+'</a>':''}).filter(Boolean).join(', ')}
+function premTag(d){return isPrem(d)?'<span class="tag prem-tag">Prémiová rezidence</span>':''}
+function whereTxt(d){return d.obec+(kmTxt(d)?', '+kmTxt(d):'')}
+
+/* co sedí */
+function activePrio(){return PRIO.filter(function(p){return S.prio[p[0]]}).map(function(p){return p[0]})}
+function fit(d){var r={ok:[],no:[],na:[]},k=km(d);
+  activePrio().forEach(function(p){
+    if(p==='blizko'){if(k==null)r.na.push('vzdálenost (zadejte místo)');else (k<=NEAR?r.ok:r.no).push(kmTxt(d))}
+    if(p==='jedno'){if(d.jedno===true)r.ok.push('jednolůžkový pokoj v ceníku');else if(d.jedno===false)r.no.push('jednolůžkový pokoj v ceníku není');else r.na.push('jednolůžkový pokoj')}
+    if(p==='rezim'){if(isRezim(d))r.ok.push('zvláštní režim');else if(/Domov pro seniory/.test(d.typ))r.no.push('bez zvláštního režimu');else r.na.push('zvláštní režim')}
+    if(p==='maly'){if(d.kapacita==null)r.na.push('počet lůžek');else (d.kapacita<=40?r.ok:r.no).push((d.kapacita<=40?'menší domov':'větší domov')+' ('+d.kapacita+' lůžek)')}
+    if(p==='cena'){if(d.mesic)r.ok.push('cena známá');else r.na.push('cena')}
+    if(p==='foto'){if(d.foto_f)r.ok.push('fotka');else r.na.push('fotka')}
+  });return r}
+function fitHTML(d){if(!activePrio().length)return '';var f=fit(d),h='';
+  if(f.ok.length)h+='<span class="ok"><b>Sedí:</b> '+esc(f.ok.join(', '))+'.</span>';
+  if(f.no.length)h+='<span class="no"><b>Nesedí:</b> '+esc(f.no.join(', '))+'.</span>';
+  if(f.na.length)h+='<span class="na"><b>Neuvedeno:</b> '+esc(f.na.join(', '))+'.</span>';
+  return '<p class="fit">'+h+'</p>'}
+function fitTxt(d){var f=fit(d),a=[];if(f.ok.length)a.push('Sedí: '+f.ok.join(', ')+'.');if(f.no.length)a.push('Nesedí: '+f.no.join(', ')+'.');if(f.na.length)a.push('Neuvedeno: '+f.na.join(', ')+'.');return a.join(' ')}
+
+/* balíček */
+function remaining(){var ids=S.deck.filter(function(id){return !S.votes[id]&&DB.has(id)&&!isPrem(DB.get(id))});
+  if(activePrio().length){var sc={};ids.forEach(function(id,i){sc[id]=[fit(DB.get(id)).ok.length,i]});ids.sort(function(a,b){return sc[b][0]-sc[a][0]||sc[a][1]-sc[b][1]})}
+  if(front&&ids.indexOf(front)>0){ids.splice(ids.indexOf(front),1);ids.unshift(front)}return ids}
+function deckAll(){return S.deck.filter(function(id){return DB.has(id)&&!isPrem(DB.get(id))})}
+function counts(){var c={ano:0,mozna:0,ne:0};for(var k in S.votes)if(c[S.votes[k]]!=null&&DB.has(k))c[S.votes[k]]++;return c}
+function photoHTML(d){var p=photo(d);if(!p)return '<div class="nofoto"><b>'+esc(d.obec)+'</b><span>'+esc(d.okres&&d.okres!==d.obec?'okres '+d.okres+'. ':'')+'Fotku tohoto domova nemáme.</span></div>';
+  var sm=(W[d.id]||0)<700;return '<div class="card-photo'+(sm?' small" style="--ph:url(\''+encodeURI(p)+'\')':'')+'"><img src="'+esc(p)+'" alt="'+esc(d.foto_popis||('Fotografie: '+d.nazev))+'" draggable="false"></div>'}
+function priceShort(d){if(d.mesic&&!d.nedat){var a=Math.round(d.mesic[0]/1000),b=Math.round(d.mesic[1]/1000);return (a===b?a:a+'–'+b)+' tis. Kč měsíčně'}return priceTxt(d)}
+function factsHTML(d){return '<dl class="cf"><div><dt>Kde</dt><dd>'+esc(whereTxt(d))+'</dd></div><div><dt>Lůžek</dt><dd>'+(d.kapacita||'neuvedeno')+'</dd></div><div><dt>Jednolůžkový pokoj</dt><dd>'+roomTxt(d)+'</dd></div><div class="cf-price"><dt>Cena</dt><dd><span class="pl">'+esc(priceTxt(d))+'</span><span class="ps">'+esc(priceShort(d))+'</span></dd></div></dl>'}
+function cardHTML(d,cls){return '<article class="card '+cls+'" data-id="'+esc(d.id)+'"'+(cls==='top'?'':' aria-hidden="true"')+'>'+photoHTML(d)+
+  '<div class="card-body"><p class="card-type">'+esc(d.typ)+premTag(d)+'</p><h3'+(cls==='top'?' id="topName"':'')+'>'+esc(d.nazev)+'</h3>'+factsHTML(d)+fitHTML(d)+'</div></article>'}
+function holdDeck(){var d=$('#deck');if(!d)return;var h=d.offsetHeight;if(h>(d._hold||0)){d._hold=h;d.style.minHeight=h+'px'}}
+var holdT;addEventListener('resize',function(){clearTimeout(holdT);holdT=setTimeout(function(){var d=$('#deck');if(d){d._hold=0;d.style.minHeight='';holdDeck()}},200)});
+function renderDeck(){var deck=$('#deck'),rem=remaining(),c=counts(),total=deckAll().length;
+  $$('.card:not(.ghost),.deck-empty',deck).forEach(function(n){n.remove()});
+  var h='';if(rem.length){var cls=['top','c2','c3'];for(var i=Math.min(2,rem.length-1);i>=0;i--)h+=cardHTML(DB.get(rem[i]),cls[i])}
+  else if(total){h='<div class="deck-empty"><h3>Roztříděno.</h3><p>'+c.ano+'× Ano, '+c.mozna+'× Možná, '+c.ne+'× vyřazeno.</p><a class="btn" href="#nastenka">Otevřít nástěnku</a>'+(S.place?'<button class="btn alt" type="button" id="moreDeck">Přidat dalších 12 vzdálenějších domovů</button>':'<button class="btn alt" type="button" id="focusPlace">Zadat místo a projít domovy v okolí</button>')+'</div>'}
+  else h='<div class="deck-empty"><p>Načítám domovy…</p></div>';
+  deck.insertAdjacentHTML('afterbegin',h);
+  holdDeck();
+  $$('img',deck).forEach(function(im){im.onerror=function(){var ph=im.closest('.card-photo');if(ph)ph.remove()}});
+  deck.setAttribute('aria-describedby',rem.length?'topName deckKeys':'deckKeys');
+  $('#deckCtx').textContent=S.place?'Okolí obce '+S.place.name+(S.place.sub&&S.place.sub!==S.place.name?' (okres '+S.place.sub+')':'')+': '+pl(total,'nejbližší domov','nejbližší domovy','nejbližších domovů'):'Ukázka na zkoušku: po zadání místa začnete s čistou nástěnkou';
+  $('#deckCnt').textContent=rem.length?(total-rem.length+1)+' z '+total:'';
+  $('#nAno').textContent=c.ano;$('#nMozna').textContent=c.mozna;$('#nNe').textContent=c.ne;$('#pillN').textContent=c.ano;$('#pillT').textContent=', '+pl(c.ano,'domov','domovy','domovů')+' v Ano';
+  var tn=$('#tabN');tn.textContent=c.ano;tn.hidden=!c.ano;
+  $$('.act').forEach(function(b){b.disabled=!rem.length});$('#detailBtn').disabled=!rem.length;$('#undoBtn').disabled=!S.hist.length;
+  $('#deckHint').textContent=FINE?'Vyberte Ano, Možná, nebo Vyřadit. Klávesy fungují, když je balíček vybraný tabulátorem; kartu jde i odsunout myší.':'Vyberte Ano, Možná, nebo Vyřadit. Kartu jde i odsunout do strany, klepnutím na ni otevřete detail.';
+  nb(deck)}
+function say(t){$('#live').textContent=nbT(t)}
+function vote(v,how){var rem=remaining();if(!rem.length)return;var id=rem[0],el=$('#deck .card.top'),d=DB.get(id);
+  S.votes[id]=v;S.order=S.order.filter(function(x){return x!==id});S.order.push(id);S.hist.push(id);front=null;
+  if(el&&how!=='key'&&!RM){el.classList.remove('top','drag');el.classList.add('ghost','fly');el.style.pointerEvents='none';el.setAttribute('aria-hidden','true');el.removeAttribute('data-id');var h3=$('h3',el);if(h3)h3.removeAttribute('id');
+    void el.offsetWidth;el.style.transform=v==='ano'?'translateX(36%)':v==='ne'?'translateX(-36%)':'translateY(8%)';el.style.opacity=0;setTimeout(function(){el.remove()},230)}
+  var next=remaining()[0];say(d.nazev+': '+SAID[v]+'. '+(next?'Další: '+DB.get(next).nazev+', '+DB.get(next).obec+'.':'Balíček je roztříděný.'));
+  save();renderDeck();later()}
+function undo(how){var id=S.hist.pop();if(!id)return;var v=S.votes[id];delete S.votes[id];S.order=S.order.filter(function(x){return x!==id});front=id;changed();
+  var el=$('#deck .card.top');if(el&&how!=='key'&&!RM){el.style.transform=v==='ano'?'translateX(30%)':v==='ne'?'translateX(-30%)':'translateY(8%)';el.style.opacity=0;void el.offsetWidth;el.classList.add('fly');el.style.transform='';el.style.opacity='';setTimeout(function(){el.classList.remove('fly')},240)}
+  say('Vráceno: '+DB.get(id).nazev+' je zpět v balíčku.')}
+function setVote(id,v){id=String(id);var d=DB.get(id);
+  if(S.votes[id]===v){delete S.votes[id];S.order=S.order.filter(function(x){return x!==id});
+    if(isPrem(d))toast(d.nazev+': odebráno z nástěnky');else{if(S.deck.indexOf(id)<0)S.deck.push(id);toast(d.nazev+' je zpět v balíčku')}}
+  else{S.votes[id]=v;S.order=S.order.filter(function(x){return x!==id});S.order.push(id);toast(d.nazev+': '+SAID[v])}
+  S.hist=S.hist.filter(function(x){return x!==id});
+  var a=document.activeElement,sel=a&&a.dataset&&a.dataset.id&&a.dataset.v?'[data-id="'+a.dataset.id+'"][data-v="'+a.dataset.v+'"]':null,cont=sel&&a.closest('#cols,#rows,#premList,#cmpDlg,#dlg');
+  save();renderDeck();renderBoard();syncSegs();syncPrem();clearTimeout(laterT);laterT=setTimeout(function(){laterT=0;renderWeek();renderSum();renderMapVotes()},200);
+  if(sel&&cont&&!document.contains(a)){var n=$('#'+cont.id+' '+sel)||$('#cols '+sel);if(n)n.focus({preventScroll:true})}}
+var laterT=0;function rest(){laterT=0;renderBoard();renderWeek();renderSum();renderMapVotes();syncSegs();syncPrem()}
+function later(){clearTimeout(laterT);laterT=setTimeout(rest,280)}
+function flush(){if(laterT){clearTimeout(laterT);rest()}}
+function syncPrem(){$$('#premList [data-v="p"]').forEach(function(b){var v=S.votes[b.dataset.id];b.dataset.set=v||'mozna';b.setAttribute('aria-pressed',String(!!v));b.textContent=v?'Na nástěnce ('+SAID[v]+'), odebrat':'Dát do Možná'})}
+function changed(){clearTimeout(laterT);laterT=0;var a=document.activeElement,sel=null,cont=null;if(a&&a.dataset&&a.dataset.id&&a.dataset.v){cont=a.closest('#cols,#rows,#premList');sel='[data-id="'+a.dataset.id+'"][data-v="'+a.dataset.v+'"]'}
+  save();renderDeck();renderBoard();renderWeek();renderRows();renderSum();renderMapVotes();renderPrem();syncSegs();
+  if(sel&&cont){var n=$('#'+cont.id+' '+sel)||$('#cols '+sel);if(n)n.focus({preventScroll:true})}}
+function initDrag(){var deck=$('#deck'),st=null;
+  function hot(v){$$('.act').forEach(function(b){b.classList.toggle('hot',b.dataset.vote===v)})}
+  deck.addEventListener('pointerdown',function(e){var el=e.target.closest('.card.top');if(!el||st||(e.pointerType==='mouse'&&e.button!==0))return;st={el:el,x:e.clientX,y:e.clientY,t:performance.now(),on:false,id:e.pointerId,dx:0}});
+  deck.addEventListener('pointermove',function(e){if(!st||e.pointerId!==st.id)return;var dx=e.clientX-st.x,dy=e.clientY-st.y;
+    if(!st.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){st.on=true;st.el.classList.add('drag');try{st.el.setPointerCapture(st.id)}catch(_){}}else if(Math.abs(dy)>14){st=null;return}else return}
+    st.dx=dx;st.el.style.transform='translateX('+dx+'px)';hot(dx>70?'ano':dx<-70?'ne':'')});
+  function end(e){if(!st||e.pointerId!==st.id)return;var s=st;st=null;hot('');if(!s.on){if(e.type==='pointerup'&&Math.abs(e.clientX-s.x)<6&&Math.abs(e.clientY-s.y)<6)openDetail(s.el.dataset.id);return}
+    var vel=Math.abs(s.dx)/(performance.now()-s.t);
+    if(e.type==='pointerup'&&(Math.abs(s.dx)>110||(vel>.45&&Math.abs(s.dx)>36)))vote(s.dx>0?'ano':'ne','drag');
+    else{s.el.classList.remove('drag');s.el.classList.add('settle');s.el.style.transform='';setTimeout(function(){s.el.classList.remove('settle')},340)}}
+  deck.addEventListener('pointerup',end);deck.addEventListener('pointercancel',end);
+  deck.addEventListener('keydown',function(e){if(e.target!==deck||e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;
+    if(k==='ArrowRight')vote('ano','key');else if(k==='ArrowLeft')vote('ne','key');else if(k==='ArrowDown'||k==='m'||k==='M')vote('mozna','key');
+    else if(k==='z'||k==='Z'||k==='Backspace')undo('key');else if(k==='Enter'){var r=remaining();if(r.length)openDetail(r[0])}else return;e.preventDefault()})}
+
+/* místo */
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+var MN=null,ML=null;
+function findPlaces(q,n){if(!MAPA)return [];if(!MN){MN=MAPA.mista.map(function(m){return norm(m[0])});ML=MAPA.mista.map(function(m){return m[0].toLowerCase()})}
+  var ql=q.trim().toLowerCase(),qn=norm(ql);if(!qn)return [];var a=[];
+  for(var i=0;i<MN.length;i++){var x=MN[i].indexOf(qn);if(x<0)continue;
+    var r=ML[i]===ql?0:MN[i]===qn?1:ML[i].indexOf(ql)===0?2:x===0?3:4;a.push([r,-CNT[i],MAPA.mista[i][0]===MAPA.mista[i][1]?0:1,MN[i].length,i])}
+  a.sort(function(x,y){for(var k=0;k<4;k++)if(x[k]!==y[k])return x[k]-y[k];return MAPA.mista[x[4]][0].localeCompare(MAPA.mista[y[4]][0],'cs')});
+  if(a.length>1&&a[0][0]<=1&&!CNT[a[0][4]]&&a[0][2]){for(var j=1;j<a.length;j++){if(a[j][0]<=3&&a[j][2]===0&&a[j][0]>1){a.unshift(a.splice(j,1)[0]);break}}}
+  return a.slice(0,n).map(function(x){return MAPA.mista[x[4]]})}
+function cntOf(m){return CNT[MAPA.mista.indexOf(m)]||0}
+function subTxt(m){return m[1]&&m[1]!==m[0]?(m[0].indexOf('Praha')===0?m[1]:'okres '+m[1]):m[1]===m[0]?'okresní město':''}
+function order(l){function bk(d){var k=km(d);return k<=7?0:k<=NEAR?1:2}return l.map(function(d,i){return [d,i]}).sort(function(a,b){return bk(a[0])-bk(b[0])||(goodPhoto(b[0])?1:0)-(goodPhoto(a[0])?1:0)||a[1]-b[1]}).map(function(x){return String(x[0].id)})}
+function nearest(n){var all=[];DB.forEach(function(d){if(!isPrem(d))all.push(d)});all.sort(function(a,b){return km(a)-km(b)});return all}
+function dropSample(){if(!S.sample)return;S.votes={};S.order=[];S.hist=[];S.notes={};S.calls={};S.cmp=[];S.sample=false}
+function setPlace(m,scroll){$('#placeMsg').textContent='Připravuji domovy…';
+  return loadFull().then(function(){var had=S.sample&&Object.keys(S.votes).length;dropSample();
+    S.place={name:m[0],sub:m[1],lat:m[2],lon:m[3]};kmCache.clear();front=null;S.hist=[];
+    var all=nearest(),near=all.filter(function(d){return km(d)<=NEAR}).length,far=km(all[DECK_N-1]);
+    S.deck=order(all.slice(0,DECK_N));shown=matchMedia('(max-width:759px)').matches?4:6;$('#placeIn').value=m[0];
+    $('#placeMsg').textContent=m[0]+(subTxt(m)?' ('+subTxt(m)+')':'')+': v okruhu '+NEAR+' km '+(near===1?'je 1 domov':near>=2&&near<=4?'jsou '+near+' domovy':'je '+near+' domovů')+'. Připravili jsme '+DECK_N+' nejbližších'+(far>=1.5?', nejvzdálenější je asi '+Math.round(far)+' km daleko':'')+'.'+(had?' Zkoušku z ukázky jsme smazali.':'');
+    changed();renderPlaceOnMap();if(had)toast('Ukázku jsme smazali, nástěnka je prázdná.');if(scroll!==false){goTo($('#stul'));if(FINE)$('#deck').focus({preventScroll:true,focusVisible:false});else $('#placeIn').blur()}})
+  .catch(function(){$('#placeMsg').textContent='Data se nepodařilo načíst. Zkuste stránku obnovit.'})}
+function moreDeck(){var have={};S.deck.forEach(function(id){have[id]=1});var all=nearest().filter(function(d){return !have[d.id]});
+  S.deck=S.deck.concat(all.slice(0,12).map(function(d){return String(d.id)}));changed();$('#deck').focus({preventScroll:true})}
+function initPlace(){var inp=$('#placeIn'),sug=$('#sug'),cur=-1,res=[];
+  function draw(){if(!res.length){sug.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');return}
+    sug.innerHTML=res.map(function(m,i){return '<li role="option" id="sg'+i+'" data-i="'+i+'" aria-selected="'+(i===cur)+'">'+esc(m[0])+'<span>'+esc(subTxt(m))+'</span></li>'}).join('');
+    sug.hidden=false;inp.setAttribute('aria-expanded','true');if(cur>=0)inp.setAttribute('aria-activedescendant','sg'+cur);else inp.removeAttribute('aria-activedescendant')}
+  inp.addEventListener('focus',function(){loadMapa();if(inp.value)inp.select()});
+  inp.addEventListener('input',function(){loadMapa().then(function(){res=findPlaces(inp.value,7);cur=-1;draw()})});
+  inp.addEventListener('keydown',function(e){if(sug.hidden)return;if(e.key==='ArrowDown'){cur=(cur+1)%res.length;draw();e.preventDefault()}else if(e.key==='ArrowUp'){cur=(cur-1+res.length)%res.length;draw();e.preventDefault()}else if(e.key==='Escape'){res=[];draw()}});
+  sug.addEventListener('mousedown',function(e){e.preventDefault()});
+  sug.addEventListener('click',function(e){var li=e.target.closest('li');if(!li)return;var m=res[+li.dataset.i];res=[];draw();setPlace(m)});
+  inp.addEventListener('blur',function(){setTimeout(function(){res=[];draw()},150)});
+  $('#placeForm').addEventListener('submit',function(e){e.preventDefault();var q=inp.value;
+    if(!q.trim()){goTo($('#stul'));$('#placeMsg').textContent=S.place?'':'Zatím vidíte ukázku. Napište obec a ukážeme domovy v jejím okolí.';return}
+    loadMapa().then(function(){var l=findPlaces(q,7),m=cur>=0?res[cur]:l[0];
+      if(!m){res=[];draw();$('#placeMsg').textContent='Místo „'+q+'“ jsme nenašli. Zkuste název obce bez překlepu, třeba Mělník.';return}
+      if(cur<0){var E=l.filter(function(x){return norm(x[0])===norm(q.trim())}),town=E.filter(function(x){return x[0]===x[1]})[0];
+        if(town){m=town;var oth=E.filter(function(x){return x!==town})[0];res=[];draw();setPlace(m).then(function(){if(oth)$('#placeMsg').textContent+=' Je i '+oth[0]+' v okrese '+oth[1]+': napište název znovu a vyberte ho ze seznamu.'});return}
+        if(E.length&&(E.length>1||l[0]!==E[0]||l.some(function(x){return E.indexOf(x)<0&&cntOf(x)>cntOf(E[0])}))){res=l;cur=0;draw();$('#placeMsg').textContent='Obcí, které se jmenují nebo začínají „'+q.trim()+'“, je víc. Vyberte ze seznamu podle okresu.';inp.focus();return}}
+      res=[];draw();setPlace(m)})});
+  $$('.quick button').forEach(function(b){b.addEventListener('click',function(){loadMapa().then(function(){var m=findPlaces(b.dataset.q,1)[0];if(m)setPlace(m)})})})}
+function renderPrio(){$('#prio').innerHTML=PRIO.map(function(p){return '<button class="chip" type="button" data-prio="'+p[0]+'" aria-pressed="'+(!!S.prio[p[0]])+'"><span class="tick" aria-hidden="true"></span>'+p[1]+'</button>'}).join('');
+  $('#prioNote').textContent=activePrio().length?'Domovy, kterým sedí víc vašich bodů, jdou dřív. Žádné skóre, jen co v datech opravdu je.':'U každého domova pak uvidíte, co sedí, co nesedí a co domov neuvádí. Žádné skóre v procentech. Pořadí: nejdřív do 7 km, pak do '+NEAR+' km, pak dál; při podobné vzdálenosti dřív domovy s dobrou fotkou.';nb($('#prioNote'))}
+
+/* nástěnka */
+function seg(id,label){var v=S.votes[id];return '<span class="seg" role="group" aria-label="Zařadit: '+esc(label)+'">'+['ano','mozna','ne'].map(function(k){return '<button type="button" data-set="'+k+'" data-v="'+k+'" data-id="'+esc(id)+'" aria-pressed="'+(v===k)+'">'+VN[k]+'</button>'}).join('')+'</span>'}
+function syncSegs(){$$('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(S.votes[b.dataset.id]===b.dataset.v))})}
+function byVote(v){return S.order.filter(function(id){return S.votes[id]===v&&DB.has(id)}).map(function(id){return DB.get(id)})}
+function itemHTML(d,v){var full=v!=='ne',n=S.notes[d.id]||'',p=full&&photo(d);
+  return '<li class="it" data-id="'+esc(d.id)+'"><div class="it-top'+(p?' ph':'')+'">'+(p?'<img class="thumb" src="'+esc(p)+'" alt="" loading="lazy" width="64" height="64">':'')+'<div><h4><button type="button" data-detail="'+esc(d.id)+'">'+esc(d.nazev)+'</button></h4><p class="where">'+esc(whereTxt(d))+'<br>'+esc(d.typ)+(d.kapacita?', '+d.kapacita+' lůžek':'')+' '+premTag(d)+'</p></div></div>'+
+  (full?fitHTML(d):'')+
+  (full?'<div class="note"><label for="n'+esc(d.id)+'">Naše poznámky</label><textarea id="n'+esc(d.id)+'" data-note="'+esc(d.id)+'" rows="2" placeholder="Dojem z telefonátu, z prohlídky…">'+esc(n)+'</textarea></div>':'')+
+  '<div class="it-row">'+seg(d.id,d.nazev)+'</div></li>'}
+function renderBoard(){var any=S.order.some(function(id){return S.votes[id]&&DB.has(id)}),h='';
+  $('#boardEmpty').hidden=any;$('#boardFull').hidden=!any;
+  $('#boardLead').textContent=any?(S.sample?'Tohle je zkouška na ukázkových domovech. Až zadáte místo, začnete s čistou nástěnkou.':'Každý domov jde přesunout. Ke každému si zapište dojem z telefonátu nebo z prohlídky.'):'Objeví se tady, jakmile zařadíte první domov. Tři hromádky, poznámky ke každému domovu, otázky na prohlídku a shrnutí pro sourozence.';
+  if(!any){nb($('#boardLead'));return}
+  ['ano','mozna','ne'].forEach(function(v){var l=byVote(v),nc=matchMedia('(max-width:759px)').matches?1:3,cut=v==='ne'&&l.length>nc?nc:l.length;
+    h+='<section class="col '+v+'" aria-labelledby="col-'+v+'"><div class="col-h"><h3 id="col-'+v+'">'+CN[v]+'<span class="vh">, '+pl(l.length,'domov','domovy','domovů')+'</span></h3><span aria-hidden="true">'+l.length+'</span></div>'+
+      (l.length?'<ul class="items">'+l.slice(0,cut).map(function(d){return itemHTML(d,v)}).join('')+'</ul>'+(cut<l.length?'<details class="more-ne"><summary>a '+pl(l.length-cut,'další','další','dalších')+'</summary><ul class="items">'+l.slice(cut).map(function(d){return itemHTML(d,v)}).join('')+'</ul></details>':''):'<p class="col-empty">'+(v==='ano'?'Zatím nic.':v==='mozna'?'Zatím nic.':'Zatím nic.')+'</p>')+'</section>'});
+  var open=$('#cols .more-ne')&&$('#cols .more-ne').open;$('#cols').innerHTML=h;if(open&&$('#cols .more-ne'))$('#cols .more-ne').open=true;nb($('#cols'));nb($('#boardLead'))}
+function renderQs(){var i=0,h='';QS.forEach(function(g){h+='<h4>'+g[0]+'</h4>';g[1].forEach(function(q){h+='<label class="ck"><input type="checkbox" data-q="'+i+'"'+(S.qoff.indexOf(i)<0?' checked':'')+'><span>'+esc(q)+'</span></label>';i++})});
+  if(S.qown.length){h+='<h4>Vlastní (odškrtnutím se smaže)</h4>';S.qown.forEach(function(q,j){h+='<label class="ck"><input type="checkbox" data-qown="'+j+'" checked><span>'+esc(q)+'</span></label>'})}
+  $('#qs').innerHTML=h;nb($('#qs'))}
+function questions(){var a=[],i=0;QS.forEach(function(g){g[1].forEach(function(q){if(S.qoff.indexOf(i)<0)a.push(q);i++})});return a.concat(S.qown)}
+function today(){var d=new Date();return d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear()}
+function shareURL(){var o={p:S.place?[S.place.name,S.place.sub,S.place.lat,S.place.lon]:0,a:byVote('ano').map(function(d){return d.id}),m:byVote('mozna').map(function(d){return d.id}),n:byVote('ne').map(function(d){return d.id}),t:{},me:S.me};
+  o.a.concat(o.m).forEach(function(id){if(S.notes[id])o.t[id]=S.notes[id]});
+  var b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return location.href.split('#')[0]+'#v='+b}
+function lineName(d){return d.nazev+', '+d.obec+(kmTxt(d)?' ('+kmTxt(d)+')':'')+', '+d.typ.toLowerCase()+(isPrem(d)?', prémiová rezidence':'')}
+function sumText(short){var a=byVote('ano'),m=byVote('mozna'),n=byVote('ne'),t=[];
+  t.push('Výběr domova pro seniory'+(S.place?', okolí: '+S.place.name:''));t.push('Stav k '+today()+(S.me?', sepsal(a) '+S.me:''));
+  function block(title,l){t.push('');t.push(title+' ('+l.length+')');l.forEach(function(d,i){t.push((i+1)+'. '+lineName(d)+(short&&d.telefon?', tel. '+d.telefon:''));
+    if(!short){t.push('   '+addr1(d)+(d.telefon?', tel. '+d.telefon:''));if(d.web)t.push('   '+d.web)}
+    var f=fitTxt(d);if(f)t.push('   '+f);if(S.notes[d.id])t.push('   Poznámka'+(S.me?' ('+S.me+')':'')+': '+S.notes[d.id].replace(/\n+/g,' '))})}
+  if(a.length)block('ANO',a);if(m.length)block('MOŽNÁ',m);
+  if(n.length){t.push('');t.push('VYŘAZENÉ ('+n.length+'): '+n.map(function(d){return d.nazev+' ('+street(d)+', '+d.obec+')'}).join('; '))}
+  if(!a.length&&!m.length&&!n.length){t.push('');t.push('Zatím jsme nic neroztřídili.')}
+  if(!short){var q=questions();if(q.length&&a.length){t.push('');t.push('Na prohlídce se chceme zeptat:');q.forEach(function(x){t.push('- '+x)})}}
+  return t.join('\n')}
+var mailShort=0;
+function mailBody(sub){var tail='\n\nCelý výběr otevřete tady (nic se nepřepíše bez vašeho souhlasu):\n'+shareURL(),lim=2000-('mailto:?subject='+encodeURIComponent(sub)+'&body=').length,b=sumText(false)+tail;mailShort=0;
+  if(encodeURIComponent(b).length>lim){b=sumText(true)+'\n\nAdresy, weby a otázky na prohlídku jsou v odkazu.'+tail;mailShort=1}
+  if(encodeURIComponent(b).length>lim){var c=counts();b='Výběr domova: '+c.ano+'× Ano, '+c.mozna+'× Možná, '+c.ne+'× vyřazeno.'+tail;mailShort=2}return b}
+function renderSum(){$('#sum').textContent=sumText(false);var c=counts();
+  var sub='Výběr domova: '+c.ano+'× Ano, '+c.mozna+'× Možná';$('#mailBtn').href='mailto:?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(mailBody(sub));
+  var mn=$('#mailNote');mn.hidden=!mailShort;mn.textContent=mailShort===1?'E-mail unese jen krátký text, proto v něm budou názvy, telefony a poznámky, bez adres a otázek. Celé shrnutí pošlete tlačítkem „Zkopírovat text“ níže, nebo ho příjemce otevře z odkazu v e-mailu.':mailShort===2?'Výběr je na e-mail moc dlouhý, bude v něm jen počet domovů a odkaz na celý výběr. Celé shrnutí pošlete tlačítkem „Zkopírovat text“ níže.':'';
+  if(mailShort)$('#shareMore').open=true;
+  var cpb=$('#copyBtn');cpb.classList.toggle('quiet',mailShort!==2);cpb.textContent=mailShort===2?'Zkopírovat celé shrnutí (doporučeno)':'Zkopírovat text';$('#mailBtn').classList.toggle('quiet',mailShort===2||!!navigator.share);
+  $('#reqSel').textContent='Přiložit náš výběr z nástěnky ('+c.ano+'× Ano, '+c.mozna+'× Možná)'}
+function copy(t,msg){function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Kopírování se nepovedlo, označte text ručně.')}ta.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(msg)},fb);else fb()}
+function doPrint(){var a=byVote('ano'),m=byVote('mozna'),n=byVote('ne'),q=questions(),h='<h1>Výběr domova pro seniory'+(S.place?', okolí: '+esc(S.place.name):'')+'</h1><p>Stav k '+today()+(S.me?', sepsal(a) '+esc(S.me):'')+'. Ano: '+a.length+', Možná: '+m.length+', vyřazeno: '+n.length+'.</p>';
+  function one(d,withQ){var s='<div class="ph"><h2>'+esc(d.nazev)+'</h2><p>'+esc(d.typ)+(isPrem(d)?' (prémiová rezidence)':'')+', '+esc(addr1(d))+(kmTxt(d)?' ('+esc(kmTxt(d))+')':'')+'</p><p>'+(d.telefon?'Tel. '+esc(d.telefon)+'  ':'')+(d.email?esc(d.email)+'  ':'')+(d.web?esc(d.web):'')+'</p>'+(d.kapacita?'<p>'+d.kapacita+' lůžek, cena: '+esc(priceTxt(d))+'</p>':'')+(fitTxt(d)?'<p>'+esc(fitTxt(d))+'</p>':'')+(S.notes[d.id]?'<p><b>Naše poznámky:</b> '+esc(S.notes[d.id])+'</p>':'');
+    if(withQ&&q.length){s+='<h3>Otázky na prohlídku</h3>';q.forEach(function(x){s+='<p>'+esc(x)+'</p><span class="ln"></span>'});s+='<h3>Celkový dojem</h3><span class="ln"></span><span class="ln"></span>'}return s+'</div>'}
+  if(a.length){a.forEach(function(d){h+=one(d,true)})}if(m.length){h+='<h2>Možná</h2>';m.forEach(function(d){h+=one(d,false)})}
+  if(n.length)h+='<h2>Vyřazené</h2><p>'+n.map(function(d){return esc(d.nazev+' ('+street(d)+', '+d.obec+')')}).join('; ')+'</p>';
+  if(!a.length&&!m.length)h+='<p>Zatím nemáte žádný domov v Ano ani v Možná.</p>';
+  h+='<p style="margin-top:14pt">Údaje z registru MPSV a z webů domovů, ověřte je přímo v domově.</p>';$('#print').innerHTML=h;nb($('#print'));window.print()}
+function parseShare(){var m=location.hash.match(/^#v=([\w-]+)/);if(!m)return null;try{var b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function offerImport(o){loadFull().then(function(){var who=o.me||'někdo z rodiny',inc={};[['a','ano'],['m','mozna'],['n','ne']].forEach(function(p){(o[p[0]]||[]).forEach(function(id){id=String(id);if(DB.has(id))inc[id]=p[1]})});
+  var mine=S.sample?{}:S.votes,diff=Object.keys(inc).filter(function(id){return mine[id]&&mine[id]!==inc[id]}),hasMine=Object.keys(mine).length>0;
+  var h='<div class="banner" role="region" aria-label="Sdílený výběr"><div><p><b>Otevřeli jste výběr, který poslal(a) '+esc(who)+'</b>: '+(o.a||[]).length+'× Ano, '+(o.m||[]).length+'× Možná, '+(o.n||[]).length+'× vyřazeno'+(o.p?', okolí: '+esc(o.p[0]):'')+'.</p>';
+  if(diff.length){h+='<p>U '+pl(diff.length,'domova','domovů','domovů')+' to máte jinak:</p><ul>'+diff.slice(0,6).map(function(id){return '<li>'+esc(DB.get(id).nazev)+': vy '+SAID[mine[id]]+', '+esc(who)+' '+SAID[inc[id]]+'</li>'}).join('')+(diff.length>6?'<li>a '+pl(diff.length-6,'další','další','dalších')+'</li>':'')+'</ul>'}
+  else if(hasMine)h+='<p>S vaším zařazením se nikde nerozchází, jen přibudou další domovy.</p>';
+  h+='</div><span class="btn-row">'+(diff.length?'<button class="btn sm" type="button" data-imp="keep">Sloučit, moje zařazení nechat</button><button class="btn sm ghost" type="button" data-imp="take">Nahradit zařazením, které poslal(a) '+esc(who)+'</button>':'<button class="btn sm" type="button" data-imp="take">Načíst do nástěnky</button>')+'<button class="btn sm ghost" type="button" data-imp="no">Nenačítat</button></span></div>';
+  var box=$('#importBanner');box.innerHTML=h;nb(box);
+  function clear(){box.innerHTML='';history.replaceState(null,'',location.pathname+location.search);var hd=$('#hN');hd.focus({preventScroll:true});goTo($('#nastenka'))}
+  box.onclick=function(e){var b=e.target.closest('[data-imp]');if(!b)return;var mode=b.dataset.imp;if(mode==='no'){clear();return}
+    dropSample();if(o.p&&(!S.place||mode==='take'||!hasMine)){S.place={name:o.p[0],sub:o.p[1],lat:o.p[2],lon:o.p[3]};kmCache.clear();$('#placeIn').value=o.p[0];S.deck=order(nearest().slice(0,DECK_N))}
+    Object.keys(inc).forEach(function(id){if(mode==='keep'&&S.votes[id])return;S.votes[id]=inc[id];S.order=S.order.filter(function(x){return x!==id});S.order.push(id)});
+    for(var id in (o.t||{})){var t=String(o.t[id]),tag=o.me?o.me+': ':'';if(!S.notes[id])S.notes[id]=tag+t;else if(S.notes[id].indexOf(t)<0)S.notes[id]+='\n'+tag+t}
+    changed();renderPlaceOnMap();clear();toast(mode==='keep'?'Sloučeno. Vaše zařazení zůstalo.':'Výběr je načtený v nástěnce.')};
+  goTo($('#nastenka'));var f=$('[data-imp]',box);if(f)f.focus({preventScroll:true})})}
+
+/* týden */
+function renderWeek(){var a=byVote('ano'),steps=[],place=S.place?S.place.name:'';
+  var calls=a.length?'<ul>'+a.map(function(d){return '<li><span><b>'+esc(d.nazev)+'</b>'+(d.telefon?', '+tels(d.telefon):'')+'</span><label class="done-ck"><input type="checkbox" data-call="'+esc(d.id)+'"'+(S.calls[d.id]?' checked':'')+' aria-label="Domluveno: '+esc(d.nazev)+'">domluveno</label></li>'}).join('')+'</ul>':'<p class="small">Zatím nemáte žádný domov v Ano. <a href="#tridit">Projděte domovy</a> a krok se vyplní sám.</p>';
+  steps.push(['volat','Zavolat do domovů z Ano a domluvit prohlídku','<p>Prohlídku je dobré domluvit předem se sociální pracovnicí domova. Krok se odškrtne, až bude domluveno všude.</p>'+calls,a.length>0&&a.every(function(d){return S.calls[d.id]})]);
+  var route='';if(a.length){var pts=[];a.forEach(function(d){var x=addr1(d);if(pts.indexOf(x)<0)pts.push(x)});var over=pts.length>9;pts=pts.slice(0,9);
+    var u='https://www.google.com/maps/dir/?api=1'+(place?'&origin='+encodeURIComponent(place):'')+'&destination='+encodeURIComponent(pts[pts.length-1])+(pts.length>1?'&waypoints='+encodeURIComponent(pts.slice(0,-1).join('|')):'');
+    route='<p><a href="'+esc(u)+'" target="_blank" rel="noopener">Otevřít trasu přes '+(pts.length===1?'1 adresu':pts.length<5?pts.length+' adresy':pts.length+' adres')+' v Google Mapách</a>'+(over?' (nejvýš 9 zastávek)':'')+'</p>'}
+  steps.push(['trasa','Naplánovat prohlídky na jednu cestu','<p>Trasa vede přes adresy domovů z Ano'+(place?', začíná v místě '+esc(place):'')+'.</p>'+route]);
+  steps.push(['otazky','Vytisknout otázky a vzít je s sebou','<p>Ke každému domovu z Ano se vytiskne list s vybranými otázkami a místem na odpovědi.</p><p><button class="btn sm quiet" type="button" data-print>Vytisknout listy na prohlídku</button></p>']);
+  steps.push(['zadost','Podat žádost, klidně do více domovů','<p>Žádost se podává přímo domovu a můžete ji podat do více domovů najednou. Formulář mívá domov na webu; nejdřív je vhodné promluvit se sociální pracovnicí.</p>'+(a.length?'<ul>'+a.filter(function(d){return d.web}).map(function(d){return '<li><span>'+esc(d.nazev)+'</span><a href="'+esc(d.web)+'" target="_blank" rel="noopener" aria-label="Web domova: '+esc(d.nazev)+'">web domova</a></li>'}).join('')+'</ul>':'')]);
+  steps.push(['lekar','Požádat praktického lékaře o vyjádření','<p>Domovy k žádosti obvykle chtějí vyjádření lékaře o zdravotním stavu, na vlastním formuláři. U lékaře to může trvat, proto to nenechávejte na konec.</p>']);
+  steps.push(['prispevek','Zjistit, jestli rodič pobírá příspěvek na péči','<p>Pokud ne, žádá se na Úřadu práce. Následuje sociální šetření a posudek, takže vyřízení trvá. Po nástupu do domova náleží příspěvek domovu.</p>']);
+  steps.push(['poslat','Poslat shrnutí sourozencům a rozdělit si úkoly','<p>Kdo zavolá kam, kdo pojede na prohlídku, kdo zajde k lékaři.</p><p><a class="sumlink" href="#hS">Otevřít shrnutí</a></p>']);
+  $$('#week details').forEach(function(d){openSteps[d.dataset.k]=d.open?1:0});
+  var done=0;$('#week').innerHTML=steps.map(function(s,i){var d=s[3]!=null?s[3]:!!S.week[s[0]];if(d)done++;
+    return '<details class="step'+(d?' done':'')+'" data-k="'+s[0]+'"'+(openSteps[s[0]]?' open':'')+'><summary><span class="n" aria-hidden="true">'+(d?'✓':(i+1))+'</span><h3>'+(d?'<span class="vh">Hotovo: </span>':'')+s[1]+'</h3></summary><div class="step-body">'+s[2]+(s[3]!=null?'':'<label class="done-ck"><input type="checkbox" data-week="'+s[0]+'"'+(d?' checked':'')+' aria-label="Hotovo: '+esc(s[1])+'">hotovo</label>')+'</div></details>'}).join('');
+  $('#weekTxt').textContent='Hotovo '+done+' ze '+steps.length;$('#weekBar').style.transform='scaleX('+(done/steps.length)+')';nb($('#week'))}
+
+/* seznam a porovnání */
+function mapLinks(d){var a=addr1(d),n=esc(d.nazev);return '<a href="https://mapy.com/fnc/v1/search?query='+encodeURIComponent(a)+'" target="_blank" rel="noopener" aria-label="Mapy.cz: '+n+'">Mapy.cz</a><a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a)+'" target="_blank" rel="noopener" aria-label="Trasa v Google Mapách: '+n+'"><span class="lg">Trasa v Google Mapách</span><span class="sh">Trasa</span></a><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.nazev+', '+a)+'" target="_blank" rel="noopener" aria-label="Hodnocení na Googlu: '+n+'"><span class="lg">Hodnocení na Googlu</span><span class="sh">Hodnocení</span></a>'}
+function renderRows(){var ids=deckAll(),l=ids.slice(0,shown).map(function(id){return DB.get(id)});
+  $('#rows').innerHTML=l.map(function(d){var p=photo(d);return '<li class="row"><div class="row-photo">'+(p?'<img src="'+esc(p)+'" alt="'+esc(d.foto_popis||d.nazev)+'" loading="lazy">':'<div class="nofoto"><b>'+esc(d.obec)+'</b><span>Fotku nemáme.</span></div>')+'</div><div class="row-body">'+
+    '<p class="card-type">'+esc(d.typ)+'</p><div class="row-h"><h3><button type="button" class="link-btn" style="padding:0;min-height:44px;font:inherit;text-align:left" data-detail="'+esc(d.id)+'">'+esc(d.nazev)+'</button></h3></div>'+
+    '<p class="facts"><span><b>'+esc(d.obec)+'</b>'+(kmTxt(d)?', '+esc(kmTxt(d)):'')+'</span>'+(d.kapacita?'<span>'+d.kapacita+' lůžek</span>':'')+'<span>jednolůžkový pokoj: '+roomTxt(d)+'</span><span class="price">cena: '+esc(priceTxt(d))+'</span></p>'+fitHTML(d)+
+    '<p class="links">'+mapLinks(d)+'</p><div class="it-row">'+seg(d.id,d.nazev)+'<label class="cmp"><input type="checkbox" data-cmp="'+esc(d.id)+'"'+(S.cmp.indexOf(d.id)>=0?' checked':'')+' aria-label="Porovnat: '+esc(d.nazev)+'">Porovnat</label></div></div></li>'}).join('');
+  $('#moreRows').hidden=shown>=ids.length;$('#listLead').textContent=(S.place?pl(ids.length,'domov','domovy','domovů')+' kolem obce '+S.place.name+', ve stejném pořadí jako nahoře. ':'Ukázkové domovy z různých míst. ')+'Komu třídění po jednom nesedí, zařadí domovy tady. Dva nebo tři si můžete položit vedle sebe.';nb($('#rows'));nb($('#listLead'));renderCmpBar()}
+function renderCmpBar(){S.cmp=S.cmp.filter(function(id){return DB.has(id)});$('#cmpbar').classList.toggle('on',S.cmp.length>=1);$('#cmpTxt').textContent=S.cmp.length===1?'Vyberte ještě jeden domov':'Vybráno '+S.cmp.length+' ze 3';$('#cmpOpen').disabled=S.cmp.length<2}
+function openCmp(){var l=S.cmp.map(function(id){return DB.get(id)}),rows=[['Druh služby',function(d){return esc(d.typ)}],['Adresa',function(d){return esc(addr1(d))}],['Vzdálenost',function(d){return esc(kmTxt(d)||'zadejte místo')}],['Lůžek',function(d){return d.kapacita||'neuvedeno'}],['Jednolůžkový pokoj',function(d){return d.jedno===true?'v ceníku je':d.jedno===false?'v ceníku není':'neuvedeno'}],['Zvláštní režim',function(d){return isRezim(d)?'ano':'ne'}],['Zřizovatel',function(d){return esc(d.zrizovatel||'neuvedeno')}],['Cena',function(d){return esc(priceTxt(d))}],['Naše zařazení',function(d){return seg(d.id,d.nazev)}],['Naše poznámky',function(d){return esc(S.notes[d.id]||'zatím žádné')}]];
+  $('#cmpDlg').innerHTML='<div class="d-bar"><h2 id="cTitle" style="font-size:1.3rem">Porovnání domovů</h2><button class="btn sm ghost" type="button" data-close>Zavřít</button></div><div class="d-body"><p class="small tw-hint">Tabulku jde posunout do strany.</p>'+'<ol class="cmp-legend">'+l.map(function(d,i){return '<li><span class="cmp-n">'+(i+1)+'</span>'+esc(d.nazev)+'</li>'}).join('')+'</ol><div class="tw" tabindex="0" role="region" aria-label="Tabulka porovnání"><table><thead><tr><td></td>'+l.map(function(d){return '<th scope="col">'+esc(d.nazev)+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+l.map(function(d,i){return '<td data-h="'+esc(d.nazev)+'" data-n="'+(i+1)+'">'+r[1](d)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div><p class="small">Jen údaje, které o domovech máme. Co chybí, je napsáno jako neuvedeno.</p></div>';
+  nb($('#cmpDlg'));showDlg($('#cmpDlg'))}
+
+/* detail */
+function row(k,v){return v?'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>':''}
+function openDetail(id,fromHash){id=String(id);var d=DB.get(id);if(!d){loadFull().then(function(){if(DB.has(id))openDetail(id,fromHash)});return}
+  var p=photo(d),prem=isPrem(d),price=priceTxt(d),k=km(d);
+  var h='<div class="d-bar"><span class="small">'+(prem?'Prémiová soukromá rezidence':'Domov z registru MPSV')+'</span><button class="btn sm ghost" type="button" data-close>Zavřít</button></div>'+
+  (p?'<div class="d-photo'+((W[d.id]||0)<700?' small" style="--ph:url(\''+encodeURI(p)+'\')':'')+'"><img src="'+esc(p)+'" alt="'+esc(d.foto_popis||d.nazev)+'"></div>':'')+
+  '<div class="d-body"><div style="display:grid;gap:8px"><p class="card-type">'+esc(d.typ)+premTag(d)+'</p><h2 id="dTitle">'+esc(d.nazev)+'</h2><p class="lead">'+esc(d.obec)+(k==null?'':k<1.5?', přímo v místě':', asi '+Math.round(k)+' km od místa '+esc(S.place.name))+'</p>'+fitHTML(d)+'</div>'+
+  '<div class="d-grid"><div><dl>'+row('Adresa',esc(d.adresa))+row('Lůžek',d.kapacita?String(d.kapacita):'')+row('Zřizovatel',esc(d.zrizovatel||''))+row('Poskytovatel',esc(d.poskytovatel||d.provozovatel||''))+
+    row('Telefon',tels(d.telefon))+row('E-mail',d.email?'<a href="mailto:'+esc(d.email)+'">'+esc(d.email)+'</a>':'')+row('Web',d.web?'<a href="'+esc(d.web)+'" target="_blank" rel="noopener">'+esc(String(d.web).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a>':'')+
+    row('Pokoje',esc(d.pokoje||(d.jedno===true?'ceník uvádí jednolůžkový pokoj':d.jedno===false?'ceník jednolůžkový pokoj neuvádí':'')))+row('Péče',esc(d.pece||''))+row('Vybavení',esc(d.vybaveni||''))+row('Pro koho',esc(d.specializace||''))+
+    row('Čekání',esc(d.cekani&&d.cekani!=='neuvedeno'?d.cekani:'domov čekací dobu neuvádí'))+
+    row('Cena',esc(price.charAt(0).toUpperCase()+price.slice(1))+(d.mesic&&!d.nedat?' za ubytování a stravu':'')+(d.pozn_cena?'. '+esc(d.pozn_cena):'')+(d.cena_poznamka?'<br>'+esc(d.cena_poznamka):'')+(d.cenik_zdroj?'<br><a href="'+esc(d.cenik_zdroj)+'" target="_blank" rel="noopener">ceník domova</a>'+(d.cenik_datum?' (viděno '+esc(d.cenik_datum)+')':''):''))+
+    '</dl>'+(prem&&d.proc_premium?'<p style="margin-top:14px">'+esc(d.proc_premium)+'</p>':'')+
+    '<details style="margin-top:14px"><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Odkud údaje jsou</summary><p class="small">'+esc(d.overeni||'')+(d.foto_stranka?' Fotografie: <a href="'+esc(d.foto_stranka)+'" target="_blank" rel="noopener">web domova</a>.':'')+'</p></details></div>'+
+  '<div class="d-side"><div class="box"><h3>Kam ho řadíme</h3>'+seg(d.id,d.nazev)+'<div class="note"><label for="dn'+esc(d.id)+'">Naše poznámky</label><textarea id="dn'+esc(d.id)+'" data-note="'+esc(d.id)+'" rows="3" placeholder="Dojem z telefonátu, z prohlídky…">'+esc(S.notes[d.id]||'')+'</textarea></div></div>'+
+    '<div class="box"><h3>Jak se tam dostat</h3><div class="navs links" style="display:grid">'+mapLinks(d)+'</div><p class="small">Odkazy hledají podle adresy domova.</p></div>'+
+    '<div class="box"><h3>Nechcete tam jet sami?</h3><p class="small">Gabriella domov navštíví s vámi.</p><a class="btn sm" href="#gabriella" data-close>Poptat doprovod</a></div></div></div></div>';
+  var dlg=$('#dlg');dlg.innerHTML=h;dlg.dataset.id=id;nb(dlg);showDlg(dlg);dlg.scrollTop=0;
+  if(!fromHash){if(/^#domov\//.test(location.hash))history.replaceState({d:id},'','#domov/'+encodeURIComponent(id));else{history.pushState({d:id},'','#domov/'+encodeURIComponent(id));pushed=true}}}
+function showDlg(dlg){if(!dlg.open){dlg.setAttribute('data-lenis-prevent','');dlg.showModal();if(lenis)lenis.stop()}}
+function initDlg(){$$('dialog').forEach(function(dlg){dlg.addEventListener('close',function(){if(lenis)lenis.start();
+    if(dlg.id==='dlg'&&/^#domov\//.test(location.hash)){if(pushed){pushed=false;history.back()}else history.replaceState(null,'',location.pathname+location.search)}
+    renderBoard();renderSum()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()})});
+  window.addEventListener('popstate',function(){var m=location.hash.match(/^#domov\/(.+)/),dlg=$('#dlg');if(m)openDetail(decodeURIComponent(m[1]),true);else if(dlg.open){pushed=false;dlg.close()}})}
+function routeHash(){var m=location.hash.match(/^#domov\/(.+)/);if(m)openDetail(decodeURIComponent(m[1]),true)}
+
+/* mapa */
+function proj(lat,lon){return [(lon-MAPA.minx)*MAPA.k,(MAPA.maxy-lat)*MAPA.s]}
+var MXY=null,VB=[0,0,1000,573];
+function setVB(v){VB=v;$('#map').setAttribute('viewBox',v.join(' '));var z=v[2]<999;$('#mapbox').classList.toggle('zoom',z);$('#mapReset').hidden=!z}
+function renderMap(){var svg=$('#map'),h='<g>';for(var k in MAPA.kraje)h+='<path class="kraj" d="'+MAPA.kraje[k].d+'"/>';h+='</g><g>';
+  MAPA.reky.forEach(function(r){h+='<path class="reka" d="'+r.d+'"/>'});h+='</g><g id="mHere"></g><g>';
+  var seen={},pr='';BODY.forEach(function(b){var key=b[0]+','+b[1],i=seen[key]||0;seen[key]=i+1;var p=proj(b[0],b[1]),a=i*2.4,r=3.4*Math.sqrt(i),x=(p[0]+Math.cos(a)*r).toFixed(1),y=(p[1]+Math.sin(a)*r).toFixed(1);
+    if(b[2])pr+='<circle class="pin p" cx="'+x+'" cy="'+y+'" r="5"/>';else h+='<circle class="pin'+(b[3]?' z':'')+'" cx="'+x+'" cy="'+y+'" r="2.7"/>'});
+  h+=pr+'</g><g aria-hidden="true">';
+  [['Praha',50.0755,14.4378,0,-22],['Brno',49.1952,16.6069,0,-20],['Ostrava',49.821,18.2626,0,-22],['Plzeň',49.7385,13.3737,0,-12],['Liberec',50.7671,15.0562,0,-10],['Olomouc',49.5938,17.2509,0,-10],['České Budějovice',48.9747,14.4743,0,-10],['Hradec Králové',50.2092,15.8328,0,-10],['Ústí nad Labem',50.6607,14.0323,0,-12],['Zlín',49.2265,17.667,0,-12],['Jihlava',49.3961,15.5912,0,-9],['Karlovy Vary',50.2319,12.872,0,-9],['Pardubice',50.0343,15.7812,0,16]].forEach(function(c){var p=proj(c[1],c[2]);h+='<text class="city" text-anchor="middle" x="'+(p[0]+c[3]).toFixed(1)+'" y="'+(p[1]+c[4]).toFixed(1)+'">'+c[0]+'</text>'});
+  h+='</g><g id="mVotes"></g><g id="mPick"></g><circle id="mHover" class="hover-ring" r="'+(NEAR/111*MAPA.s).toFixed(1)+'" cx="-99" cy="-99"/>';svg.innerHTML=h;
+  MXY=MAPA.mista.map(function(m){return proj(m[2],m[3])});
+  var raf=0,last=null;function pt(e){var r=svg.getBoundingClientRect();return [VB[0]+(e.clientX-r.left)/r.width*VB[2],VB[1]+(e.clientY-r.top)/r.height*VB[3],r]}
+  function nearestM(x,y){var sc=VB[2]/1000,bi=-1,bd=1e9,hi=-1,hd=1e9;for(var i=0;i<MXY.length;i++){var dx=MXY[i][0]-x,dy=MXY[i][1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i}if(CNT[i]&&d<hd){hd=d;hi=i}}return hd<500*sc*sc?hi:bd<900*sc*sc?bi:-1}
+  function cnt(m){var n=0;for(var i=0;i<BODY.length;i++)if(Math.abs(BODY[i][0]-m[2])<.2&&hav(m[2],m[3],BODY[i][0],BODY[i][1])<=NEAR)n++;return n}
+  function hover(e){var p=pt(e),i=nearestM(p[0],p[1]),tip=$('#tip'),ring=$('#mHover');if(i<0){tip.hidden=true;ring.setAttribute('cx',-99);last=null;return null}
+    var m=MAPA.mista[i];if(last!==i){last=i;tip.textContent=m[0]+': '+pl(cnt(m),'domov','domovy','domovů')+' do '+NEAR+' km';ring.setAttribute('cx',MXY[i][0]);ring.setAttribute('cy',MXY[i][1])}
+    var box=$('#mapbox').getBoundingClientRect(),tx=p[2].left-box.left+(MXY[i][0]-VB[0])/VB[2]*p[2].width,ty=p[2].top-box.top+(MXY[i][1]-VB[1])/VB[3]*p[2].height;
+    tip.style.left=Math.max(90,Math.min(box.width-90,tx))+'px';tip.style.top=Math.max(44,ty)+'px';tip.hidden=false;return m}
+  var hold=null;svg.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;if(hold){if(Math.abs(e.clientX-hold[0])+Math.abs(e.clientY-hold[1])<14)return;hold=null}if(raf)return;raf=requestAnimationFrame(function(){raf=0;if(!hold)hover(e)})});
+  svg.addEventListener('pointerleave',function(){$('#tip').hidden=true;$('#mHover').setAttribute('cx',-99);last=null});
+  svg.addEventListener('click',function(e){last=null;var m=hover(e);if(!m)return;$('#tip').hidden=true;$('#mHover').setAttribute('cx',-99);last=null;hold=[e.clientX,e.clientY];pick(m)});
+  function pick(m){var p=proj(m[2],m[3]),w=250,hh=143.25;$('#mPick').innerHTML='<circle class="pick-ring" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(NEAR/111*MAPA.s).toFixed(1)+'"/><circle class="pick-dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.2"><title>'+esc(m[0])+'</title></circle>';setVB([Math.max(0,Math.min(1000-w,p[0]-w/2)),Math.max(0,Math.min(573-hh,p[1]-hh/2)),w,hh]);
+    var box=$('#mapPick');box.innerHTML='<p><b>'+esc(m[0])+'</b>'+(subTxt(m)?' ('+esc(subTxt(m))+')':'')+'<br>Hledám domovy v okolí…</p>';
+    loadFull().then(function(){var l=[];DB.forEach(function(d){var k=hav(m[2],m[3],d.lat,d.lon);if(k<=NEAR)l.push([k,d])});l.sort(function(a,b){return a[0]-b[0]});
+      box.innerHTML='<p><b>'+esc(m[0])+'</b>'+(subTxt(m)?' ('+esc(subTxt(m))+')':'')+'<br>Do '+NEAR+' km: '+pl(l.length,'domov','domovy','domovů')+'.</p><button class="btn" type="button" id="mapGo">Třídit domovy kolem obce '+esc(m[0])+'</button>'+
+        (l.length?'<ul class="map-homes" aria-label="Nejbližší domovy">'+l.slice(0,6).map(function(x){var d=x[1];return '<li><button type="button" data-detail="'+esc(d.id)+'"><b>'+esc(d.nazev)+'</b><span>'+esc(d.obec)+(x[0]>=1.5?', asi '+Math.round(x[0])+' km':'')+', '+esc(isPrem(d)?'prémiová rezidence':d.typ.toLowerCase())+'</span></button></li>'}).join('')+'</ul>'+(l.length>6?'<p class="small">a '+pl(l.length-6,'další','další','dalších')+'; všechny uvidíte po zařazení do třídění.</p>':''):'');
+      nb(box);$('#mapGo').onclick=function(){setPlace(m)}})}
+  $('#mapReset').onclick=function(){setVB([0,0,1000,573]);$('#mPick').innerHTML=''};
+  renderPlaceOnMap();renderMapVotes()}
+function renderPlaceOnMap(){var g=$('#mHere');if(!g||!MAPA)return;if(!S.place){g.innerHTML='';return}var p=proj(S.place.lat,S.place.lon);g.innerHTML='<circle class="here" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(NEAR/111*MAPA.s).toFixed(1)+'"><title>'+esc(S.place.name)+', okruh '+NEAR+' km</title></circle>'}
+function renderMapVotes(){var g=$('#mVotes');if(!g||!MAPA)return;var h='';['ne','mozna','ano'].forEach(function(v){byVote(v).forEach(function(d){if(d.lat==null)return;var p=proj(d.lat,d.lon);h+='<circle class="v-'+v+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(v==='ne'?4:6.5)+'"><title>'+esc(d.nazev)+': '+SAID[v]+'</title></circle>'})});g.innerHTML=h}
+
+/* prémiové */
+function renderPrem(){var l=[];DB.forEach(function(d){if(isPrem(d))l.push(d)});var box=$('#premList');
+  box.innerHTML=l.map(function(d){var p=photo(d),v=S.votes[d.id];return '<article class="pc" role="listitem"><div class="pc-photo">'+(p?'<img src="'+esc(p)+'" alt="'+esc(d.foto_popis||d.nazev)+'" loading="lazy">':'')+'</div><div class="pc-body"><span class="tag">Prémiová rezidence</span><h3>'+esc(d.nazev)+'</h3><p><b style="color:var(--prem-ink)">'+esc(d.obec)+'</b>'+(d.typ_popis?', '+esc(d.typ_popis):'')+'</p>'+(d.proc_premium?'<p>'+esc(d.proc_premium)+'</p>':'')+
+    '<div class="btn-row"><button class="btn sm" type="button" data-detail="'+esc(d.id)+'" aria-label="Detail rezidence: '+esc(d.nazev)+'">Detail rezidence</button><button class="btn sm ghost" type="button" data-set="'+(v||'mozna')+'" data-id="'+esc(d.id)+'" data-v="p" aria-pressed="'+(!!v)+'" aria-label="'+(v?'Na nástěnce ('+SAID[v]+'), odebrat: ':'Dát do Možná: ')+esc(d.nazev)+'">'+(v?'Na nástěnce ('+SAID[v]+'), odebrat':'Dát do Možná')+'</button></div></div></article>'}).join('');nb(box)}
+
+/* drobnosti */
+var toastT;function toast(t){var el=$('#toast');el.textContent=nbT(t);el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},2600)}
+function goTo(el){if(!el)return;if(lenis)lenis.scrollTo(el,{offset:-76});else el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+var dealt=false;function introCards(){if(dealt||RM)return;dealt=true;if(performance.now()-T0>2500)return;var dk=$('#deck');dk.classList.add('deal');setTimeout(function(){dk.classList.remove('deal')},900)}
+function initLenis(){if(!window.Lenis||RM||!FINE)return;try{lenis=new window.Lenis({duration:.9});var raf=function(t){lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}catch(e){lenis=null}}
+function initTabs(){var tabs=$$('.tabs a');if(!('IntersectionObserver' in window))return;var vis={};
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){vis[e.target.id]=e.isIntersecting});var cur=null;['tridit','nastenka','mapa','premiove','gabriella'].forEach(function(id){if(vis[id]&&!cur)cur=id});
+    tabs.forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})},{rootMargin:'-40% 0px -50% 0px'});
+  ['tridit','nastenka','mapa','premiove','gabriella'].forEach(function(id){io.observe($('#'+id))})}
+
+function events(){
+  document.addEventListener('click',function(e){var t=e.target,b;
+    if((b=t.closest('[data-vote]'))){vote(b.dataset.vote,'btn');return}
+    if((b=t.closest('[data-set]'))){setVote(b.dataset.id,b.dataset.set);return}
+    if((b=t.closest('[data-detail]'))){openDetail(b.dataset.detail);return}
+    if((b=t.closest('[data-prio]'))){S.prio[b.dataset.prio]=!S.prio[b.dataset.prio];renderPrio();changed();var nbn=$('[data-prio="'+b.dataset.prio+'"]');if(nbn)nbn.focus();var r=remaining();say('Pořadí upraveno.'+(r.length?' Nahoře je '+DB.get(r[0]).nazev+'.':''));return}
+    if((b=t.closest('[data-close]'))){var dg=b.closest('dialog'),hr=b.getAttribute('href');if(dg)dg.close();if(hr){e.preventDefault();setTimeout(function(){goTo($(hr))},60)}return}
+    if(t.closest('[data-print]')){doPrint();return}
+    if(t.id==='moreDeck'){moreDeck();return}
+    if(t.id==='focusPlace'){$('#placeIn').focus();return}
+    if((b=t.closest('a[href^="#"]'))&&b.getAttribute('href').length>1&&b.id!=='mailBtn'){var el=$(b.getAttribute('href'));if(el){e.preventDefault();if(el.id==='hS'){$('#boardFull').hidden=false}goTo(el)}}
+  });
+  document.addEventListener('input',function(e){var t=e.target;if(t.dataset.note){S.notes[t.dataset.note]=t.value;if(!t.value)delete S.notes[t.dataset.note];save();$$('[data-note="'+t.dataset.note+'"]').forEach(function(o){if(o!==t)o.value=t.value});renderSum()}
+    if(t.id==='meIn'){S.me=t.value.trim();save();renderSum()}});
+  document.addEventListener('change',function(e){var t=e.target;
+    if(t.dataset.q!=null){var i=+t.dataset.q;S.qoff=S.qoff.filter(function(x){return x!==i});if(!t.checked)S.qoff.push(i);save();renderSum()}
+    if(t.dataset.qown!=null){S.qown.splice(+t.dataset.qown,1);save();renderQs();renderSum()}
+    if(t.dataset.week){S.week[t.dataset.week]=t.checked;save();renderWeek();var n=$('[data-week="'+t.dataset.week+'"]');if(n)n.focus()}
+    if(t.dataset.call){S.calls[t.dataset.call]=t.checked;save();renderWeek();var c=$('[data-call="'+t.dataset.call+'"]');if(c)c.focus()}
+    if(t.dataset.cmp){var id=t.dataset.cmp;if(t.checked){if(S.cmp.length>=3){t.checked=false;toast('Vedle sebe se vejdou nejvýš tři domovy.');return}S.cmp.push(id)}else S.cmp=S.cmp.filter(function(x){return x!==id});save();renderCmpBar()}});
+  $('#undoBtn').addEventListener('click',function(){undo('btn')});
+  $('#detailBtn').addEventListener('click',function(){var r=remaining();if(r.length)openDetail(r[0])});
+  $('#addQ').addEventListener('submit',function(e){e.preventDefault();var v=$('#newQ').value.trim();if(!v)return;S.qown.push(v);$('#newQ').value='';save();renderQs();renderSum()});
+  $('#copyBtn').addEventListener('click',function(){copy(sumText(false),'Shrnutí je zkopírované. Vložte ho do zprávy.')});
+  $('#linkBtn').addEventListener('click',function(){copy(shareURL(),'Odkaz je zkopírovaný. Kdo ho otevře, uvidí váš výběr.')});
+  $('#printBtn').addEventListener('click',doPrint);
+  if(navigator.share){var sb=$('#shareBtn');sb.hidden=false;$('#mailBtn').classList.add('quiet');sb.addEventListener('click',function(){navigator.share({title:'Výběr domova',text:sumText(true),url:shareURL()}).catch(function(){})})}
+  $('#moreRows').addEventListener('click',function(){shown+=6;renderRows()});
+  $('#cmpOpen').addEventListener('click',openCmp);
+  $('#wipeBtn').addEventListener('click',function(){if(!confirm('Opravdu smazat třídění, poznámky a odškrtnuté kroky uložené v tomto prohlížeči?'))return;try{localStorage.removeItem(KEY)}catch(e){}history.replaceState(null,'',location.pathname);location.reload()});
+  $('#themeBtn').addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('pruvodce-f-rezim',n)}catch(e){}});
+  $('#reqForm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,err=$('#reqErr');f.jmeno.removeAttribute('aria-invalid');f.email.removeAttribute('aria-invalid');
+    if(!f.jmeno.value.trim()){err.textContent='Doplňte prosím jméno.';f.jmeno.setAttribute('aria-invalid','true');f.jmeno.focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){err.textContent='E-mail nevypadá úplně. Zkontrolujte ho, ať vám můžeme odpovědět.';f.email.setAttribute('aria-invalid','true');f.email.focus();return}
+    err.textContent='';var body='Dobrý den,\nmáme zájem o doprovod při výběru domova (Stěhování s citem).\n\nJméno: '+f.jmeno.value.trim()+'\nE-mail: '+f.email.value.trim()+'\n\n'+(f.zprava.value.trim()||'')+(f.vyber.checked?'\n\n'+sumText(true):'');
+    if(encodeURIComponent(body).length>1800)body=body.slice(0,900)+'…\n\nCelý výběr: '+shareURL();
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Poptávka: Stěhování s citem')+'&body='+encodeURIComponent(body);
+    $('#reqNote').textContent='Zpráva je připravená ve vašem e-mailu. Kdyby se e-mail neotevřel, napište na '+MAIL+'.'});
+  window.addEventListener('hashchange',function(){if(/^#domov\//.test(location.hash)&&!$('#dlg').open)routeHash()});
+  window.addEventListener('scroll',function(){$('#top').classList.toggle('stuck',window.scrollY>8)},{passive:true});
+  window.addEventListener('beforeprint',function(){if(!$('#print').innerHTML)$('#print').innerHTML='<h1>Průvodce domovy</h1><p>Shrnutí vytisknete tlačítkem „Vytisknout nebo uložit PDF“ v nástěnce.</p>'});
+  window.addEventListener('afterprint',function(){$('#print').innerHTML=''});
+}
+function lazy(el,fn){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(en){if(en.some(function(e){return e.isIntersecting})){io.disconnect();fn()}},{rootMargin:'600px 0px'});io.observe(el)}
+
+function start(){load();renderPrio();renderQs();renderStore();$('#meIn').value=S.me||'';if(S.place)$('#placeIn').value=S.place.name;
+  if(matchMedia('(min-width:900px)').matches)$('#qPanel').open=true;
+  events();initDrag();initPlace();initDlg();initTabs();nb(document.body);new MutationObserver(function(rs){rs.forEach(function(r){if(r.target.id==='live'||r.target.id==='sum')return;r.addedNodes.forEach(function(n){if(n.nodeType===1)nb(n);else if(n.nodeType===3&&n.parentNode&&n.parentNode.id!=='sum'&&n.parentNode.nodeName!=='TEXTAREA'){var t=nbT(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}})})}).observe(document.body,{childList:true,subtree:true});
+  var cb=$('#cmpbar');if('IntersectionObserver' in window)new IntersectionObserver(function(en){cb.classList.toggle('vis',en[0].isIntersecting)},{rootMargin:'-10% 0px -10% 0px'}).observe($('#seznam'));else cb.classList.add('vis');
+  lazy($('.guide-photo'),function(){var i=$('.guide-photo img');if(i.dataset.src)i.src=i.dataset.src});
+  var share=parseShare(),needFull=!!S.place||Object.keys(S.votes).length>0||/^#domov\//.test(location.hash);
+  renderDeck();renderBoard();renderWeek();renderSum();
+  var first=FIRST.then(function(r){var l=r[0];W=r[1];add(l);
+    if(S.sample&&!S.deck.length)S.deck=l.filter(function(d){return !isPrem(d)}).sort(function(a,b){return (goodPhoto(b)?1:0)-(goodPhoto(a)?1:0)}).map(function(d){return String(d.id)})});
+  (needFull?first.then(loadFull):first).then(function(){changed();introCards();routeHash();if(share)offerImport(share)}).catch(function(){$('#deck').innerHTML='<div class="deck-empty"><p>Data se nepodařilo načíst. Obnovte prosím stránku.</p></div>'});
+  lazy($('#mapbox'),function(){loadMapa().then(renderMap)});
+  lazy($('#premList'),function(){loadFull().then(renderPrem)});
+}
+var FIRST=Promise.all([getJSON('vzorek.json'),getJSON('foto-w.json').catch(function(){return {}})]);
+start();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLenis);else initLenis();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
