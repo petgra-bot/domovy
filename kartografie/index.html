@@ -503,6 +503,8 @@ form.lead .radios label{display:inline-flex;align-items:center;gap:8px;min-heigh
 form.lead .radios label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .err{color:var(--err);font-size:.9rem;font-weight:600;flex:1 1 100%}
 .picked{display:flex;flex-wrap:wrap;gap:6px}
+.picked .tag{white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}
+html,body{overflow-x:clip}
 .done{background:var(--ok-soft);color:var(--ok);border-radius:3px;padding:22px}
 .done h3{color:inherit}
 .contactcard{display:grid;gap:14px;align-content:start}
@@ -926,6 +928,10 @@ header.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:non
   .morep{margin-top:6px}
 }
 
+
+/* kolo 2: fakta a ceny v kartách obyčejným (ne úzkým) řezem kvůli čitelnosti na mobilu */
+.card .place,.facts2,.pcard .place,.pcard .price,.fine,.src,.kv dt,.namelist p,.status{font-family:var(--body)}
+.card .place,.facts2{font-size:1.0625rem}
 </style>
 </head>
 <body>
@@ -1606,7 +1612,7 @@ function initHomeAC(inpId, acId, onPick) {
     ac.innerHTML = items.map((m, j) => `<button type="button" role="option" id="${acId}-${j}" aria-selected="${j === sel}" data-j="${j}">${esc(m[0])}<small>${esc(m[0] === "Praha" ? "celé hlavní město" : m[1] === "Praha" ? "Praha" : "okres " + m[1])}</small></button>`).join("");
     ac.hidden = false; inp.setAttribute("aria-expanded", "true");
   };
-  const pick = j => { const m = items[j]; if (!m) return; close(); inp.value = m[0]; (onPick || setHome)({name: m[0], lat: m[2], lon: m[3]}); };
+  const pick = j => { const m = items[j]; if (!m) return; close(); inp.value = m[0]; (onPick || (h => { setHome(h); if (inpId === "f-home") goResults(); }))({name: m[0], lat: m[2], lon: m[3]}); };
   inp.addEventListener("input", () => { sel = -1; show(); if (!onPick && !inp.value.trim() && S.home) setHome(null); });
   inp.addEventListener("keydown", e => {
     if (ac.hidden) { if (e.key === "Enter" && onPick) { e.preventDefault(); items = searchMista(inp.value); if (items[0]) pick(0); } return; }
