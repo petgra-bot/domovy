@@ -1,2 +1,114 @@
-<!doctype html><meta charset=utf-8>
-<meta name="robots" content="noindex, nofollow"><title>Domovy – připravuje se</title><p>Připravuje se.
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sedm podob srovnávače domovů</title>
+<meta name="description" content="Testovací rozcestník: sedm podob srovnávače domovů pro seniory k proklikání na mobilu.">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23205c4b'/%3E%3Cpath d='M8 16l8-7 8 7v8H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:#f6f5f1;--surface:#ffffff;--ink:#141a17;--ink2:#4c5650;--line:#dcded8;--accent:#205c4b;--accent-ink:#fff;--soft:#e4efe9;--warn:#7a5b00}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--surface:#1b211e;--ink:#eef2ef;--ink2:#a9b5ae;--line:#2c3631;--accent:#7fd1b2;--accent-ink:#0d1f18;--soft:#1f2f28;--warn:#e7c35a}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+header{padding:8px 0 18px}
+.kicker{font-size:15px;color:var(--ink2);margin:0 0 6px}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px}
+.lead{margin:0 0 16px;color:var(--ink2);max-width:40em}
+.lead b{color:var(--ink)}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.share svg{width:20px;height:20px}
+.share[data-done]{background:var(--accent);color:var(--accent-ink)}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);list-style:none;margin:0;padding:0}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;transition:border-color .15s,transform .15s}
+@media (min-width:640px){.card{grid-template-columns:132px minmax(0,1fr)}}
+.card:hover{border-color:var(--accent)}
+.card:active{transform:scale(.99)}
+.shot{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);display:block;background:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tag{font-size:14px;color:var(--ink2);font-weight:600}
+.score{font-weight:800;font-size:20px;white-space:nowrap}
+.score small{font-weight:400;font-size:13px;color:var(--ink2)}
+h2{font-size:22px;line-height:1.15;margin:2px 0 6px;font-weight:800;letter-spacing:-.01em}
+h2 a{color:inherit;text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0;border-radius:18px}
+h2 a:focus-visible{outline:none}
+.card:has(h2 a:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.idea{margin:0 0 8px;font-size:16px;color:var(--ink2)}
+.can{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.can li{font-size:14px;background:var(--soft);border-radius:999px;padding:3px 10px}
+.can li.light{background:transparent;border:1px dashed var(--line);color:var(--warn)}
+.open{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:16px;pointer-events:none}
+.best{position:absolute;top:-10px;left:14px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px}
+.note{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--ink2)}
+.note p{margin:0 0 8px;max-width:60em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="kicker">Testovací verze · prosinec 2026</p>
+    <h1>Sedm podob srovnávače domovů</h1>
+    <p class="lead">Každá podoba ukazuje stejné domovy pro seniory jinak. Proklikejte si je na mobilu a řekněte, <b>která vám sedí nejvíc</b>. Známka je od kritického hodnotitele, který posuzoval hlavně mobil (hranice 7,5).</p>
+    <button class="share" id="share" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/></svg>
+      <span>Poslat odkaz</span>
+    </button>
+  </header>
+
+  <ul class="grid" id="grid"></ul>
+
+  <div class="note">
+    <p><b>Redakce a Poradna</b> jsou lehčí ukázky: hledání, výpis a detail domova fungují, porovnání a ukládání ne. Ostatní umí všechno, co hlavní srovnávač.</p>
+    <p>Data: 969 domovů z registru MPSV (přes davky.cz), ceníky u části domovů. Fotky domovů jsou z jejich webů jen pro tento test, proto se stránky nezobrazují ve vyhledávačích.</p>
+  </div>
+</main>
+<script>
+const V = [
+  {slug:"okruh",tag:"Návrh E",name:"Okruh",score:7.9,idea:"Zeď skutečných fotek domovů, seznam s mapou a naplánovaný den návštěv.",can:["den návštěv s trasou","sdílený výběr","mapa + seznam"]},
+  {slug:"redakce",tag:"Návrh A",name:"Redakce",score:7.8,idea:"Jako reportáž v časopise: Kašperské Hory v mlze, výpis jako rejstřík.",can:["rejstřík domovů","detail jako článek"],light:true},
+  {slug:"poradna",tag:"Návrh C",name:"Poradna",score:7.8,idea:"Jako rozhovor s poradcem: věta, ve které klepnete na modrá slova.",can:["živé počitadlo","mapa okruhu"],light:true},
+  {slug:"pod-lipou",tag:"Původní",name:"Pod lipou",score:7.7,idea:"První verze nad celou ČR: zelená, mapa s tečkami a dvě cesty.",can:["porovnání","můj výběr","stránky krajů"]},
+  {slug:"kartografie",tag:"Návrh B",name:"Kartografie",score:7.7,idea:"Atlasový mapový list s kraji a turistickou značkou.",can:["porovnání","můj výběr","stránky krajů"]},
+  {slug:"spolu",tag:"Návrh F",name:"Spolu",score:7.7,idea:"Rodina rozhoduje spolu: karty Ano / Možná / Vyřadit a rodinná nástěnka.",can:["třídění kartami","nástěnka","poslat sourozencům"]},
+  {slug:"svetlo",tag:"Návrh D",name:"Světlo",score:7.6,idea:"Okno ráno a večer: přepínač světlého a tmavého režimu jako denní doba.",can:["porovnání","můj výběr","stránky krajů"]}
+];
+const cz = n => n.toFixed(1).replace(".", ",");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("grid").innerHTML = V.map((v, i) => `
+<li class="card">${i === 0 ? '<span class="best">Nejvýš hodnocená</span>' : ""}
+  <img class="shot" src="nahledy/${v.slug}.jpg" width="360" height="540" alt="" loading="${i < 2 ? "eager" : "lazy"}">
+  <div>
+    <div class="top"><span class="tag">${esc(v.tag)}</span><span class="score">${cz(v.score)} <small>/ 10</small></span></div>
+    <h2><a href="${v.slug}/">${esc(v.name)}</a></h2>
+    <p class="idea">${esc(v.idea)}</p>
+    <ul class="can">${v.can.map(c => `<li>${esc(c)}</li>`).join("")}${v.light ? '<li class="light">lehčí ukázka</li>' : ""}</ul>
+    <span class="open" aria-hidden="true">Otevřít →</span>
+  </div>
+</li>`).join("");
+const btn = document.getElementById("share");
+btn.addEventListener("click", async () => {
+  const data = {title: document.title, text: "Sedm podob srovnávače domovů – která se ti líbí nejvíc?", url: location.href};
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(location.href);
+    btn.dataset.done = ""; btn.querySelector("span").textContent = "Odkaz zkopírován";
+    setTimeout(() => { delete btn.dataset.done; btn.querySelector("span").textContent = "Poslat odkaz"; }, 2500);
+  } catch (e) { /* uživatel sdílení zrušil */ }
+});
+</script>
+</body>
+</html>
