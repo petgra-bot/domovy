@@ -2,7 +2,9 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Průvodce domovy pro seniory</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="description" content="Domovy pro seniory a soukromé rezidence s péčí po celé České republice na jedné mapě. Fotky, kontakty, navigace a srovnání.">
@@ -779,6 +781,152 @@ dialog::backdrop{background:rgba(12,20,34,.5)}
 /* rozbalená otázka neroztahuje sousední */
 .guides{align-items:start}
 </style>
+<style id="oprava-mobil">
+/* ===== Opravy po hodnocení, kolo 1: mobil na prvním místě =====
+   Stejné opravy jako v ostatních srovnávačích na tomto základu; vzhled návrhu zůstává. */
+/* vstupy aspoň 16 px, jinak iPhone při psaní přibližuje stránku */
+.input,.select,form.lead :is(input:not([type=radio]):not([type=checkbox]),select,textarea),.money input[type=number],.sl-item textarea,#page textarea{font-size:max(16px,.95rem)}
+/* dotykové cíle aspoň 44 px */
+.btn.sm,.iconbtn{min-height:44px}
+.iconbtn{min-width:44px}
+.viewtoggle button,.tierseg button{min-height:44px}
+.tray .x{width:44px;height:44px;flex:none}
+.crumbs a{min-height:44px}
+.mpop .x{width:44px;height:44px;right:6px;top:6px;z-index:2;background:var(--surface);border:1px solid var(--line2)}
+.cmp .rm{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;text-decoration:none}
+.cmp .rm svg{width:16px;height:16px;flex:none}
+.cmp thead th a{display:block}
+.klinks a{display:inline-flex;align-items:center;min-height:44px}
+.maplegend a{display:inline-block;padding:11px 0;margin:-11px 0}
+.brand{min-height:44px}
+.seg button{min-height:44px;min-width:44px}
+#c-duchod-r{min-height:44px}
+#svc-link,#mail-link{display:inline-block;padding:11px 0;margin:-11px 0}
+.pcard h3 a{display:inline-block;padding:10px 0;margin:-10px 0}
+/* celá karta otevře stránku domova; tlačítka v ní zůstávají nad odkazem */
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+.card :is(button,.btn,.iconbtn,.tags,.place,.facts2){position:relative;z-index:1}
+.cbtns{display:flex;gap:8px;flex:none}
+.card.nof{grid-template-columns:minmax(0,1fr)}
+.card-top>div:first-child{min-width:0;flex:1 1 auto}
+.card h3{overflow-wrap:break-word}
+.iconbtn.tel{color:var(--accent-strong)}
+.t-sm{display:none}
+/* telefony a e-mail domova jako tlačítka */
+.telbtn{display:flex;width:100%;justify-content:flex-start;min-height:48px;margin-top:6px;white-space:normal;text-align:left;overflow-wrap:anywhere;height:auto;padding-top:8px;padding-bottom:8px}
+.telbtn svg{flex:none}
+.kv dd>.telbtn:first-child{margin-top:4px}
+.btn.call{order:-1}
+.actions .btn{min-height:44px}
+.actions .btn.call,.drawer-foot .btn{min-height:48px}
+/* mapa: jeden prst posouvá stránku, mapu posunou dva prsty */
+#map{touch-action:pan-y}
+.m-only{display:none!important}
+.maplegend{max-width:calc(100% - 24px)}
+.mpop.nof .tags{padding-right:46px;min-height:32px}
+/* bezpečné okraje iPhonu */
+.tray{bottom:calc(16px + env(safe-area-inset-bottom))}
+.drawer-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+/* formulář nesmí přetéct do strany (dlouhé volby v selectu) */
+form.lead>*,form.lead label{min-width:0}
+form.lead :is(input:not([type=radio]):not([type=checkbox]),select,textarea){width:100%;max-width:100%;min-width:0}
+.fsum,.pbar,.cmp-hint{display:none}
+
+@media (max-width:980px){
+  /* stránka domova: lepivá lišta Zavolat | Navigovat | Uložit */
+  .pbar{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin:24px -24px 0;padding:10px 24px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 20px -14px rgba(0,0,0,.45)}
+  .pbar .btn{min-height:48px;padding:0 8px;font-size:.92rem;min-width:0}
+  body:has(#page:not([hidden]) .pbar) .tray{bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media (max-width:640px){
+  /* hlavička: schová se při posunu dolů */
+  header.top{transition:transform 240ms var(--ease-out)}
+  header.top.navhide{transform:translateY(-100%)}
+  .brand{min-width:0;flex:1 1 auto}
+  .brand>span:last-child{min-width:0}
+  .brand b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header.top .tools{flex:none}
+  .pbar{margin:24px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  /* hledání: úvodní odstavec pryč, filtry sbalené do jednoho řádku */
+  .exphead .lede{display:none}
+  .fsum{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 8px 6px 14px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);text-align:left;border-radius:var(--fix-r,12px);font:inherit;cursor:pointer}
+  .fsum-t{flex:1 1 auto;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fsum-go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:var(--fix-r,999px);background:var(--accent-soft);color:var(--accent-strong);font-weight:650;font-size:.9rem}
+  .fsum-go::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform 200ms ease}
+  .filters.open .fsum-go::after{transform:translateY(2px) rotate(-135deg)}
+  .filters:not(.open) .frow{display:none!important}
+  .filters.open .frow:first-of-type{margin-top:10px}
+  .filters{padding:10px 0}
+  /* karty: kompaktní, náhled vlevo, bez prázdné náhradní fotky */
+  .card .tags{flex-wrap:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .card .place,.facts2{font-size:max(16px,.94rem)}
+  .card-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .card-actions .btn{min-width:0;padding:0 6px;justify-content:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cbtns{flex-direction:column}
+  .t-lg{display:none}.t-sm{display:inline}
+  /* mapa */
+  .mapbox{height:min(62vh,440px);min-height:320px}
+  .maptools{grid-auto-flow:column;top:8px;right:8px;gap:6px}
+  .maptools .iconbtn{width:44px;height:44px}
+  .m-only{display:inline-grid!important}
+  .maplegend{display:none}
+  .maplegend.open{display:flex;left:8px;right:8px;bottom:8px;max-width:none;z-index:6;font-size:.9rem}
+  .maphint{top:60px}
+  .maphint.zoomhint{top:auto;bottom:14px}
+  .mpop.sheet{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:calc(100% - 68px);overflow:auto;overscroll-behavior:contain;transform-origin:50% 100%}
+  .mpop.sheet .ph{aspect-ratio:auto;height:88px}
+  /* detail: menší fotka, v patičce Zavolat + Uložit + Porovnat v jednom řádku */
+  .drawer .ph.dhero{aspect-ratio:21/9}
+  .drawer-foot{flex-wrap:nowrap;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .drawer-foot .btn{flex:none;padding:0 12px;min-width:0}
+  .drawer-foot .call{flex:1 1 auto}
+  .actions .btn.call{flex:1 1 100%}
+  .phero{aspect-ratio:16/8!important;min-height:0!important}
+  .crumbs{gap:0 14px}
+  /* porovnání: hlavička s krátkým názvem zůstává nahoře, sloupce po dvou */
+  .tablescroll{max-height:calc(100dvh - 190px);overflow:auto;overscroll-behavior:contain}
+  .cmp thead th{position:sticky;top:0;z-index:2;background:var(--surface);min-width:calc((100vw - 140px) / 2);box-shadow:0 1px 0 var(--line)}
+  .cmp thead th:first-child{z-index:3}
+  .cmp thead .ph{display:none}
+  .cmp-hint{display:block;margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+  /* hláška dole, nad lištou porovnání */
+  .toast{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center}
+  .toast[hidden]{transform:translate(-50%,8px)}
+  body.has-tray .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+  /* odkazy na kraje v patičce jako čipy */
+  .klinks{gap:8px!important}
+  .klinks a{padding:0 12px;border:1px solid var(--line2);border-radius:var(--fix-r,999px);text-decoration:none}
+}
+@media (max-width:400px){.card-actions .btn svg{display:none}}
+@media (prefers-reduced-motion:reduce){header.top{transition:none}}
+
+:root{--fix-r:2px}
+/* neprůhledná horní lišta, obsah pod ní neprosvítá */
+header.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* kritéria prémiové péče jsou výčet, ne tlačítka */
+.crit{gap:4px 24px}
+.crit li{border:0;border-radius:0;padding:4px 0 4px 24px;position:relative;background:none}
+.crit li::before{content:"";position:absolute;left:3px;top:.62em;width:11px;height:6px;border-left:2px solid var(--saffron);border-bottom:2px solid var(--saffron);transform:rotate(-45deg)}
+@media (max-width:640px){.brand b{font-size:1.02rem}.brand{gap:8px}}
+@media (max-width:640px){
+  .card{grid-template-columns:84px minmax(0,1fr);gap:10px 12px;padding:12px;align-items:start}
+  .card.nof{grid-template-columns:minmax(0,1fr)}
+  .card .ph{grid-column:1;grid-row:1;width:84px;height:84px;min-height:0;aspect-ratio:auto;border-radius:var(--fix-r)}
+  .card-main{display:contents}
+  .card-top{grid-column:2;grid-row:1;min-width:0;gap:8px}
+  .card.nof .card-top{grid-column:1}
+  .facts2,.card-actions{grid-column:1/-1}
+  .card h3{font-size:1.06rem}
+  /* prémiová péče: vodorovný pás místo devíti karet pod sebou */
+  .pgridp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .pgridp::-webkit-scrollbar{display:none}
+  .pcard{flex:0 0 min(84%,320px);scroll-snap-align:start}
+  .pcard .ph{aspect-ratio:16/9}
+  .pcard .why{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .morep{margin-top:6px}
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#hledat">Přeskočit na hledání domova</a>
@@ -806,7 +954,7 @@ dialog::backdrop{background:rgba(12,20,34,.5)}
       <form class="search" id="hero-home" autocomplete="off">
         <label for="h-home">Kde by měl domov být?</label>
         <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <input class="input" id="h-home" type="text" placeholder="Obec nebo město, třeba Brno nebo Praha 6" role="combobox" aria-expanded="false" aria-controls="ac-hero" aria-autocomplete="list"><div class="ac" id="ac-hero" role="listbox" hidden></div></div>
+          <input class="input" id="h-home" type="text" inputmode="search" enterkeyhint="search" autocapitalize="words" spellcheck="false" placeholder="Obec nebo město, třeba Kolín" role="combobox" aria-expanded="false" aria-controls="ac-hero" aria-autocomplete="list"><div class="ac" id="ac-hero" role="listbox" hidden></div></div>
         <button class="btn" type="submit">Najít domovy</button>
         <button class="btn ghost" type="button" id="btn-wizard">Poradit za minutu</button>
       </form>
@@ -836,13 +984,14 @@ dialog::backdrop{background:rgba(12,20,34,.5)}
     <div class="tierseg" role="group" aria-label="Druh péče"><button type="button" data-tier="" aria-pressed="true">Všechny</button><button type="button" data-tier="std" aria-pressed="false">Domovy pro seniory</button><button type="button" data-tier="prem" aria-pressed="false">Prémiová péče</button></div>
   </div>
   <div class="filters"><div class="wrap">
+    <button class="fsum" type="button" id="f-sum" aria-expanded="false"><span class="fsum-t" id="f-sum-t">Celá Česká republika</span><span class="fsum-go">Upravit hledání</span></button>
     <div class="frow">
       <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr" for="f-q">Hledat podle názvu, obce nebo poskytovatele</label>
-        <input class="input" id="f-q" type="search" placeholder="Název, obec, poskytovatel" autocomplete="off"></div>
+        <input class="input" id="f-q" type="search" inputmode="search" enterkeyhint="search" placeholder="Název, obec, poskytovatel" autocomplete="off"></div>
       <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         <label class="sr" for="f-home">Odkud budete za blízkým jezdit</label>
-        <input class="input" id="f-home" type="text" placeholder="Odkud budete jezdit?" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ac-home" aria-autocomplete="list">
+        <input class="input" id="f-home" type="text" inputmode="search" enterkeyhint="search" autocapitalize="words" spellcheck="false" placeholder="Odkud budete jezdit?" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ac-home" aria-autocomplete="list">
         <div class="ac" id="ac-home" role="listbox" hidden></div></div>
       <label class="sr" for="f-typ">Typ péče</label>
       <select class="select" id="f-typ"><option value="">Každý typ péče</option><option value="ds">Domov pro seniory</option><option value="dzr">Zvláštní režim (demence)</option></select>
@@ -883,8 +1032,9 @@ dialog::backdrop{background:rgba(12,20,34,.5)}
           <button class="iconbtn" type="button" id="z-out" aria-label="Oddálit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
           <button class="iconbtn" type="button" id="z-home" aria-label="Nastavit bydliště kliknutím do mapy" title="Kde bydlíte" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>
           <button class="iconbtn" type="button" id="z-reset" aria-label="Celá republika"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button class="iconbtn m-only" type="button" id="z-legend" aria-label="Vysvětlivky k mapě" aria-expanded="false" aria-controls="maplegend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg></button>
         </div>
-        <div class="maplegend"><span><i></i>Domov pro seniory</span><span><i class="z"></i>Zvláštní režim</span><span><i class="p"></i>Prémiová péče</span><span title="Otevře hledání „domov pro seniory“ ve stejném výřezu. Ukáže výsledky dané mapy, ne náš seznam.">Domovy v tomto výřezu na <a id="ext-mapy" href="#hledat" target="_blank" rel="noopener" data-track="vyrez_mapy">Mapy.cz</a> nebo <a id="ext-google" href="#hledat" target="_blank" rel="noopener" data-track="vyrez_google">Google Mapách</a></span></div>
+        <div class="maplegend" id="maplegend"><span><i></i>Domov pro seniory</span><span><i class="z"></i>Zvláštní režim</span><span><i class="p"></i>Prémiová péče</span><span title="Otevře hledání „domov pro seniory“ ve stejném výřezu. Ukáže výsledky dané mapy, ne náš seznam.">Domovy v tomto výřezu na <a id="ext-mapy" href="#hledat" target="_blank" rel="noopener" data-track="vyrez_mapy">Mapy.cz</a> nebo <a id="ext-google" href="#hledat" target="_blank" rel="noopener" data-track="vyrez_google">Google Mapách</a></span></div>
         <div class="tip" id="tip" hidden></div>
         <div class="mpop" id="mpop" hidden role="dialog" aria-label="Domov na mapě"></div>
       </div>
@@ -1066,6 +1216,9 @@ const store = {get(k, d) { try { const v = localStorage.getItem("pd2_" + k); ret
                set(k, v) { try { localStorage.setItem("pd2_" + k, JSON.stringify(v)); } catch {} }};
 const plural = (n, a, b, c) => n === 1 ? a : n > 1 && n < 5 ? b : c;
 const enc = encodeURIComponent;
+/* Mobil: menší dávky výpisu, dotykové ovládání mapy */
+const MOB = matchMedia("(max-width:640px)"), COARSE = matchMedia("(pointer:coarse)").matches;
+const STEP = () => MOB.matches ? 10 : 25, PSTEP = () => MOB.matches ? 9 : 9;
 
 /* Vzhled: světlý / tmavý. Výchozí podle systému, volba se pamatuje. */
 (function () { const t = store.get("theme", null); if (t) document.documentElement.dataset.theme = t; })();
@@ -1101,7 +1254,7 @@ const ICON = {
 
 let DATA = [], GEO = null, BYID = new Map(), BYSLUG = new Map();
 const S = {tier: "", q: "", typ: "", kraj: "", okres: "", zriz: "", km: 150, jedno: false, maly: false, foto: false, sort: "okres",
-  home: store.get("home", null), limit: 25, premLimit: 9, shortlist: store.get("shortlist", []), compare: store.get("compare", []), notes: store.get("notes", {}), saved: store.get("savedAt", {}),
+  home: store.get("home", null), limit: STEP(), premLimit: PSTEP(), shortlist: store.get("shortlist", []), compare: store.get("compare", []), notes: store.get("notes", {}), saved: store.get("savedAt", {}),
   duchod: store.get("duchod", 21000), pokoj: "vice", pnp: 2, calcDomov: "", hover: null};
 
 /* ---------- Data ---------- */
@@ -1142,7 +1295,7 @@ function km(a, b) { const R = 6371, t = Math.PI / 180, dLa = (b.lat - a.lat) * t
   const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
 function fkm(k) { return k < 3 ? "přímo v místě" : k < 12 ? Math.round(k) + " km" : Math.round(k / 5) * 5 + " km"; }
 function drive(k) { return Math.max(5, Math.round((k * 1.3) / (k < 15 ? 30 : 60) * 60 / 5) * 5); }
-function placeLine(d) { return esc(d.obec || d.okres) + (d.obec && d.okres && d.obec !== d.okres && !String(d.okres).startsWith("Praha") ? ", okres " + esc(d.okres) : ""); }
+function placeLine(d) { if (d.obec === "Praha" && /^Praha \d/.test(d.okres || "")) return esc(d.okres); return esc(d.obec || d.okres) + (d.obec && d.okres && d.obec !== d.okres && !String(d.okres).startsWith("Praha") ? ", okres " + esc(d.okres) : ""); }
 function typLabel(d) { return d.reg ? (d.dzr ? "Zvláštní režim" : "Domov pro seniory") : (d.typ_popis ? "Rezidence s péčí" : "Soukromé zařízení"); }
 function tagsHTML(d) {
   const t = [];
@@ -1170,7 +1323,7 @@ function photoHTML(d, cls = "", eager = false) {
   const src = d.img;
   const none = `<span class="none">${ICON.house}<span>Fotku domova doplníme</span></span>`;
   if (!src) return `<div class="ph ${cls}">${none}</div>`;
-  return `<div class="ph has ${cls}"><img src="${esc(src)}" alt="${esc(d.foto_popis || "Foto: " + d.nazev)}" ${eager ? "" : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has');this.remove()">${none}</div>`;
+  return `<div class="ph has ${cls}"><img src="${esc(src)}" width="400" height="300" alt="${esc(d.foto_popis || "Foto: " + d.nazev)}" ${eager ? "" : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has');this.remove()">${none}</div>`;
 }
 
 /* ---------- Filtry ---------- */
@@ -1212,6 +1365,7 @@ function syncControls() {
   $("o-km").textContent = S.km >= 150 ? "bez limitu" : S.km + " km";
   $("km-wrap").hidden = !S.home;
   document.querySelectorAll(".tierseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tier === S.tier));
+  filterSummary(nf);
 }
 
 /* ---------- Seznam ---------- */
@@ -1220,14 +1374,14 @@ function cardHTML(d) {
   const facts = [priceShort(d)];
   if (d.dist != null) facts.push(d.dist < 3 ? `<b>přímo v místě</b>` : `<b>${fkm(d.dist)}</b>, autem asi ${drive(d.dist)} min`);
   if (d.kapacita) facts.push(`<b>${d.kapacita}</b> lůžek`);
-  return `<article class="card${d.prem ? " prem" : ""}" data-id="${esc(d.id)}" id="card-${d.i}">
-    ${photoHTML(d)}
+  return `<article class="card${d.prem ? " prem" : ""}${d.img ? "" : " nof"}" data-id="${esc(d.id)}" id="card-${d.i}">
+    ${d.img ? photoHTML(d) : ""}
     <div class="card-main">
       <div class="card-top"><div><div class="tags" style="margin-bottom:7px">${tagsHTML(d)}</div><h3><a href="#domov/${d.slug}" data-page="${d.i}">${esc(d.nazev)}</a></h3><div class="place">${placeLine(d)}</div></div>
-        <button class="iconbtn save" type="button" data-save="${esc(d.id)}" aria-pressed="${saved}" aria-label="${saved ? "Odebrat z výběru" : "Uložit do výběru"}" title="${saved ? "Odebrat z výběru" : "Uložit do výběru"}">${saved ? ICON.saved : ICON.save}</button></div>
+        <span class="cbtns"><button class="iconbtn save" type="button" data-save="${esc(d.id)}" aria-pressed="${saved}" aria-label="${saved ? "Odebrat z výběru" : "Uložit do výběru"}" title="${saved ? "Odebrat z výběru" : "Uložit do výběru"}">${saved ? ICON.saved : ICON.save}</button>${cardTel(d)}</span></div>
       <div class="facts2">${facts.map(f => `<span>${f}</span>`).join("")}</div>
-      <div class="card-actions"><button class="btn soft sm" type="button" data-open="${d.i}">Rychlý náhled</button>
-        <a class="btn plate sm" href="${L.gNav(d)}" target="_blank" rel="noopener" data-track="navigovat" data-i="${d.i}">${ICON.nav}Google trasa</a>
+      <div class="card-actions"><button class="btn soft sm" type="button" data-open="${d.i}"><span class="t-lg">Rychlý náhled</span><span class="t-sm">Náhled</span></button>
+        <a class="btn plate sm" href="${L.gNav(d)}" target="_blank" rel="noopener" data-track="navigovat" data-i="${d.i}">${ICON.nav}<span class="t-lg">Google trasa</span><span class="t-sm">Trasa</span></a>
         <button class="btn ghost sm" type="button" data-cmp="${esc(d.id)}" aria-pressed="${inCmp}">${ICON.cmp}${inCmp ? "V porovnání" : "Porovnat"}</button></div>
     </div>
   </article>`;
@@ -1238,7 +1392,7 @@ function render() {
   const shown = rows.slice(0, S.limit);
   $("list").innerHTML = shown.length ? shown.map(cardHTML).join("") : `<div class="empty">Těmto filtrům neodpovídá žádný domov. <button class="btn ghost sm" type="button" onclick="resetFilters()">Zrušit filtry</button></div>`;
   $("more").hidden = rows.length <= S.limit;
-  $("btn-more").textContent = `Zobrazit dalších ${Math.min(25, rows.length - S.limit)}`;
+  $("btn-more").textContent = `Zobrazit dalších ${Math.max(0, Math.min(STEP(), rows.length - S.limit))}`;
   const ph = rows.filter(d => d.img).length;
   $("count").innerHTML = `<b>${rows.length}</b> ${plural(rows.length, "domov", "domovy", "domovů")}${S.home && rows.length && S.sort === "dist" ? (rows[0].dist < 3 ? `, nejbližší přímo v místě ${esc(S.home.name)}` : `, nejbližší ${fkm(rows[0].dist)} od místa ${esc(S.home.name)}`) : ""}${ph ? `, ${ph} s fotkou` : ""}`;
   syncControls(); paintMap(rows); renderTray();
@@ -1247,7 +1401,7 @@ function render() {
 /* ---------- Prémiová péče ---------- */
 function premCardHTML(d) {
   const saved = S.shortlist.includes(d.id);
-  return `<article class="pcard">${photoHTML(d)}
+  return `<article class="pcard${d.img ? "" : " nof"}">${d.img ? photoHTML(d) : ""}
     <div class="b"><div class="place">${placeLine(d)}${d.dist != null ? (d.dist < 3 ? ", přímo v místě" : `, ${fkm(d.dist)} od vás`) : ""}</div>
       <h3><a href="#domov/${d.slug}" data-page="${d.i}">${esc(d.nazev_znacka || d.nazev)}</a></h3>
       ${d.proc_premium ? `<p class="why">${esc(d.proc_premium)}</p>` : d.typ_popis ? `<p class="why">${esc(d.typ_popis)}</p>` : ""}
@@ -1286,7 +1440,7 @@ function riverLabels(parent, fs) {
     const t = el("text", {x: x + 6, y: y - 4, class: "rlabel", "data-fs": fs, "font-size": fs}, parent); t.textContent = REKA[r.n] || r.n; });
 }
 const V = {k: 1, x: 0, y: 0};
-let svg, vp, ptsG, homeG, pts = [], popD = null;
+let svg, vp, ptsG, homeG, pts = [], popD = null, popAt = 0;
 function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
 function buildMap() {
   svg = $("map"); svg.setAttribute("viewBox", `0 0 ${GEO.w} ${GEO.h}`); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
@@ -1310,29 +1464,35 @@ function buildMap() {
     return g;
   });
   sizeDots(); drawHome();
-  let drag = null, pointers = new Map(), pinch = null, moved = false;
+  let drag = null, pointers = new Map(), pinch = null, moved = false, hintT;
+  const mapHint = t => { const z = $("zoomhint"); z.textContent = t; z.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => z.hidden = true, 1900); };
+  svg.addEventListener("touchstart", e => { if (e.touches.length > 1) e.preventDefault(); }, {passive: false});
+  svg.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, {passive: false});
   const pt = e => { const r = svg.getBoundingClientRect(), sc = Math.min(r.width / GEO.w, r.height / GEO.h), ox = (r.width - GEO.w * sc) / 2, oy = (r.height - GEO.h * sc) / 2;
     return {x: (e.clientX - r.left - ox) / sc, y: (e.clientY - r.top - oy) / sc, sc, ox, oy, r}; };
   svg.addEventListener("pointerdown", e => { pointers.set(e.pointerId, e); svg.setPointerCapture(e.pointerId); moved = false;
-    if (pointers.size === 1) { const p = pt(e); drag = {x: p.x, y: p.y, vx: V.x, vy: V.y}; }
-    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = {d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), k: V.k, c: pt({clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2})}; drag = null; }
+    if (pointers.size === 1) { const p = pt(e); drag = {x: p.x, y: p.y, vx: V.x, vy: V.y, cx: e.clientX, cy: e.clientY, touch: e.pointerType === "touch"}; }
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = {d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), k: V.k, vx: V.x, vy: V.y, c: pt({clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2})}; drag = null; $("zoomhint").hidden = true; closePop(); }
   });
   svg.addEventListener("pointermove", e => {
     if (pointers.has(e.pointerId)) pointers.set(e.pointerId, e);
-    if (pinch && pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoomAt(pinch.c.x, pinch.c.y, pinch.k * d / pinch.d, true); moved = true; return; }
+    if (pinch && pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      const m = pt({clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2}), k = Math.min(40, Math.max(1, pinch.k * d / pinch.d));
+      const mx = (pinch.c.x - pinch.vx) / pinch.k, my = (pinch.c.y - pinch.vy) / pinch.k; V.k = k; V.x = m.x - mx * k; V.y = m.y - my * k; clampV(); apply(); moved = true; return; }
+    if (drag && drag.touch) { if (Math.abs(e.clientX - drag.cx) + Math.abs(e.clientY - drag.cy) > 10) { moved = true; mapHint("Mapu posunete a přiblížíte dvěma prsty"); } return; }
     if (drag) { const p = pt(e); const dx = p.x - drag.x, dy = p.y - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) { moved = true; svg.classList.add("dragging"); closePop(); }
       if (moved) { V.x = drag.vx + dx; V.y = drag.vy + dy; clampV(); apply(); } return; }
     hoverAt(e);
   });
   const up = e => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) { svg.classList.remove("dragging");
-      if (!moved) clickAt(e); drag = null; } };
+      if (!moved) { if (e.pointerType === "touch") e.preventDefault(); clickAt(e); } drag = null; } };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", e => { pointers.delete(e.pointerId); drag = null; pinch = null; svg.classList.remove("dragging"); });
   svg.addEventListener("pointerleave", () => { $("tip").hidden = true; setHover(null); });
   let active = false, zhT;
   svg.addEventListener("pointerdown", () => { active = true; }, true);
   $("mapbox").addEventListener("pointerleave", () => { active = false; });
   svg.addEventListener("wheel", e => {
-    if (!(e.ctrlKey || e.metaKey || active)) { const z = $("zoomhint"); z.hidden = false; clearTimeout(zhT); zhT = setTimeout(() => z.hidden = true, 1600); return; }
+    if (!(e.ctrlKey || e.metaKey || active)) { mapHint("Mapu přiblížíte kolečkem s klávesou Ctrl, nebo tlačítky vpravo"); return; }
     e.preventDefault(); closePop(); const p = pt(e); zoomAt(p.x, p.y, V.k * Math.exp(-e.deltaY * .0022), true); }, {passive: false});
   svg.addEventListener("dblclick", e => { const p = pt(e); zoomAt(p.x, p.y, V.k * 2); });
   function nearest(e, maxPx) { const p = pt(e); const mx = (p.x - V.x) / V.k, my = (p.y - V.y) / V.k; let best = null, bd = 1e9;
@@ -1345,7 +1505,7 @@ function buildMap() {
     tip.style.left = sx + "px"; tip.style.top = sy + "px"; tip.hidden = false; svg.style.cursor = "pointer"; setHover(d.i, false); }
   function clickAt(e) {
     if (picking) { const p = pt(e); const [lon, lat] = unproj((p.x - V.x) / V.k, (p.y - V.y) / V.k); setHome({name: "Vybrané místo na mapě", lat, lon}); setPicking(false); return; }
-    const d = nearest(e, e.pointerType === "touch" ? 20 : 12); if (d) openPop(d); else closePop(); }
+    const d = nearest(e, e.pointerType === "touch" ? 24 : 12); if (d) openPop(d); else closePop(); }
 }
 function screenXY(d) {
   const r = svg.getBoundingClientRect(), box = $("mapbox").getBoundingClientRect(), sc = Math.min(r.width / GEO.w, r.height / GEO.h);
@@ -1353,16 +1513,21 @@ function screenXY(d) {
 }
 function openPop(d) {
   const p = $("mpop"); popD = d; $("tip").hidden = true; setHover(d.i, false);
-  p.innerHTML = `<button class="x" type="button" data-closepop aria-label="Zavřít">${ICON.x}</button>${photoHTML(d)}
+  p.innerHTML = `<button class="x" type="button" data-closepop aria-label="Zavřít">${ICON.x}</button>${d.img ? photoHTML(d) : ""}
     <div class="b"><div class="tags">${tagsHTML(d)}</div><h3>${esc(d.nazev)}</h3><div class="muted" style="font-size:.86rem">${placeLine(d)}</div>
       <div class="row"><a class="btn sm" href="#domov/${d.slug}" data-page="${d.i}">Stránka domova</a><button class="btn soft sm" type="button" data-open="${d.i}">Náhled</button></div>
       <div class="row"><a class="btn plate sm" href="${L.mapy(d)}" target="_blank" rel="noopener" data-track="mapy_cz" data-i="${d.i}">${ICON.map}Najít na Mapy.cz</a><a class="btn plate sm" href="${L.gNav(d)}" target="_blank" rel="noopener" data-track="navigovat" data-i="${d.i}">${ICON.nav}Google trasa</a><a class="btn plate sm" href="${L.gPlace(d)}" target="_blank" rel="noopener" data-track="google_hodnoceni" data-i="${d.i}">${ICON.star}Hodnocení</a></div></div>`;
+  p.classList.toggle("nof", !d.img); $("maplegend").classList.remove("open"); $("z-legend").setAttribute("aria-expanded", "false");
+  if ($("mapbox").offsetWidth < 600) { p.classList.add("sheet"); p.style.cssText = ""; } else {
+  p.classList.remove("sheet");
   const box = $("mapbox").getBoundingClientRect(), [sx, sy] = screenXY(d), w = Math.min(312, box.width - 24);
   p.style.width = w + "px";
   const left = Math.min(box.width - w - 12, Math.max(12, sx - w / 2));
   const h = Math.min(p.offsetHeight || 330, box.height - 16), below = sy - h - 16 < 8 && sy + 16 + h <= box.height - 8 || sy < h + 20;
   p.style.left = left + "px"; p.style.top = Math.max(8, below ? Math.min(box.height - h - 8, sy + 16) : sy - h - 16) + "px";
   p.style.setProperty("--to", `${sx - left}px ${below ? "0" : "100%"}`);
+  }
+  popAt = performance.now(); p.style.pointerEvents = "none"; setTimeout(() => { p.style.pointerEvents = ""; }, 420);
   p.hidden = false; track("mapa_bod", {domov: d.nazev});
 }
 function closePop() { if (!popD) return; popD = null; $("mpop").hidden = true; setHover(null); }
@@ -1379,8 +1544,8 @@ function zoomTo(k, x, y, instant) {
 function zoomAt(px, py, k, instant) { k = Math.min(40, Math.max(1, k)); const mx = (px - V.x) / V.k, my = (py - V.y) / V.k; zoomTo(k, px - mx * k, py - my * k, instant); }
 function focusOn(x, y, k) { closePop(); zoomTo(k, GEO.w / 2 - x * k, GEO.h / 2 - y * k); }
 function sizeDots() {
-  const s = 1 / Math.pow(V.k, .72);
-  pts.forEach((g, i) => { const d = DATA[i], base = d.prem ? 4.2 : 3.2; g.firstChild.setAttribute("r", 7 * s); const r = (g.classList.contains("hl") ? base * 1.7 : base) * s;
+  const s = 1 / Math.pow(V.k, .72), sw = COARSE && svg ? svg.getBoundingClientRect().width : 0, minB = sw ? 2.6 / (sw / GEO.w * V.k * s) : 0;
+  pts.forEach((g, i) => { const d = DATA[i], base = Math.max(d.prem ? 4.2 : 3.2, minB); g.firstChild.setAttribute("r", 7 * s); const r = (g.classList.contains("hl") ? base * 1.7 : base) * s;
     if (d.prem) g.lastChild.setAttribute("transform", `rotate(45) scale(${(r * .95).toFixed(3)})`); else { g.lastChild.setAttribute("r", r); g.lastChild.setAttribute("stroke-width", .9 * s); } });
   const lk = $("lab-kraj"), lo = $("lab-okres");
   if (lk) { lk.style.opacity = V.k < 3.2 ? 1 : 0; lo.style.opacity = V.k >= 3.2 && V.k < 14 ? 1 : 0;
@@ -1425,7 +1590,7 @@ function setHome(h, silent) {
   $("f-home").value = h ? h.name : "";
   if (h && !silent) { S.sort = "dist"; track("bydliste"); const [x, y] = proj(h.lon, h.lat); focusOn(x, y, h.name.startsWith("Praha") ? 9 : 5); }
   if (!h && S.sort === "dist") S.sort = "okres";
-  S.limit = 25; drawHome(); render(); renderPremium();
+  S.limit = STEP(); drawHome(); render(); renderPremium();
 }
 function searchMista(q) {
   q = norm(q.trim()); if (q.length < 2) return [];
@@ -1437,7 +1602,7 @@ function initHomeAC(inpId, acId, onPick) {
   const close = () => { ac.hidden = true; inp.setAttribute("aria-expanded", "false"); sel = -1; };
   const show = () => {
     items = searchMista(inp.value); if (inp.value.trim().length < 2) { close(); return; }
-    if (!items.length) { ac.innerHTML = `<button type="button" data-acclose style="font-weight:400" class="muted">Obec jsme nenašli. Zkuste jinou, nebo klikněte do mapy.</button>`; ac.hidden = false; return; }
+    if (!items.length) { ac.innerHTML = `<button type="button" data-acclose style="font-weight:400" class="muted">Obec jsme nenašli. Zkuste jiný název${onPick ? "" : ", nebo klikněte do mapy"}.</button>`; ac.hidden = false; return; }
     ac.innerHTML = items.map((m, j) => `<button type="button" role="option" id="${acId}-${j}" aria-selected="${j === sel}" data-j="${j}">${esc(m[0])}<small>${esc(m[0] === "Praha" ? "celé hlavní město" : m[1] === "Praha" ? "Praha" : "okres " + m[1])}</small></button>`).join("");
     ac.hidden = false; inp.setAttribute("aria-expanded", "true");
   };
@@ -1467,13 +1632,17 @@ function telLinks(d) {
   if (!d.telefon || d.telefon === NU) return v(null);
   const parts = String(d.telefon).split(/[,;]|\s{2,}/).map(x => x.trim()).filter(x => x.replace(/\D/g, "").length >= 9);
   if (!parts.length) return esc(d.telefon);
-  return parts.map(x => `<a href="tel:${esc(telHref(x))}" data-track="telefon_domova" data-i="${d.i}">${esc(x)}</a>`).join("<br>");
+  return parts.map(x => `<a class="btn ghost telbtn" href="tel:${esc(telHref(x))}" data-track="telefon_domova" data-i="${d.i}">${ICON.tel}${esc(x)}</a>`).join("");
 }
-function actionsHTML(d) {
-  const tel = d.telefon && d.telefon !== NU ? String(d.telefon).split(/[,;]/)[0] : null;
-  return `<div class="actions"><a class="btn plate" href="${L.gNav(d)}" target="_blank" rel="noopener" data-track="navigovat" data-i="${d.i}">${ICON.nav}Google trasa</a>
+/* první platné číslo domova */
+function firstTel(d) { if (!d.telefon || d.telefon === NU) return null; return String(d.telefon).split(/[,;]|\s{2,}/).map(x => x.trim()).find(x => x.replace(/\D/g, "").length >= 9) || null; }
+function cardTel(d) { const t = firstTel(d); return t ? `<a class="iconbtn tel" href="tel:${esc(telHref(t))}" data-track="telefon_domova" data-i="${d.i}" aria-label="Zavolat: ${esc(t)}" title="Zavolat ${esc(t)}">${ICON.tel}</a>` : ""; }
+function mailBtn(d) { return d.email && d.email !== NU ? `<a class="btn ghost telbtn" href="mailto:${esc(d.email)}">${esc(d.email)}</a>` : v(null); 
+}
+function actionsHTML(d, noTel) {
+  const hasTel = firstTel(d), tel = noTel ? null : hasTel;
+  return `<div class="actions">${tel ? `<a class="btn call" href="tel:${esc(telHref(tel))}" data-track="telefon_domova" data-i="${d.i}">${ICON.tel}Zavolat</a>` : ""}<a class="btn plate" href="${L.gNav(d)}" target="_blank" rel="noopener" data-track="navigovat" data-i="${d.i}">${ICON.nav}Google trasa</a>
     <a class="btn plate" href="${L.mapy(d)}" target="_blank" rel="noopener" data-track="mapy_cz" data-i="${d.i}">${ICON.map}Najít na Mapy.cz</a>
-    ${tel ? `<a class="btn ghost" href="tel:${esc(telHref(tel))}" data-track="telefon_domova" data-i="${d.i}">${ICON.tel}Zavolat</a>` : ""}
     ${d.web && /^https?:/.test(d.web) ? `<a class="btn ghost" href="${esc(d.web)}" target="_blank" rel="noopener" data-track="web_domova" data-i="${d.i}">${ICON.web}Web domova</a>` : ""}</div>`;
 }
 function priceHTML(d) {
@@ -1502,26 +1671,27 @@ function openDetail(i) {
   closePop();
   const saved = S.shortlist.includes(d.id);
   $("drawer").innerHTML = `<button class="iconbtn drawer-x" type="button" data-close-drawer aria-label="Zavřít">${ICON.x}</button>
-    <div class="drawer-scroll">${photoHTML(d, "dhero", true)}
+    <div class="drawer-scroll">${d.img ? photoHTML(d, "dhero", true) : ""}
     <div class="drawer-head"><div><div class="tags" style="margin-bottom:8px">${tagsHTML(d)}</div>
       <h2 id="d-title">${esc(d.nazev)}</h2><div class="muted" style="margin-top:4px">${esc(addr(d))}</div></div></div>
     <div class="drawer-body">
-      ${actionsHTML(d)}
+      ${actionsHTML(d, true)}
       ${d.dist != null ? `<p style="margin:0">${d.dist < 3 ? `Domov je přímo v místě ${esc(S.home.name)} nebo hned vedle. Polohu známe zatím jen podle obce, přesnou cestu ukáže navigace.` : `Od místa ${esc(S.home.name)} je to <b>${fkm(d.dist)}</b> vzdušnou čarou, autem zhruba ${drive(d.dist)} minut (odhad podle obce).`}</p>` : ""}
       ${premiumBoxHTML(d)}
       <dl class="kv">
         <div><dt>Typ</dt><dd>${esc(d.typ_popis || typLabel(d))}</dd></div>
         <div><dt>Kapacita</dt><dd>${d.kapacita ? d.kapacita + " lůžek" : v(null)}</dd></div>
         <div><dt>Telefon</dt><dd>${telLinks(d)}</dd></div>
-        <div><dt>E-mail</dt><dd>${d.email && d.email !== NU ? `<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>` : v(null)}</dd></div>
+        <div><dt>E-mail</dt><dd>${mailBtn(d)}</dd></div>
         ${d.specializace ? `<div class="full"><dt>Zaměření</dt><dd>${esc(d.specializace)}</dd></div>` : ""}
       </dl>
       <details class="box"><summary>Cena</summary><div class="in">${priceHTML(d)}</div></details>
-      <a class="btn soft" href="#domov/${d.slug}" data-page="${d.i}" style="justify-self:start">Otevřít celou stránku domova</a>
+      <div class="actions"><a class="btn soft" href="#domov/${d.slug}" data-page="${d.i}">Otevřít celou stránku domova</a>
+        <a class="btn ghost" href="#poptavka" data-cta="detail" data-close-drawer data-pick="${esc(d.id)}" data-tema="${d.prem ? "Prémiová péče – výběr na míru" : "Hledáme domov"}">Pomozte nám vybrat</a></div>
     </div></div>
-    <div class="drawer-foot"><a class="btn" href="#poptavka" data-cta="detail" data-close-drawer data-pick="${esc(d.id)}" data-tema="${d.prem ? "Prémiová péče – výběr na míru" : "Hledáme domov"}">Pomozte nám vybrat</a>
-      <button class="btn ghost" type="button" data-save="${esc(d.id)}" aria-pressed="${saved}">${saved ? ICON.saved + "Uloženo" : ICON.save + "Uložit"}</button>
-      <button class="btn ghost" type="button" data-cmp="${esc(d.id)}">${ICON.cmp}${S.compare.includes(d.id) ? "V porovnání" : "Porovnat"}</button></div>`;
+    <div class="drawer-foot">${firstTel(d) ? `<a class="btn call" href="tel:${esc(telHref(firstTel(d)))}" data-track="telefon_domova" data-i="${d.i}">${ICON.tel}Zavolat</a>` : `<a class="btn call" href="${L.gNav(d)}" target="_blank" rel="noopener" data-track="navigovat" data-i="${d.i}">${ICON.nav}Navigovat</a>`}
+      <button class="btn ghost" type="button" data-save="${esc(d.id)}" aria-pressed="${saved}" aria-label="${saved ? "Odebrat z výběru" : "Uložit do výběru"}">${saved ? ICON.saved + "Uloženo" : ICON.save + "Uložit"}</button>
+      <button class="btn ghost" type="button" data-cmp="${esc(d.id)}" aria-pressed="${S.compare.includes(d.id)}">${ICON.cmp}${S.compare.includes(d.id) ? "V porovnání" : "Porovnat"}</button></div>`;
   $("scrim").classList.add("on"); const dr = $("drawer"); dr.classList.remove("closing"); dr.classList.add("on");
   $("main").inert = true; $("page").inert = true; document.querySelector("header.top").inert = true; document.body.classList.add("locked");
   if (fresh) setTimeout(() => dr.focus(), 30);
@@ -1547,7 +1717,7 @@ function pageHTML(d) {
   const near = DATA.filter(x => x !== d && x.prem === d.prem).map(x => [x, km(d, x)]).sort((a, b) => a[1] - b[1]).slice(0, 3);
   return `<div class="wrap">
     <nav class="crumbs" aria-label="Drobečková navigace"><a href="#hledat">${ICON.back}Zpět na hledání</a>${d.kraj ? `<a href="#kraj/${slugify(d.kraj)}">${esc(d.kraj)}</a>` : ""}${d.okres && d.kraj !== "Hlavní město Praha" ? `<a href="#okres/${slugify(d.okres)}">okres ${esc(d.okres)}</a>` : ""}</nav>
-    ${photoHTML(d, "phero", true)}
+    ${d.img ? photoHTML(d, "phero", true) : ""}
     ${d.img && d.foto_stranka ? `<div class="src" style="margin-top:6px">Foto: <a href="${esc(d.foto_stranka)}" target="_blank" rel="noopener">web domova</a> (jen pro testovací verzi)</div>` : ""}
     <div class="pgrid">
       <div>
@@ -1576,7 +1746,7 @@ function pageHTML(d) {
         <div class="panel"><h3>Kontakt</h3><dl class="kv" style="grid-template-columns:minmax(0,1fr)">
           <div><dt>Adresa</dt><dd>${esc(addr(d))}</dd></div>
           <div><dt>Telefon</dt><dd>${telLinks(d)}</dd></div>
-          <div><dt>E-mail</dt><dd>${d.email && d.email !== NU ? `<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>` : v(null)}</dd></div>
+          <div><dt>E-mail</dt><dd>${mailBtn(d)}</dd></div>
           <div><dt>Web</dt><dd>${link(d.web, d.i)}</dd></div></dl>
           <div style="margin-top:14px">${miniMap(d)}</div>
           <p class="src" style="margin:8px 0 0">Na mapě je poloha obce. Navigace vede na přesnou adresu.</p></div>
@@ -1586,8 +1756,9 @@ function pageHTML(d) {
           <a class="btn" href="#poptavka" data-cta="stranka" data-pick="${esc(d.id)}" data-tema="${d.prem ? "Prémiová péče – výběr na míru" : "Hledáme domov"}">Domluvit prohlídku</a></div>
       </aside>
     </div>
-    ${near.length ? `<div class="psec"><h2>${d.prem ? "Další prémiová zařízení v okolí" : "Další domovy v okolí"}</h2><div class="near">${near.map(([x, k]) => `<a class="mini" href="#domov/${x.slug}">${photoHTML(x)}<div class="t"><b>${esc(x.nazev)}</b><small>${placeLine(x)}, ${k < 3 ? "ve stejném místě" : fkm(k) + " odsud"}</small></div></a>`).join("")}</div></div>` : ""}
+    ${near.length ? `<div class="psec"><h2>${d.prem ? "Další prémiová zařízení v okolí" : "Další domovy v okolí"}</h2><div class="near">${near.map(([x, k]) => `<a class="mini${x.img ? "" : " nof"}" href="#domov/${x.slug}">${x.img ? photoHTML(x) : ""}<div class="t"><b>${esc(x.nazev)}</b><small>${placeLine(x)}, ${k < 3 ? "ve stejném místě" : fkm(k) + " odsud"}</small></div></a>`).join("")}</div></div>` : ""}
     <p class="src" style="margin-top:28px">${esc(d.overeni || (d.zdroje ? "Zdroje: " + [].concat(d.zdroje).join(", ") : ""))}</p>
+    <div class="pbar" role="group" aria-label="Rychlé akce">${firstTel(d) ? `<a class="btn" href="tel:${esc(telHref(firstTel(d)))}" data-track="telefon_domova" data-i="${d.i}">${ICON.tel}Zavolat</a>` : `<a class="btn" href="${d.web && /^https?:/.test(d.web) ? esc(d.web) : L.gPlace(d)}" target="_blank" rel="noopener" data-track="web_domova" data-i="${d.i}">${ICON.web}Web</a>`}<a class="btn ghost" href="${L.gNav(d)}" target="_blank" rel="noopener" data-track="navigovat" data-i="${d.i}">${ICON.nav}Navigovat</a><button class="btn ghost" type="button" data-save="${esc(d.id)}" aria-pressed="${saved}">${saved ? ICON.saved + "Uloženo" : ICON.save + "Uložit"}</button></div>
   </div>`;
 }
 let pageScroll = 0;
@@ -1671,7 +1842,7 @@ function showArea(kind, name) {
 }
 function goArea(spec) {
   const i = spec.indexOf(":"), kind = spec.slice(0, i), name = spec.slice(i + 1);
-  S.q = ""; S.kraj = kind === "kraj" ? name : ""; S.okres = kind === "okres" ? name : ""; S.limit = 25;
+  S.q = ""; S.kraj = kind === "kraj" ? name : ""; S.okres = kind === "okres" ? name : ""; S.limit = STEP();
   location.hash = "hledat"; render(); setTimeout(focusKraj, 350);
 }
 function route() {
@@ -1734,9 +1905,9 @@ function openCompare() {
     ["Kontakt", d => `${d.telefon && d.telefon !== NU ? esc(d.telefon) + "<br>" : ""}${link(d.web, d.i)}`],
     ["Cesta", d => `<a href="${L.gNav(d)}" target="_blank" rel="noopener" data-track="navigovat" data-i="${d.i}">Google trasa</a><br><a href="${L.mapy(d)}" target="_blank" rel="noopener" data-track="mapy_cz" data-i="${d.i}">Najít na Mapy.cz</a>`]]
     .filter(([n, f]) => ds.some(d => { const x = f(d); return x && !/^(neuvedeno|zadejte bydliště)$/.test(String(x).replace(/<[^>]+>/g, "").trim()); }));
-  $("cmp-body").innerHTML = `<table class="cmp"><thead><tr><th></th>${ds.map(d => `<th scope="col">${photoHTML(d)}<a href="#domov/${d.slug}" data-close style="color:inherit">${esc(d.nazev)}</a><br><button class="rm" type="button" data-cmp-rm="${esc(d.id)}">Odebrat z porovnání</button></th>`).join("")}</tr></thead><tbody>${rows.map(([n, f, b]) => {
+  $("cmp-body").innerHTML = `<table class="cmp"><thead><tr><th></th>${ds.map(d => `<th scope="col">${d.img ? photoHTML(d) : ""}<a href="#domov/${d.slug}" data-close style="color:inherit"><span class="t-lg">${esc(d.nazev)}</span><span class="t-sm">${esc(shortName(d))}</span></a><button class="rm" type="button" data-cmp-rm="${esc(d.id)}" aria-label="Odebrat ${esc(d.nazev)} z porovnání">${ICON.x}<span>Odebrat</span></button></th>`).join("")}</tr></thead><tbody>${rows.map(([n, f, b]) => {
     const marks = b ? best(ds, b) : ds.map(() => false);
-    return `<tr><th scope="row">${n}</th>${ds.map((d, j) => `<td class="${marks[j] ? "best" : ""}">${f(d)}</td>`).join("")}</tr>`; }).join("")}</tbody></table>
+    return `<tr><th scope="row">${n}</th>${ds.map((d, j) => `<td class="${marks[j] ? "best" : ""}">${f(d)}</td>`).join("")}</tr>`; }).join("")}</tbody></table>${ds.length > 2 ? `<p class="cmp-hint">Další ${ds.length > 3 ? "domovy uvidíte" : "domov uvidíte"} posunutím tabulky do strany.</p>` : ""}
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn" href="#poptavka" data-cta="porovnani" data-pick-cmp data-close>Objedeme je s vámi</a><button class="btn ghost" type="button" data-save-all-cmp>Uložit všechny do výběru</button></div>`;
   if (!$("dlg-compare").open) $("dlg-compare").showModal();
 }
@@ -1860,7 +2031,7 @@ function finishWizard() {
   $("dlg-wizard").close(); track("pruvodce_hotovo", {tier: S.tier || "obe"});
   const b = $("wiz-banner"); b.hidden = false;
   b.innerHTML = `<p><b>${eased.length ? "Přesně podle odpovědí jsme nic nenašli, a tak " + esc(eased.join(" a ")) + "." : "Tohle jsou domovy podle vašich odpovědí."}</b> Uložte si ty, které se vám líbí. Když budete chtít, objedeme je s vámi.</p><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#poptavka" data-cta="pruvodce">Pomozte nám vybrat</a><button class="btn ghost sm" type="button" onclick="this.closest('.banner').hidden=true">Skrýt</button></span>`;
-  document.getElementById("hledat").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+  goResults();
 }
 
 /* ---------- Dotaz ---------- */
@@ -1903,11 +2074,12 @@ function copy(t) { (navigator.clipboard?.writeText(t) || Promise.reject()).then(
 
 /* ---------- Ovládání ---------- */
 function resetFilters(silent) {
-  Object.assign(S, {q: "", typ: "", kraj: "", okres: "", zriz: "", km: 150, jedno: false, maly: false, foto: false, sort: S.home ? "dist" : "okres", limit: 25});
+  Object.assign(S, {q: "", typ: "", kraj: "", okres: "", zriz: "", km: 150, jedno: false, maly: false, foto: false, sort: S.home ? "dist" : "okres", limit: STEP()});
   if (!silent) render();
 }
 window.resetFilters = resetFilters;
-function setView(vw) { $("split").dataset.view = vw; document.querySelectorAll(".viewtoggle button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === vw)); }
+function setView(vw, user) { $("split").dataset.view = vw; document.querySelectorAll(".viewtoggle button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === vw));
+  if (user && vw === "map" && MOB.matches) requestAnimationFrame(() => scrollToEl($("mapbox"))); }
 function focusKraj() {
   if (!S.kraj && !S.okres) { zoomTo(1, 0, 0); return; }
   const g = DATA.filter(d => S.okres ? d.okres === S.okres : d.kraj === S.kraj); if (!g.length) return;
@@ -1917,22 +2089,22 @@ function focusKraj() {
 }
 function bind() {
   const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
-  let qT; on("f-q", "input", e => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; S.limit = 25; render(); }, 120); });
-  on("f-typ", "change", e => { S.typ = e.target.value; S.limit = 25; render(); track("filtr", {f: "typ"}); });
+  let qT; on("f-q", "input", e => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; S.limit = STEP(); render(); }, 120); });
+  on("f-typ", "change", e => { S.typ = e.target.value; S.limit = STEP(); render(); track("filtr", {f: "typ"}); });
   on("f-more", "click", e => { const r = $("frow2"), o = !r.classList.contains("open"); r.classList.toggle("open", o); e.currentTarget.setAttribute("aria-expanded", o); });
-  on("f-okres", "change", e => { const v = e.target.value; if (v.startsWith("kraj:")) { S.kraj = v.slice(5); S.okres = ""; } else { S.okres = v; S.kraj = ""; } S.limit = 25; render(); track("filtr", {f: "okres"}); focusKraj(); });
-  on("f-zriz", "change", e => { S.zriz = e.target.value; S.limit = 25; render(); track("filtr", {f: "zrizovatel"}); });
-  on("f-km", "input", e => { S.km = +e.target.value; S.limit = 25; render(); });
-  on("f-sort", "change", e => { S.sort = e.target.value; if (S.sort === "dist" && !S.home) { toast("Nejdřív zadejte, odkud budete jezdit"); $("f-home").focus(); S.sort = "okres"; } render(); });
-  on("f-jedno", "click", () => { S.jedno = !S.jedno; S.limit = 25; render(); track("filtr", {f: "jednolůžkový"}); });
-  on("f-maly", "click", () => { S.maly = !S.maly; S.limit = 25; render(); });
-  on("f-foto", "click", () => { S.foto = !S.foto; S.limit = 25; render(); });
+  on("f-okres", "change", e => { const v = e.target.value; if (v.startsWith("kraj:")) { S.kraj = v.slice(5); S.okres = ""; } else { S.okres = v; S.kraj = ""; } S.limit = STEP(); render(); track("filtr", {f: "okres"}); focusKraj(); });
+  on("f-zriz", "change", e => { S.zriz = e.target.value; S.limit = STEP(); render(); track("filtr", {f: "zrizovatel"}); });
+  on("f-km", "input", e => { S.km = +e.target.value; S.limit = STEP(); render(); });
+  on("f-sort", "change", e => { S.sort = e.target.value; if (S.sort === "dist" && !S.home) { toast("Nejdřív zadejte, odkud budete jezdit"); openFilters(); $("f-home").focus(); S.sort = "okres"; } render(); });
+  on("f-jedno", "click", () => { S.jedno = !S.jedno; S.limit = STEP(); render(); track("filtr", {f: "jednolůžkový"}); });
+  on("f-maly", "click", () => { S.maly = !S.maly; S.limit = STEP(); render(); });
+  on("f-foto", "click", () => { S.foto = !S.foto; S.limit = STEP(); render(); });
   on("f-reset", "click", () => { resetFilters(); zoomTo(1, 0, 0); });
-  on("btn-more", "click", () => { S.limit += 25; render(); });
-  on("btn-prem-more", "click", () => { S.premLimit += 9; renderPremium(); });
-  document.querySelectorAll(".tierseg button").forEach(b => b.addEventListener("click", () => { S.tier = b.dataset.tier; S.limit = 25; render(); track("segment", {t: S.tier || "vse"}); }));
-  document.querySelectorAll("[data-tier-go]").forEach(a => a.addEventListener("click", () => { const t = a.dataset.tierGo; track("cesta", {t}); if (t === "std") { S.tier = "std"; S.limit = 25; render(); } }));
-  document.querySelectorAll(".viewtoggle button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+  on("btn-more", "click", () => { S.limit += STEP(); render(); });
+  on("btn-prem-more", "click", () => { S.premLimit += PSTEP(); renderPremium(); });
+  document.querySelectorAll(".tierseg button").forEach(b => b.addEventListener("click", () => { S.tier = b.dataset.tier; S.limit = STEP(); render(); track("segment", {t: S.tier || "vse"}); }));
+  document.querySelectorAll("[data-tier-go]").forEach(a => a.addEventListener("click", () => { const t = a.dataset.tierGo; track("cesta", {t}); if (t === "std") { S.tier = "std"; S.limit = STEP(); render(); } }));
+  document.querySelectorAll(".viewtoggle button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view, true)));
   on("z-in", "click", () => { closePop(); zoomAt(GEO.w / 2, GEO.h / 2, V.k * 1.8); });
   on("z-out", "click", () => { closePop(); zoomAt(GEO.w / 2, GEO.h / 2, V.k / 1.8); });
   on("z-reset", "click", () => { closePop(); zoomTo(1, 0, 0); });
@@ -1991,6 +2163,7 @@ function bind() {
   dr.addEventListener("touchend", e => { if (sy == null) return; const dy = e.changedTouches[0].clientY - sy, vel = dy / (Date.now() - st0); dr.style.transition = ""; dr.style.transform = ""; if (dy > 120 || vel > .5) closeDetail(); sy = null; });
   window.addEventListener("hashchange", route);
   new ResizeObserver(() => { if (popD) closePop(); }).observe($("mapbox"));
+  bindMobile();
 }
 
 /* ---------- Mapa v úvodu ---------- */
@@ -2036,16 +2209,55 @@ function counts() {
   $("hero-cap").innerHTML = `<span class="sym">domov pro seniory</span><span class="sym z">zvláštní režim</span><span class="sym p">prémiová péče</span>`;
 }
 
+/* ---------- Mobil: posun na výsledky, souhrn filtrů, lišta, mapa ---------- */
+function headH() { const h = document.querySelector("header.top"); return h ? h.offsetHeight : 0; }
+/* Na mobilu se lišta při posunu dolů schová, takže odsazení o její výšku jen při posunu nahoru. */
+function scrollToEl(el, gap = 8) { if (!el) return; let y = el.getBoundingClientRect().top + scrollY - gap;
+  if (!(MOB.matches && y > scrollY + 8)) y -= headH();
+  scrollTo({top: Math.max(0, y), behavior: reduce ? "auto" : "smooth"}); }
+function openFilters(open = true) { const f = document.querySelector(".filters"); f.classList.toggle("open", open); $("f-sum").setAttribute("aria-expanded", open); }
+/* Po hledání: na mobilu sbalit filtry a dojet na počet výsledků, aby byla vidět první karta. */
+function goResults() {
+  const a = document.activeElement; if (a && a.blur && a.matches("input,select,textarea")) a.blur();
+  setView("list");
+  if (!MOB.matches) { document.getElementById("hledat").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); return; }
+  openFilters(false);
+  requestAnimationFrame(() => scrollToEl(document.querySelector("#hledat .status")));
+}
+const SORTN = {okres: "podle místa", dist: "nejblíž", foto: "s fotkou napřed", cena: "od nejlevnějšího", kap: "od nejmenšího", nazev: "podle názvu"};
+function filterSummary(nf) {
+  const t = $("f-sum-t"); if (!t) return;
+  const parts = [S.home ? S.home.name : "Celá Česká republika", SORTN[S.sort] || "", S.typ === "dzr" ? "zvláštní režim" : S.typ === "ds" ? "domov pro seniory" : "",
+    S.q ? "„" + S.q + "“" : "", nf ? `${nf} ${plural(nf, "filtr", "filtry", "filtrů")}` : ""].filter(Boolean);
+  t.textContent = parts.join(" · ");
+}
+function bindMobile() {
+  $("f-sum").addEventListener("click", () => openFilters(!document.querySelector(".filters").classList.contains("open")));
+  // vysvětlivky k mapě se na mobilu schovají pod tlačítko „i“
+  $("z-legend").addEventListener("click", e => { const l = $("maplegend"), o = !l.classList.contains("open"); closePop(); l.classList.toggle("open", o); e.currentTarget.setAttribute("aria-expanded", o); });
+  // bublina mapy: klepnutí, které ji otevřelo, nesmí rovnou spustit odkaz uvnitř (ghost click)
+  $("mpop").addEventListener("click", e => { if (performance.now() - popAt < 450) { e.preventDefault(); e.stopPropagation(); } }, true);
+  // horní lišta se na mobilu při posunu dolů schová a při posunu nahoru vrátí
+  const hd = document.querySelector("header.top"); let lastY = scrollY, tick = false;
+  addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const y = scrollY;
+    if (!MOB.matches || document.body.classList.contains("locked") || y < 120) hd.classList.remove("navhide");
+    else if (y > lastY + 8) hd.classList.add("navhide"); else if (y < lastY - 8) hd.classList.remove("navhide");
+    lastY = y; }); }, {passive: true});
+  hd.addEventListener("focusin", () => hd.classList.remove("navhide"));
+  // pole hledání v úvodu: po klepnutí ho posunout nahoru, aby našeptávač nebyl pod klávesnicí
+  $("h-home").addEventListener("focus", () => { if (MOB.matches) setTimeout(() => { const r = $("h-home").getBoundingClientRect(); if (r.top > innerHeight * .35) scrollToEl($("h-home").closest(".search"), 10); }, 250); });
+}
+
 /* ---------- Start ---------- */
 intro();
 Promise.all([fetch("../domovy.json").then(r => { if (!r.ok) throw 0; return r.json(); }), fetch("../mapa.json").then(r => { if (!r.ok) throw 0; return r.json(); })])
   .then(([d, g]) => {
     DATA = d; GEO = g; if (!GEO.mista.some(m => m[0] === "Praha")) GEO.mista.unshift(["Praha", "Praha", 50.0755, 14.4378]); prep(); buildMap(); buildHeroMap(); counts(); fillOkres(); fillCalcSelect(); bind(); initCalc();
     initHomeAC("f-home", "ac-home");
-    initHomeAC("h-home", "ac-hero", h => { setHome(h); track("bydliste_uvod"); document.getElementById("hledat").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); });
+    initHomeAC("h-home", "ac-hero", h => { setHome(h); track("bydliste_uvod"); goResults(); });
     $("hero-home").addEventListener("submit", e => { e.preventDefault(); const m = searchMista($("h-home").value)[0];
       if (!m && $("h-home").value.trim()) { toast("Tohle místo jsme nenašli. Zkuste název obce, třeba Kladno nebo Praha 6."); $("h-home").focus(); return; }
-      if (m) { $("h-home").value = m[0]; setHome({name: m[0], lat: m[2], lon: m[3]}); } document.getElementById("hledat").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); });
+      if (m) { $("h-home").value = m[0]; setHome({name: m[0], lat: m[2], lon: m[3]}); } goResults(); });
     $("mail-link").textContent = CONFIG.email; $("mail-link").href = "mailto:" + CONFIG.email;
     if (CONFIG.serviceUrl) $("svc-link").href = CONFIG.serviceUrl; else $("svc-link").remove();
     new ResizeObserver(() => document.documentElement.style.setProperty("--fh", document.querySelector(".filters").offsetHeight + "px")).observe(document.querySelector(".filters"));
