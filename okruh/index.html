@@ -577,6 +577,49 @@ dialog.detail::backdrop{background:rgba(16,19,24,.5);transition:opacity 300ms ea
   .seg button{padding:0 4px;font-size:.78rem;gap:3px;white-space:normal;line-height:1.15;text-align:left}
   .seg button small{font-size:.74rem}
 }
+
+/* ===== oprava kolo 1: mobil na prvním místě ===== */
+.tile .cap small{font-size:13px}
+.nophoto small{font-size:.8125rem}
+.combo{scroll-margin-top:calc(var(--head) + 12px)}
+.form-out textarea{font-size:16px}
+/* karta: jeden řádek s místem, akce Uložit / Zavolat / Trasa, celá karta otevře detail */
+#cards .card{cursor:pointer}
+.card .facts{gap:2px 0;margin-top:4px}
+.card .facts>span:not(:last-child)::after{content:"\00a0·";padding-right:.45em;color:var(--ink-2)}
+.card .cprice{margin-top:4px;font-size:.97rem;color:var(--ink-2)}
+.card .cprice b{color:var(--ink);font-weight:600}
+.card-act .mini.call{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fam-li{list-style:none;margin:14px 0 0;padding:12px 14px 12px 16px;border-radius:12px;background:var(--you-soft);box-shadow:inset 4px 0 0 var(--you);font-size:.96rem}
+.fam-li .btn{margin-top:10px}
+/* filtry: Zrušit filtry jako čip v řádku filtrů */
+#fReset.chip{font-weight:600}
+/* detail: velká tlačítka Zavolat a Navigovat na dosah palce */
+.d-main{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.d-main .btn{min-height:54px;font-size:1.05rem;padding:0 12px}
+.d-main .btn:only-child{grid-column:1/-1}
+.d-grid .wide{grid-column:1/-1}
+.d-grid dd a{display:inline-block;padding:10px 0;margin:-8px 0}
+.ex-bar select.inp,.ex-count select.inp{font-size:16px}
+@media (max-width:400px){.card{grid-template-columns:96px minmax(0,1fr);gap:12px}.card-act{margin-left:-108px}}
+@media (max-width:820px){
+  /* řádek filtrů pokračuje doprava: náznak přechodem */
+  .ex-bar{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+  .ex-bar.end{-webkit-mask-image:none;mask-image:none}
+  /* našeptávač v řádku filtrů se jinak ořízne (overflow-x řádku) */
+  .combo-list.fixed{position:fixed;left:12px;right:12px;top:var(--acTop,120px);z-index:45;max-height:min(330px,calc(100svh - var(--acTop,120px) - 12px))}
+  /* počet a řazení v jednom řádku */
+  .ex-count{flex-wrap:wrap;gap:0 10px;padding:0 var(--gut) 8px}
+  .ex-count p{flex:1 1 0;min-width:0;font-size:1.05rem;line-height:1.25}
+  #exNCtx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ex-count>div{flex:none}
+  .ex-count .cnt-links{margin-top:0}
+  .sheet-handle{min-height:44px;padding-top:12px}
+  /* bublina špendlíku: dole nad panelem, nikdy ne pod prstem nahoře */
+  .pop{left:12px;right:68px;width:auto;top:auto;bottom:158px;max-height:calc(100% - 170px)}
+  .card{padding:14px 0}
+  .card-act{margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -596,6 +639,7 @@ dialog.detail::backdrop{background:rgba(16,19,24,.5);transition:opacity 300ms ea
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5"/></symbol>
     <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
     <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></symbol>
   </defs>
 </svg>
@@ -632,7 +676,7 @@ dialog.detail::backdrop{background:rgba(16,19,24,.5);transition:opacity 300ms ea
           <div class="combo">
             <svg class="i lead" aria-hidden="true"><use href="#i-search"/></svg>
             <label class="vh" for="heroQ">Kde hledáte domov? Napište obec nebo město</label>
-            <input class="inp" id="heroQ" type="text" placeholder="Kde hledáte? Obec nebo město" role="combobox" aria-expanded="false" aria-controls="heroQ-list" aria-autocomplete="list">
+            <input class="inp" id="heroQ" type="text" placeholder="Kde hledáte? Obec nebo město" autocomplete="off" autocapitalize="words" enterkeyhint="search" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="heroQ-list" aria-autocomplete="list">
             <ul class="combo-list" id="heroQ-list" role="listbox" hidden></ul>
           </div>
           <button class="btn" type="submit" id="heroGo">Ukázat domovy</button>
@@ -666,10 +710,11 @@ dialog.detail::backdrop{background:rgba(16,19,24,.5);transition:opacity 300ms ea
   </div>
   <div class="ex-bar" id="exBar">
     <div class="places" id="places"></div>
+    <button class="chip" type="button" id="fReset" hidden>Zrušit filtry</button>
     <div class="combo">
       <svg class="i lead" aria-hidden="true"><use href="#i-search"/></svg>
       <label class="vh" for="exQ">Kde hledáte? Obec nebo město, lze zadat až tři místa</label>
-      <input class="inp" id="exQ" type="text" placeholder="Kde hledáte?" role="combobox" aria-expanded="false" aria-controls="exQ-list" aria-autocomplete="list" autocomplete="off">
+      <input class="inp" id="exQ" type="text" placeholder="Kde hledáte?" autocapitalize="words" enterkeyhint="search" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="exQ-list" aria-autocomplete="list" autocomplete="off">
       <ul class="combo-list" id="exQ-list" role="listbox" hidden></ul>
     </div>
     <label class="vh" for="fRad">Vzdálenost</label>
@@ -689,10 +734,10 @@ dialog.detail::backdrop{background:rgba(16,19,24,.5);transition:opacity 300ms ea
   <div class="ex-body">
     <div class="ex-list" id="exList">
       <button class="chip sheet-toggle mobile-only" type="button" id="sheetToggle">Zvětšit mapu</button>
-      <button class="sheet-handle" type="button" id="sheetHandle" aria-label="Vytáhnout nebo stáhnout seznam domovů"><i></i></button>
+      <button class="sheet-handle" type="button" id="sheetHandle" aria-label="Seznam domovů přes celou obrazovku"><i></i></button>
       <div class="ex-count" id="exCountBar">
-        <p aria-live="polite"><b class="num" id="exN">955</b> <span id="exNLabel">domovů</span></p>
-        <span class="cnt-links"><a class="tlink" href="#porovnani" id="cmpGo" data-cmpgo hidden>Porovnat uložené</a><button class="tlink" type="button" id="fReset" hidden>Zrušit filtry</button></span>
+        <p aria-live="polite"><b class="num" id="exN">955</b> <span id="exNLabel">domovů</span><span id="exNCtx"> v celém Česku</span></p>
+        <span class="cnt-links"><a class="tlink" href="#porovnani" id="cmpGo" data-cmpgo hidden>Porovnat uložené</a></span>
         <div>
           <label class="vh" for="fSort">Řazení</label>
           <select class="inp" id="fSort">
@@ -907,10 +952,11 @@ const adr1 = h => { const a = String(h.adresa || "").split(";")[0].trim(); retur
 const urlMapy = h => "https://mapy.com/fnc/v1/search?query=" + enc(adr1(h));
 const urlGoogle = h => "https://www.google.com/maps/dir/?api=1&destination=" + enc(adr1(h));
 const urlRating = h => "https://www.google.com/maps/search/?api=1&query=" + enc(h.nazev + ", " + adr1(h));
+const tel1 = h => { const t = h.telefon && h.telefon !== "neuvedeno" ? String(h.telefon).split(/[,;]/)[0].replace(/[^\d+]/g, "") : ""; return t.length >= 9 ? t : ""; };
 const name = h => h.nazev_znacka && h.tier === "premium" ? h.nazev : h.nazev;
 const kind = h => h.tier === "premium" ? "Prémiová rezidence" : (h.typ === "Domov se zvláštním režimem" ? "Zvláštní režim" : h.typ);
 const priceTxt = h => {
-  if (h.tier === "premium" && h.cena_od) return `od ${kc(h.cena_od)}${h.cena_do && h.cena_do !== h.cena_od ? "–" + kc(h.cena_do) : ""}\u00a0Kč měsíčně`;
+  if (h.tier === "premium" && h.cena_od) return h.cena_do && h.cena_do !== h.cena_od ? `${kc(h.cena_od)}–${kc(h.cena_do)}\u00a0Kč měsíčně` : `od ${kc(h.cena_od)}\u00a0Kč měsíčně`;
   if (h.mesic && h.mesic[0]) return (h.mesic[0] === h.mesic[1] ? kc(h.mesic[0]) : kc(h.mesic[0]) + "–" + kc(h.mesic[1])) + "\u00a0Kč měsíčně";
   return "";
 };
@@ -969,11 +1015,22 @@ function combo(inp, onPick) {
   const render = () => {
     list.innerHTML = items.length ? items.map((p, i) => `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="false"><span>${esc(p.n)}</span><small>${p.o === p.n ? "" : esc(p.o)}</small></li>`).join("")
       : `<li class="none" role="option" aria-disabled="true">Tohle místo neznáme. Zkuste nejbližší větší obec.</li>`;
-    list.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1;
+    list.hidden = false; inp.setAttribute("aria-expanded", "true"); act = -1; place();
   };
   const pick = p => { inp.value = ""; close(); onPick(p); };
   const kick = () => { loadData().catch(() => {}); };
   inp.addEventListener("focus", kick); inp.addEventListener("pointerdown", kick);
+  // na mobilu posunout pole nahoru, ať našeptávač nezakryje klávesnice
+  inp.addEventListener("focus", () => { if (!mobile()) return; const r = inp.getBoundingClientRect(); if (r.top > innerHeight * .38) setTimeout(() => { inp.closest(".combo").scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); }, 250); });
+  // našeptávač v řádku filtrů je na mobilu fixed (řádek se posouvá do strany a ořízl by ho)
+  const home = list.parentElement;
+  const place = () => {
+    if (!inp.closest(".ex-bar")) return;
+    // řádek filtrů je posuvný a s maskou, uvnitř by se seznam ořízl: na mobilu ho přesuneme do těla stránky
+    if (mobile()) { if (list.parentElement !== document.body) document.body.appendChild(list); list.classList.add("fixed"); list.style.setProperty("--acTop", Math.round(inp.getBoundingClientRect().bottom + 6) + "px"); }
+    else if (list.parentElement !== home) { home.appendChild(list); list.classList.remove("fixed"); }
+  };
+  addEventListener("scroll", () => { if (!list.hidden) place(); }, { passive: true });
   const suggest = () => { if (inp.value.trim().length < 2) return close(); items = findPlaces(inp.value); render(); };
   inp.addEventListener("input", async () => {
     if (!S.places.length) {
@@ -999,8 +1056,9 @@ let slots = [];
 function buildWall() {
   const n = mobile() ? 2 : innerWidth < 1100 ? 3 : 4, per = Math.floor(HERO.length / 4), cols = [];
   for (let c = 0; c < n; c++) cols.push(HERO.slice(c * per, c * per + per));
-  const t = h => `<button class="tile" type="button" tabindex="-1" data-id="${h.id}" style="aspect-ratio:${h.w}/${h.h}"><img src="${h.f}" alt="" width="${h.w}" height="${h.h}" decoding="async"><span class="cap">${esc(h.n)}<small>${esc(h.o)}</small></span></button>`;
-  wall.innerHTML = cols.map(c => `<div class="col"><div class="track">${c.map(t).join("").repeat(3)}</div></div>`).join("");
+  const eager = n === 2 ? 3 : 4;
+  const t = (h, r, k) => `<button class="tile" type="button" tabindex="-1" data-id="${h.id}" style="aspect-ratio:${h.w}/${h.h}"><img src="${h.f}" alt="" width="${h.w}" height="${h.h}" decoding="async" ${k === 0 && r < eager ? 'fetchpriority="high"' : 'loading="lazy"'}><span class="cap">${esc(h.n)}<small>${esc(h.o)}</small></span></button>`;
+  wall.innerHTML = cols.map(c => `<div class="col"><div class="track">${[0, 1, 2].map(k => c.map((h, r) => t(h, r, k)).join("")).join("")}</div></div>`).join("");
   // sloty: každá fotka je ve sloupci třikrát (smyčka), obě kopie se mění spolu; pořadí po řadách, ať se místní fotky rozloží do všech sloupců
   slots = [];
   for (let r = 0; r < per; r++) $$(".col", wall).forEach((col, c) => { const ts = $$(".tile", col); slots.push({ els: [ts[r], ts[r + per], ts[r + 2 * per]], base: cols[c][r] }); });
@@ -1102,21 +1160,24 @@ function photo(h, cls = "") {
 const saveBtn = (h, lbl = true) => { if (!lbl) { const on = S.sel.includes(h.id); return `<button class="mini save heart" type="button" data-save="${h.id}" aria-pressed="${on}" aria-label="${on ? "Odebrat z výběru" : "Uložit do výběru"}: ${esc(h.nazev)}">${ico("heart")}</button>`; } const on = S.sel.includes(h.id); return `<button class="mini save" type="button" data-save="${h.id}" aria-pressed="${on}" aria-label="${on ? "Odebrat z výběru" : "Uložit do výběru"}: ${esc(h.nazev)}">${ico("heart")}<span>${on ? "Uloženo" : "Uložit"}</span></button>`; };
 function distHTML(h) {
   if (!S.where.length || !h._d) return "";
-  return " " + S.where.map((p, i) => `<span style="white-space:nowrap">${esc(p.n)} <b>${h._d[i] < 1 ? "přímo v obci" : Math.round(h._d[i]) + "\u00a0km"}</b></span>`).join(", ");
+  const d = x => x < 1 ? "přímo v obci" : Math.round(x) + "\u00a0km";
+  if (S.where.length === 1) return `<span>${h._d[0] < 1 ? "přímo v obci" : `<b>${Math.round(h._d[0])}\u00a0km</b> od místa ${esc(S.where[0].n)}`}</span>`;
+  return `<span>${S.where.map((p, i) => `<span style="white-space:nowrap">${esc(p.n)} <b>${d(h._d[i])}</b></span>`).join(", ")}</span>`;
 }
 function cardHTML(h) {
-  const pr = priceTxt(h);
+  const pr = priceTxt(h), tel = tel1(h);
   return `<li class="card" data-id="${h.id}">
     <a class="card-photo" href="#domov=${h.id}" data-open="${h.id}" tabindex="-1" aria-hidden="true">${photo(h, "noppl")}</a>
     <div>
       <span class="kind${h.tier === "premium" ? " prem" : ""}">${esc(kind(h))}</span>
       <h3><a href="#domov=${h.id}" data-open="${h.id}">${esc(h.nazev_znacka && h._svc ? h.nazev_znacka : h.nazev)}</a></h3>
-      <p class="where">${esc(h.obec)}${h.okres && h.okres !== h.obec ? ", okres " + esc(h.okres) : ""}${h._svc && h._svc.length > 1 ? `, ${h._svc.length} registrované služby` : ""}</p>
-      <p class="facts">${S.where.length ? `<span>${distHTML(h)}</span>` : ""}${h.kapacita ? `<span><b>${h.kapacita}</b>\u00a0${luzek(h.kapacita)}</span>` : ""}${pr ? `<span>${h.tier === "premium" ? "" : "ubytování a strava asi "}${pr}</span>` : ""}</p>
+      <p class="facts"><span><b>${esc(h.obec)}</b>${h.okres && h.okres !== h.obec && !S.where.length ? ", okres " + esc(h.okres) : ""}</span>${distHTML(h)}${h.kapacita ? `<span>${h.kapacita}\u00a0${luzek(h.kapacita)}</span>` : ""}${h._svc && h._svc.length > 1 ? `<span>${h._svc.length} registrované služby</span>` : ""}</p>
+      ${pr ? `<p class="cprice">${h.tier === "premium" ? "" : "ubytování a strava asi "}<b>${pr}</b></p>` : ""}
       <div class="card-act">${saveBtn(h)}
-        <a class="mini txt" href="${urlMapy(h)}" target="_blank" rel="noopener" aria-label="Mapy.cz: ${esc(h.nazev)}">Mapy.cz</a>
-        <a class="mini txt" href="${urlGoogle(h)}" target="_blank" rel="noopener" aria-label="Trasa v Google Mapách: ${esc(h.nazev)}">Google</a>
-        <a class="mini txt" href="${urlRating(h)}" target="_blank" rel="noopener" aria-label="Hodnocení na Google Mapách: ${esc(h.nazev)}">Hodnocení</a></div>
+        ${tel ? `<a class="mini call mobile-only" href="tel:${esc(tel)}" aria-label="Zavolat: ${esc(h.nazev)}">${ico("phone")}Zavolat</a>` : ""}
+        <a class="mini" href="${urlGoogle(h)}" target="_blank" rel="noopener" aria-label="Trasa v Google Mapách: ${esc(h.nazev)}">${ico("route")}Trasa</a>
+        <a class="mini txt desk-only" href="${urlMapy(h)}" target="_blank" rel="noopener" aria-label="Mapy.cz: ${esc(h.nazev)}">Mapy.cz</a>
+        <a class="mini txt desk-only" href="${urlRating(h)}" target="_blank" rel="noopener" aria-label="Hodnocení na Google Mapách: ${esc(h.nazev)}">Hodnocení</a></div>
     </div></li>`;
 }
 function renderPlaces() {
@@ -1134,15 +1195,15 @@ function apply(doFit = true) {
   compute(); renderPlaces();
   const n = S.res.length;
   $("#exN").textContent = n;
-  $("#exNLabel").textContent = plural(n, S.tier === "premium" ? "prémiová rezidence" : "domov", S.tier === "premium" ? "prémiové rezidence" : "domovy", S.tier === "premium" ? "prémiových rezidencí" : "domovů")
-    + (S.where.length === 1 ? ` do ${S.rad} km od místa ${S.where[0].n}` : S.where.length > 1 ? ` do ${S.rad} km od všech ${S.where.length} míst` : S.kraj ? `, ${S.kraj}` : " v celém Česku");
-  const fam = $("#famNote");
-  fam.hidden = S.where.length < 2;
+  $("#exNLabel").textContent = plural(n, S.tier === "premium" ? "prémiová rezidence" : "domov", S.tier === "premium" ? "prémiové rezidence" : "domovy", S.tier === "premium" ? "prémiových rezidencí" : "domovů");
+  $("#exNCtx").textContent = (S.where.length === 1 ? ` do ${S.rad} km od místa ${S.where[0].n}` : S.where.length > 1 ? ` do ${S.rad} km od všech ${S.where.length} míst` : S.kraj ? `, ${S.kraj}` : " v celém Česku");
+  // poznámka o dalších místech je v seznamu až za 3. kartou, ať nezabírá místo nad výsledky
   const wider = S.rad < 30 ? 30 : S.rad < 60 ? 60 : 100;
-  if (S.where.length > 1) fam.innerHTML = `<b>Blízko pro všechny.</b> Domovy jsou seřazené podle toho, kdo z vás by to měl nejdál.${n ? ` Nahoře jsou ty, kam to má každý nejvýš ${Math.round(S.res[0]._m)} km vzdušnou čarou.` : ""}${n < 5 && S.rad < 100 ? `<br><button class="btn sm" type="button" data-wider>Zvětšit okruh na ${wider} km</button>` : ""}`;
-  else if (S.where.length === 1) { fam.hidden = false; fam.innerHTML = `Jezdit bude víc lidí? Přidejte do hledání další místo (sourozenec, práce) a seřadíme domovy tak, aby to neměl nikdo daleko.`; }
+  S.fam = "";
+  if (S.where.length > 1) S.fam = `<b>Blízko pro všechny.</b> Domovy jsou seřazené podle toho, kdo z vás by to měl nejdál.${n ? ` Nahoře jsou ty, kam to má každý nejvýš ${Math.round(S.res[0]._m)} km vzdušnou čarou.` : ""}${n < 5 && S.rad < 100 ? `<br><button class="btn sm" type="button" data-wider>Zvětšit okruh na ${wider} km</button>` : ""}`;
+  else if (S.where.length === 1) S.fam = `Jezdit bude víc lidí? Přidejte do hledání další místo (sourozenec, práce) a seřadíme domovy tak, aby to neměl nikdo daleko.<br><button class="btn sm ghost" type="button" data-addplace>${ico("plus")}Přidat místo</button>`;
   closePop();
-  const any = S.typ || S.kraj || S.f.foto || S.f.cena || S.f.maly || S.where.length;
+  const any = S.typ || S.kraj || S.f.foto || S.f.cena || S.f.maly || (S.where.length && S.rad !== 30) || S.where.length > 1;
   $("#fReset").hidden = !any;
   renderCards();
   updatePins();
@@ -1154,7 +1215,7 @@ function renderCards() {
   if (!n) {
     ol.innerHTML = `<li class="empty"><h3>Tady nic nevychází</h3><p class="muted">${S.where.length ? `Do ${S.rad} km od ${S.where.length > 1 ? "všech zadaných míst" : "místa " + esc(S.where[0].n)} žádný takový domov nevedeme.` : "Těmhle filtrům neodpovídá žádný domov."}</p>
       <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">${S.where.length && S.rad < 100 ? `<button class="btn sm" type="button" data-wider>Zvětšit okruh na ${S.rad < 30 ? 30 : S.rad < 60 ? 60 : 100} km</button>` : ""}<button class="btn sm ghost" type="button" data-reset>Zrušit filtry</button></p></li>`;
-  } else ol.innerHTML = S.res.slice(0, S.shown).map(cardHTML).join("");
+  } else { const li = S.res.slice(0, S.shown).map(cardHTML); if (S.fam) li.splice(Math.min(3, li.length), 0, `<li class="fam-li">${S.fam}</li>`); ol.innerHTML = li.join(""); }
   const mb = $("#moreBtn"); mb.hidden = n <= S.shown;
   mb.textContent = `Zobrazit dalších ${Math.min(20, n - S.shown)} (zbývá ${n - S.shown})`;
 }
@@ -1172,18 +1233,26 @@ function initExplorer() {
   const reset = () => { S.typ = ""; S.kraj = ""; S.f = { foto: false, cena: false, maly: false }; S.rad = 30; $("#fTyp").value = ""; $("#fKraj").value = ""; $("#fRad").value = "30"; $$("[data-f]", bar).forEach(b => b.setAttribute("aria-pressed", "false")); setWhere([]); };
   $("#fReset").addEventListener("click", reset);
   $$(".seg button").forEach(b => b.addEventListener("click", () => setTier(b.dataset.tier)));
-  $("#moreBtn").addEventListener("click", () => { const first = S.shown; S.shown += 20; renderCards(); updateSavedUI(); const li = $("#cards").children[first]; if (li) $("a[data-open]:not([tabindex])", li)?.focus({ preventScroll: true }); });
+  $("#moreBtn").addEventListener("click", () => { const first = S.shown; S.shown += 20; renderCards(); updateSavedUI(); const li = $$("#cards .card")[first]; if (li) $("a[data-open]:not([tabindex])", li)?.focus({ preventScroll: true }); });
   const cards = $("#cards");
   $("#exScroll").addEventListener("click", e => {
     if (e.target.closest("[data-wider]")) { S.rad = S.rad < 30 ? 30 : S.rad < 60 ? 60 : 100; $("#fRad").value = S.rad; apply(); return; }
     if (e.target.closest("[data-reset]")) reset();
+    if (e.target.closest("[data-addplace]")) { const q = $("#exQ"); bar.scrollTo({ left: 0 }); q.focus(); }
   });
   const hot = (id, on) => { const g = S.groups.find(g => g.homes.some(h => h.id === id)); if (!g) return; g.el.classList.toggle("hot", on); if (on) { g.el.parentNode.appendChild(g.el); showTip(g, S.byId.get(id).obec); } else hideTip(); sizePins(); };
   cards.addEventListener("pointerover", e => { const li = e.target.closest(".card"); if (li && li !== cards._hot) { if (cards._hot) hot(cards._hot.dataset.id, false); cards._hot = li; hot(li.dataset.id, true); } });
   cards.addEventListener("pointerleave", () => { if (cards._hot) { hot(cards._hot.dataset.id, false); cards._hot = null; } });
   let lastPT = "mouse"; addEventListener("pointerdown", e => { lastPT = e.pointerType; }, true); addEventListener("keydown", () => { lastPT = "mouse"; }, true);
   cards.addEventListener("focusin", e => { if (lastPT !== "mouse") return; const li = e.target.closest(".card"); if (li) { if (cards._hot) hot(cards._hot.dataset.id, false); cards._hot = li; hot(li.dataset.id, true); } });
-  $("#premMap").addEventListener("click", () => { setTier("premium"); $("#pruzkumnik").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+  $("#premMap").addEventListener("click", () => {
+    // všech 11 rezidencí: zrušit místa, jinak by v okruhu žádná nemusela být
+    S.where = []; S.sort = S.sort === "near" ? "foto" : S.sort; setTier("premium");
+    (mobile() ? bar : $("#pruzkumnik")).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    if (mobile()) setTimeout(() => sheet("peek"), 60);
+  });
+  const barEnd = () => bar.classList.toggle("end", bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 4);
+  bar.addEventListener("scroll", barEnd, { passive: true }); new ResizeObserver(barEnd).observe(bar); barEnd();
   initSheet();
   const exh = () => $("#pruzkumnik").style.setProperty("--exh", (mobile() ? bar.offsetHeight + 8 : bar.offsetHeight + $(".ex-top").offsetHeight) + "px");
   new ResizeObserver(exh).observe(bar); exh();
@@ -1208,29 +1277,58 @@ function buildMap() {
   S.groups.forEach((p, i) => p.el = map.querySelector(`[data-g="${i}"]`));
   const ro = new ResizeObserver(() => { const r = $("#exMap").getBoundingClientRect(); if (!r.width) return; pane = { w: r.width, h: r.height }; fitResults(true); posSheet(); });
   ro.observe($("#exMap"));
-  // ovládání
-  let drag = null;
+  // ovládání: jeden prst posouvá (myš vždy, dotyk v režimu Zvětšit mapu), dva prsty přibližují, ťuknutí bere nejbližší špendlík do 22 px
+  let drag = null; const touches = new Map();
+  const toMap = (cx, cy) => { const r = map.getBoundingClientRect(), a = pane.h / pane.w; return { x: V.cx - V.w / 2 + (cx - r.left) * sc(), y: V.cy - V.w * a / 2 + (cy - r.top) * sc(), sx: cx - r.left, sy: cy - r.top }; };
+  const pinchState = () => { const [p, q] = [...touches.values()]; return { d: Math.hypot(p.x - q.x, p.y - q.y) || 1, mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2 }; };
   map.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch") {
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.size === 2) { const ps = pinchState(); drag = { pinch: true, d0: ps.d, w0: V.w, P: toMap(ps.mx, ps.my) }; cancelAnimationFrame(anim); hideTip(); return; }
+      if (touches.size > 2) return;
+    }
     if (e.pointerType === "touch" && mobile() && !$("#pruzkumnik").classList.contains("mapmode")) { drag = { tap: true, x: e.clientX, y: e.clientY, moved: 0 }; return; }
     drag = { x: e.clientX, y: e.clientY, moved: 0, id: e.pointerId }; cancelAnimationFrame(anim);
   });
   map.addEventListener("pointermove", e => {
-    if (!drag || drag.tap) { if (!drag) hoverPin(e); return; }
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (drag && drag.pinch) {
+      if (touches.size < 2) return; e.preventDefault();
+      const ps = pinchState(), a = pane.h / pane.w;
+      V.w = Math.max(40, Math.min(1500, drag.w0 * drag.d0 / ps.d));
+      const r = map.getBoundingClientRect(), sx = ps.mx - r.left, sy = ps.my - r.top, k = V.w / pane.w;
+      V.cx = drag.P.x + V.w / 2 - sx * k; V.cy = drag.P.y + V.w * a / 2 - sy * k; clampV(); applyView(); return;
+    }
+    if (!drag || drag.tap || drag.done) { if (!drag) hoverPin(e); return; }
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy);
-    if (drag.moved > 5) { if (!map.hasPointerCapture(drag.id)) { map.setPointerCapture(drag.id); map.classList.add("drag"); hideTip(); } V.cx -= dx * sc(); V.cy -= dy * sc(); clampV(); applyView(); }
+    if (drag.moved > 5) { if (!map.hasPointerCapture(drag.id)) { try { map.setPointerCapture(drag.id); } catch (x) {} map.classList.add("drag"); hideTip(); } V.cx -= dx * sc(); V.cy -= dy * sc(); clampV(); applyView(); }
     drag.x = e.clientX; drag.y = e.clientY;
   });
+  // nejbližší špendlík k bodu ťuknutí: prstem do 22 px, myší do 6 px od okraje
+  const pickGroup = e => {
+    const m = toMap(e.clientX, e.clientY), s = sc(), touch = e.pointerType !== "mouse"; let best = null, bd = Infinity;
+    for (const g of S.groups) {
+      if (!g.n && !g.el.classList.contains("saved")) continue;
+      const d = Math.hypot(g.x - m.x, g.y - m.y) / s, rr = +g.el.getAttribute("r") / s;
+      if (d <= Math.max(rr + (touch ? 8 : 3), touch ? 22 : 0) && d - rr < bd) { bd = d - rr; best = g; }
+    }
+    return best;
+  };
   const up = e => {
-    if (!drag) return; const d = drag; drag = null; map.classList.remove("drag");
+    touches.delete(e.pointerId);
+    if (!drag) return; const d = drag;
+    if (d.pinch) { if (touches.size < 2) drag = touches.size ? { done: true } : null; return; }
+    drag = null; map.classList.remove("drag");
+    if (d.done) return;
     if (d.tap) d.moved = Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
     if (d.moved > 6) return;
-    const pin = e.target.closest?.(".pin.on,.pin.saved");
-    if (pin) return openPop(S.groups[+pin.dataset.g]);
+    const g = pickGroup(e);
+    if (g) return openPop(g);
     const kr = e.target.closest?.(".kraj");
     if (kr && !S.where.length) { S.kraj = S.kraj === kr.dataset.k ? "" : kr.dataset.k; $("#fKraj").value = S.kraj; S.shown = 20; apply(); }
     closePop();
   };
-  map.addEventListener("pointerup", up); map.addEventListener("pointercancel", () => { drag = null; map.classList.remove("drag"); });
+  map.addEventListener("pointerup", up); map.addEventListener("pointercancel", e => { touches.delete(e.pointerId); if (!touches.size) { drag = null; map.classList.remove("drag"); } });
   map.addEventListener("pointerleave", () => { if (!drag) { hideTip(); hotCards(null); } });
   map.addEventListener("dblclick", e => { const r = map.getBoundingClientRect(), a = pane.h / pane.w; const mx = V.cx - V.w / 2 + (e.clientX - r.left) * sc(), my = V.cy - V.w * a / 2 + (e.clientY - r.top) * sc(); tweenView({ cx: (mx + V.cx) / 2, cy: (my + V.cy) / 2, w: V.w * .55 }); });
   $("#zIn").addEventListener("click", () => tweenView({ cx: V.cx, cy: V.cy, w: V.w * .6 }));
@@ -1270,7 +1368,8 @@ function mapLabels() {
 }
 function sizePins() {
   const s = sc();
-  for (const g of S.groups) g.el.setAttribute("r", ((g.el.classList.contains("hot") ? Math.max(g.rpx, 6) + 3 : g.rpx) * s).toFixed(2));
+  const f = mobile() ? 1.3 : 1;
+  for (const g of S.groups) g.el.setAttribute("r", ((g.el.classList.contains("hot") ? Math.max(g.rpx, 6) + 3 : g.rpx) * s * (g.n || g.el.classList.contains("saved") ? f : 1)).toFixed(2));
   $$("#gMarks rect").forEach(r => { const z = 12 * s; r.setAttribute("width", z); r.setAttribute("height", z); r.setAttribute("x", +r.dataset.x - z / 2); r.setAttribute("y", +r.dataset.y - z / 2); r.setAttribute("transform", `rotate(45 ${r.dataset.x} ${r.dataset.y})`); });
   $$("#gMarks text").forEach(t => { t.style.fontSize = 13 * s + "px"; t.style.strokeWidth = 4 * s + "px"; t.setAttribute("x", +t.dataset.x + 12 * s); t.setAttribute("y", +t.dataset.y + 4.5 * s); });
 }
@@ -1288,7 +1387,7 @@ function viewFor(b, p) {
   const s = Math.max((b.x1 - b.x0) / aw, (b.y1 - b.y0) / ah, 40 / p.w);
   return { cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2 + s * inset / 2, w: s * p.w, s };
 }
-function sheetInset() { if (!mobile()) return 0; const st = $("#exList").dataset.state || "half"; return st === "peek" ? 96 : pane.h * .58; }
+function sheetInset() { if (!mobile()) return 0; const st = $("#exList").dataset.state || "half"; if (st === "peek") return 96; const H = $("#exList").offsetHeight || pane.h - 10; return H - snapsFor(H).half; }
 function fitResults(instant) {
   if (!S.M) return;
   let b = { x0: 0, y0: 0, x1: S.M.w, y1: S.M.h };
@@ -1308,6 +1407,7 @@ function fitResults(instant) {
   } else {
     rad.setAttribute("visibility", "hidden");
     if (S.kraj) { const bb = map.querySelector(`.kraj[data-k="${CSS.escape(S.kraj)}"]`).getBBox(); b = { x0: bb.x, y0: bb.y, x1: bb.x + bb.width, y1: bb.y + bb.height }; }
+    else if (S.tier === "premium" && S.res.length) { const ps = S.res.map(h => h._p); b = { x0: Math.min(...ps.map(p => p.x)) - 12, x1: Math.max(...ps.map(p => p.x)) + 12, y0: Math.min(...ps.map(p => p.y)) - 12, y1: Math.max(...ps.map(p => p.y)) + 12 }; }
   }
   $$(".kraj", map).forEach(k => k.classList.toggle("on", k.dataset.k === S.kraj));
   map.classList.toggle("nokraj", !!S.where.length);
@@ -1351,6 +1451,9 @@ function openPop(g) {
     <ul>${show.map(h => `<li><a class="card-photo" href="#domov=${h.id}" data-open="${h.id}" tabindex="-1" aria-hidden="true">${photo(h, "noppl")}</a><div><a href="#domov=${h.id}" data-open="${h.id}">${esc(h.nazev)}</a><small>${esc(kind(h))}${h.kapacita ? `, ${h.kapacita}\u00a0${luzek(h.kapacita)}` : ""}</small></div></li>`).join("")}</ul>
     ${list.length > 5 ? `<p class="small muted" style="margin-top:8px">a ${list.length - 5} dalších, najdete je v seznamu.</p>` : ""}`;
   pop.hidden = false; hideTip();
+  // syntetický click po ťuknutí nesmí trefit odkaz v právě otevřené bublině
+  pop.style.pointerEvents = "none"; clearTimeout(openPop.t); openPop.t = setTimeout(() => { pop.style.pointerEvents = ""; }, 450);
+  pop.scrollTop = 0;
   if (mobile()) sheet("peek");
 }
 function closePop() { pop.hidden = true; }
@@ -1358,38 +1461,44 @@ pop.addEventListener("click", e => { if (e.target.closest("[data-closepop]")) cl
 
 /* ---------- spodní panel na mobilu ---------- */
 const sheetEl = $("#exList");
+// tři polohy panelu: celý seznam (nad mapou zůstane jen pruh s tlačítkem), půlka, jen lišta (Zvětšit mapu)
+const snapsFor = H => ({ full: 60, half: Math.round(H * .36), peek: H - 92 });
+const ORDER = ["full", "half", "peek"];
 function posSheet(state) {
   if (!mobile()) { sheetEl.style.removeProperty("--ty"); sheetEl.style.removeProperty("--hid"); $("#pruzkumnik").classList.remove("mapmode"); return; }
   state = state || sheetEl.dataset.state || "half"; sheetEl.dataset.state = state;
-  if (state === "full") state = "half";
-  const H = sheetEl.offsetHeight, y = state === "peek" ? H - 92 : Math.round(H * .42);
+  const H = sheetEl.offsetHeight, y = snapsFor(H)[state];
   sheetEl.style.setProperty("--ty", y + "px"); $("#exScroll").style.setProperty("--hid", y + "px");
   $("#pruzkumnik").classList.toggle("mapmode", state === "peek");
   $("#sheetToggle").textContent = state === "peek" ? "Zpět na seznam" : "Zvětšit mapu";
+  const hd = $("#sheetHandle"); hd.setAttribute("aria-label", state === "full" ? "Zmenšit seznam domovů na půl obrazovky" : "Seznam domovů přes celou obrazovku"); hd.setAttribute("aria-expanded", state === "full");
   $("#exScroll").style.overflowY = state === "peek" ? "hidden" : "";
   return y;
 }
-function sheet(state) { if (!mobile()) return; const prev = sheetEl.dataset.state; posSheet(state); if (prev !== state) fitResults(); }
+function sheet(state) { if (!mobile()) return; const prev = sheetEl.dataset.state || "half"; posSheet(state); if (prev !== state && (prev === "peek" || state === "peek")) fitResults(); }
+const handleNext = () => ({ full: "half", half: "full", peek: "half" })[sheetEl.dataset.state || "half"];
 function initSheet() {
   $("#sheetToggle").addEventListener("click", () => { closePop(); hideTip(); sheet(sheetEl.dataset.state === "peek" ? "half" : "peek"); });
   let d = null;
   const start = e => { if (!mobile() || e.target.closest("select,a,button:not(.sheet-handle)")) return; d = { y: e.clientY, t: performance.now(), base: posSheet(), dy: 0, id: e.pointerId, el: e.currentTarget }; };
   const move = e => {
     if (!d || e.pointerId !== d.id) return; d.dy = e.clientY - d.y;
-    if (Math.abs(d.dy) > 4 && !sheetEl.classList.contains("dragging")) { sheetEl.classList.add("dragging"); d.el.setPointerCapture(d.id); }
-    const top = sheetEl.offsetHeight * .42; let y = d.base + d.dy; if (y < top) y = top - (top - y) * .25;
+    if (Math.abs(d.dy) > 4 && !sheetEl.classList.contains("dragging")) { sheetEl.classList.add("dragging"); try { d.el.setPointerCapture(d.id); } catch (x) {} }
+    const H = sheetEl.offsetHeight, sn = snapsFor(H); let y = d.base + d.dy;
+    if (y < sn.full) y = sn.full - (sn.full - y) * .25; if (y > sn.peek) y = sn.peek + (y - sn.peek) * .25;
     sheetEl.style.setProperty("--ty", y + "px");
   };
   const end = e => {
     if (!d) return; const dd = d; d = null; sheetEl.classList.remove("dragging");
-    if (Math.abs(dd.dy) < 5) { if (e.type === "pointerup" && dd.el.id === "sheetHandle") sheet(sheetEl.dataset.state === "half" ? "peek" : "half"); else posSheet(); return; }
-    const H = sheetEl.offsetHeight, snaps = { half: H * .42, peek: H - 92 }, v = dd.dy / (performance.now() - dd.t), order = ["half", "peek"];
-    let y = dd.base + dd.dy, best = order.reduce((a, b) => Math.abs(snaps[b] - y) < Math.abs(snaps[a] - y) ? b : a);
-    if (Math.abs(v) > .45) { const i = order.indexOf(sheetEl.dataset.state); best = order[Math.max(0, Math.min(1, i + (v > 0 ? 1 : -1)))]; }
-    sheet(best); posSheet(best);
+    if (Math.abs(dd.dy) < 5) { if (e.type === "pointerup" && dd.el.id === "sheetHandle") sheet(handleNext()); else posSheet(); return; }
+    const H = sheetEl.offsetHeight, snaps = snapsFor(H), v = dd.dy / (performance.now() - dd.t);
+    let y = dd.base + dd.dy, best = ORDER.reduce((a, b) => Math.abs(snaps[b] - y) < Math.abs(snaps[a] - y) ? b : a);
+    if (Math.abs(v) > .45) { const i = ORDER.indexOf(sheetEl.dataset.state || "half"); best = ORDER[Math.max(0, Math.min(2, i + (v > 0 ? 1 : -1)))]; }
+    sheet(best);
   };
   [$("#sheetHandle"), $("#exCountBar")].forEach(el => { el.addEventListener("pointerdown", start); el.addEventListener("pointermove", move); el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end); });
-  $("#sheetHandle").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sheet(sheetEl.dataset.state === "half" ? "peek" : "half"); } });
+  // klávesnice: click z Enter/mezerníku (detail === 0); ťuknutí obsluhuje pointerup výše
+  $("#sheetHandle").addEventListener("click", e => { if (e.detail === 0) sheet(handleNext()); });
   addEventListener("resize", () => posSheet());
 }
 
@@ -1480,7 +1589,7 @@ function renderSel() {
       <p class="muted">${many ? "Pořadí vychází od nejbližšího k dalšímu nejbližšímu. Šipkami si ho upravíte." : "Trasa dává smysl od dvou domovů. Uložte si další v průzkumníku."}</p>
       <div class="plan-from"><label for="fromQ">Odkud vyjedete?</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${S.odkud ? `<span class="place"><i aria-hidden="true"></i>${esc(S.odkud.n)}<button type="button" id="fromRm" aria-label="Zrušit místo odjezdu">${ico("x")}</button></span>` : ""}
-        <div class="combo" style="flex:1;min-width:200px">${ico("search", "i lead")}<input class="inp" id="fromQ" type="text" placeholder="${S.odkud ? "Změnit místo odjezdu" : "Napište obec nebo město"}" role="combobox" aria-expanded="false" aria-controls="fromQ-list" aria-autocomplete="list" autocomplete="off"><ul class="combo-list" id="fromQ-list" role="listbox" hidden></ul></div></div>
+        <div class="combo" style="flex:1;min-width:200px">${ico("search", "i lead")}<input class="inp" id="fromQ" type="text" autocapitalize="words" enterkeyhint="search" spellcheck="false" placeholder="${S.odkud ? "Změnit místo odjezdu" : "Napište obec nebo město"}" role="combobox" aria-expanded="false" aria-controls="fromQ-list" aria-autocomplete="list" autocomplete="off"><ul class="combo-list" id="fromQ-list" role="listbox" hidden></ul></div></div>
         ${S.odkud ? `<label class="check"><input type="checkbox" id="backChk" ${S.back ? "checked" : ""}><span>Na konci se vrátit do místa odjezdu</span></label>` : ""}
       </div>
       <ol class="stops">
@@ -1603,7 +1712,8 @@ function openDetail(id) {
     const nz = v => v && v !== "neuvedeno" ? esc(v) : "";
     const tel = nz(h.telefon) ? String(h.telefon).split(/[,;]/).map(t => t.trim()).filter(Boolean).map(t => `<a href="tel:${esc(t.replace(/[^\d+]/g, ""))}">${esc(t)}</a>`).join(", ") : "";
     const web = nz(h.web) ? `<a href="${esc(h.web)}" target="_blank" rel="noopener">${esc(String(h.web).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : "";
-    const cell = (l, v) => v ? `<div><dt>${l}</dt><dd>${v}</dd></div>` : "";
+    const cell = (l, v, wide) => v ? `<div${wide ? ' class="wide"' : ""}><dt>${l}</dt><dd>${v}</dd></div>` : "";
+    const t1 = tel1(h), em = nz(h.email);
     const src = (u, d) => u && /^https?:/.test(u) ? `<p class="src">Zdroj: <a href="${esc(u)}" target="_blank" rel="noopener">web domova</a>${d ? `, viděno ${esc(d)}` : ""}</p>` : "";
     const sec = (t, ...ps) => ps.some(Boolean) ? `<div class="d-sec"><h3>${t}</h3>${ps.filter(Boolean).join("")}</div>` : "";
     const P = v => v ? `<p>${esc(v)}</p>` : "";
@@ -1612,9 +1722,11 @@ function openDetail(id) {
       ${h.foto_f && !(prem && LIDE.has(h.foto_f)) ? `<div class="d-photo"><img src="${CONFIG.foto}${esc(h.foto_f)}" alt="${esc(h.foto_popis || "Fotografie domova z jeho webu")}">${h.foto_stranka ? `<small>Foto: <a href="${esc(h.foto_stranka)}" target="_blank" rel="noopener">web domova</a></small>` : ""}</div>` : ""}
       <div class="d-body">
         <div><span class="kind${prem ? " prem" : ""}">${esc(prem ? "Prémiová rezidence" : h.typ)}</span><h2 id="d-title">${esc(h.nazev)}</h2><p class="muted" style="margin-top:6px">${esc(h.adresa)}</p></div>
-        <div class="d-acts">${saveBtn(h)}<button class="mini" type="button" data-cmp="${h.id}">Porovnat s uloženými</button>${web ? `<a class="mini" href="${esc(h.web)}" target="_blank" rel="noopener">Web domova</a>` : ""}</div>
+        <div class="d-acts"><div class="d-main">${t1 ? `<a class="btn" href="tel:${esc(t1)}">${ico("phone")}Zavolat</a>` : em ? `<a class="btn" href="mailto:${em}">Napsat e-mail</a>` : ""}<a class="btn${t1 || em ? " ghost" : ""}" href="${urlGoogle(h)}" target="_blank" rel="noopener">${ico("route")}Navigovat</a></div>
+          ${saveBtn(h)}<button class="mini" type="button" data-cmp="${h.id}">Porovnat s uloženými</button>${web ? `<a class="mini" href="${esc(h.web)}" target="_blank" rel="noopener">Web domova</a>` : ""}</div>
         ${prem && h.proc_premium ? `<div class="d-sec"><p style="color:var(--ink);font-size:1.05rem">${esc(h.proc_premium)}</p></div>` : ""}
-        <dl class="d-grid">${cell("Kapacita", h.kapacita ? h.kapacita + "\u00a0" + luzek(h.kapacita) : "")}${cell("Zřizovatel", nz(h.zrizovatel))}${cell("Okres a kraj", esc([h.okres, h.kraj].filter(Boolean).join(", ")))}${cell("Telefon domova", tel)}${cell("E-mail", nz(h.email) ? `<a href="mailto:${esc(h.email)}">${esc(h.email)}</a>` : "")}${cell("Web", web)}${cell("Poskytovatel", nz(h.provozovatel || h.poskytovatel))}${cell("Zaměření", nz(h.specializace))}</dl>
+        <dl class="d-grid">${(() => { const half = [["Kapacita", h.kapacita ? h.kapacita + "\u00a0" + luzek(h.kapacita) : ""], ["Zřizovatel", nz(h.zrizovatel)], ["Okres a kraj", esc([h.okres, h.kraj].filter(Boolean).join(", "))], ["Poskytovatel", nz(h.provozovatel || h.poskytovatel)], ["Zaměření", nz(h.specializace)]].filter(x => x[1]);
+          return half.map((x, i) => cell(x[0], x[1], half.length % 2 && i === half.length - 1)).join(""); })()}${cell("Telefon domova", tel, true)}${cell("E-mail", em ? `<a href="mailto:${em}">${em}</a>` : "", true)}${cell("Web", web, true)}</dl>
         <div class="d-sec"><h3>Kudy tam a co říkají lidé</h3><div class="d-nav">
           <a class="mini" href="${urlMapy(h)}" target="_blank" rel="noopener">Mapy.cz<small>najít adresu</small></a>
           <a class="mini" href="${urlGoogle(h)}" target="_blank" rel="noopener">Google Mapy<small>trasa k domovu</small></a>
@@ -1644,6 +1756,7 @@ addEventListener("popstate", () => { if (!(history.state && history.state.d) && 
 /* ---------- globální kliky ---------- */
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); return openDetail(o.dataset.open); }
+  const card = e.target.closest("#cards .card"); if (card && !e.target.closest("a,button,input,select,label")) return openDetail(card.dataset.id);
   const s = e.target.closest("[data-save]"); if (s) { e.preventDefault(); return toggleSave(s.dataset.save); }
   const rm = e.target.closest("[data-rm]"); if (rm) { const prev = S.sel.slice(); setSel(S.sel.filter(x => x !== rm.dataset.rm)); return toast("Odebráno z výběru", "Vrátit", () => setSel(prev)); }
   if (e.target.closest("[data-cmpgo]")) { e.preventDefault(); return goCmp(); }
